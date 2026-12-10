@@ -8,7 +8,7 @@ import {
 } from '@/lib/progress';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { cn } from '@/lib/utils';
+import { cn, withBase } from '@/lib/utils';
 import {
   ChevronLeft,
   ChevronRight,
@@ -78,12 +78,12 @@ export function TopicViewport({
       if (!data || typeof data !== 'object') return;
       if (data.mega === 'go' && courseId === 'ml') {
         const anchor = data.anchor ? (String(data.anchor).startsWith('#') ? data.anchor : `#${data.anchor}`) : '';
-        window.location.href = `/ml/${data.id}/${anchor}`;
+        window.location.href = withBase(`/ml/${data.id}/${anchor}`);
       } else if (data.mega === 'progress' || (data.course === 'cv' && data.action === 'progress')) {
         emitProgressUpdate();
       } else if (data.course === 'cv' && data.action === 'go') {
         const anchor = data.anchor ? (String(data.anchor).startsWith('#') ? data.anchor : `#${data.anchor}`) : '';
-        window.location.href = `/cv/${data.id}/${anchor}`;
+        window.location.href = withBase(`/cv/${data.id}/${anchor}`);
       }
     };
     window.addEventListener('message', onMessage);
@@ -169,7 +169,7 @@ export function TopicViewport({
 
       if (mod.slug === 'ess' && courseId === 'cv') {
         doc.querySelectorAll('a[data-tab]').forEach((a) => {
-          a.setAttribute('href', `/cv/${a.getAttribute('data-tab')}/`);
+          a.setAttribute('href', withBase(`/cv/${a.getAttribute('data-tab')}/`));
         });
       }
     } catch {
@@ -219,7 +219,7 @@ export function TopicViewport({
               className="h-8 px-2.5"
               title={`Previous: ${prevMod.shortTitle} ([)`}
             >
-              <a href={`/${courseId}/${prevMod.slug}/`}>
+              <a href={withBase(`/${courseId}/${prevMod.slug}/`)}>
                 <ChevronLeft className="h-4 w-4" />
                 <span className="hidden md:inline">{prevMod.shortTitle}</span>
               </a>
@@ -231,7 +231,7 @@ export function TopicViewport({
               className="h-8 px-2.5"
               title={`Next: ${nextMod.shortTitle} (])`}
             >
-              <a href={`/${courseId}/${nextMod.slug}/`}>
+              <a href={withBase(`/${courseId}/${nextMod.slug}/`)}>
                 <span className="hidden md:inline">{nextMod.shortTitle}</span>
                 <ChevronRight className="h-4 w-4" />
               </a>
@@ -246,7 +246,7 @@ export function TopicViewport({
             title="Open standalone module HTML"
           >
             <a
-              href={`/modules/${courseId}/${mod.slug}.html`}
+              href={withBase(`/modules/${courseId}/${mod.slug}.html`)}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open standalone module HTML"
@@ -259,7 +259,7 @@ export function TopicViewport({
 
       <iframe
         ref={iframeRef}
-        src={`/modules/${courseId}/${mod.slug}.html`}
+        src={withBase(`/modules/${courseId}/${mod.slug}.html`)}
         title={`${course.title}: ${mod.title}`}
         onLoad={handleLoad}
         className="w-full flex-1 border-0 bg-background"

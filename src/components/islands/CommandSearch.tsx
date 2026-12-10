@@ -6,7 +6,7 @@ import {
   CommandList,
 } from '@/components/ui/command';
 import { Badge } from '@/components/ui/badge';
-import { cn } from '@/lib/utils';
+import { cn, withBase } from '@/lib/utils';
 import { BookOpen, Eye, Brain, HelpCircle, ArrowRight } from 'lucide-react';
 
 export interface SearchEntry {
@@ -29,7 +29,7 @@ let inflightFetch: Promise<SearchEntry[]> | null = null;
 async function loadIndex(): Promise<SearchEntry[]> {
   if (cachedIndex) return cachedIndex;
   if (!inflightFetch) {
-    inflightFetch = fetch('/search-index.json')
+    inflightFetch = fetch(withBase('/search-index.json'))
       .then((res) => (res.ok ? res.json() : []))
       .then((data: SearchEntry[]) => {
         cachedIndex = Array.isArray(data) ? data : [];
@@ -149,7 +149,7 @@ export function CommandSearch({
 
   const navigateTo = React.useCallback((entry: SearchEntry) => {
     setOpen(false);
-    let url = entry.href;
+    let url = withBase(entry.href);
     if (entry.query && entry.kind !== 'question') {
       const [base, hashPart] = url.split('#');
       const sep = base.includes('?') ? '&' : '?';

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { TopicSidebar } from '@/components/islands/TopicSidebar';
 import { ShortcutsDialog } from '@/components/islands/ShortcutsDialog';
-import { cn } from '@/lib/utils';
+import { cn, stripBase, withBase } from '@/lib/utils';
 import {
   Search,
   HelpCircle,
@@ -46,7 +46,7 @@ export function AppHeader({
 
   React.useEffect(() => {
     const navigateCourseTopic = (targetSlug: string) => {
-      if (courseId) window.location.href = `/${courseId}/${targetSlug}/`;
+      if (courseId) window.location.href = withBase(`/${courseId}/${targetSlug}/`);
     };
     const stepCourse = (delta: number) => {
       if (!courseId || !activeSlug) return;
@@ -54,7 +54,7 @@ export function AppHeader({
       const idx = mods.findIndex((m) => m.slug === activeSlug);
       if (idx === -1) return;
       const next = mods[(idx + delta + mods.length) % mods.length];
-      window.location.href = `/${courseId}/${next.slug}/`;
+      window.location.href = withBase(`/${courseId}/${next.slug}/`);
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -118,10 +118,11 @@ export function AppHeader({
     setThemeState(mode);
   };
 
+  const relPath = stripBase(currentPath);
   const navLinks = [
-    { href: '/cv/', label: 'Computer Vision', active: currentPath.startsWith('/cv') },
-    { href: '/ml/', label: 'Machine Learning', active: currentPath.startsWith('/ml') },
-    { href: '/practice/', label: 'Practice Arena', active: currentPath.startsWith('/practice') },
+    { href: withBase('/cv/'), label: 'Computer Vision', active: relPath.startsWith('/cv') },
+    { href: withBase('/ml/'), label: 'Machine Learning', active: relPath.startsWith('/ml') },
+    { href: withBase('/practice/'), label: 'Practice Arena', active: relPath.startsWith('/practice') },
   ];
 
   return (
@@ -155,7 +156,7 @@ export function AppHeader({
             )}
 
             <a
-              href="/"
+              href={withBase('/')}
               className="flex items-center gap-2 font-extrabold text-sm sm:text-base tracking-tight text-foreground hover:opacity-90 shrink-0"
             >
               <BookOpenCheck className="h-5 w-5 text-primary" />

@@ -10,7 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { cn } from '@/lib/utils';
+import { cn, withBase } from '@/lib/utils';
 import {
   ArrowRight,
   CheckCircle2,
@@ -74,13 +74,13 @@ export function CourseOverview({ courseId }: { courseId: CourseId }) {
             </div>
             <div className="flex flex-wrap gap-2">
               <Button asChild>
-                <a href={`/${courseId}/${resumeSlug}/`}>
+                <a href={withBase(`/${courseId}/${resumeSlug}/`)}>
                   <Play className="h-4 w-4" />
                   <span>{snap && (courseId === 'cv' ? snap.cv.lastTab : snap.ml.lastTab) ? `Resume ${resumeSlug.toUpperCase()}` : 'Open Essentials'}</span>
                 </a>
               </Button>
               <Button asChild variant="outline">
-                <a href={`/practice/?bank=${courseId === 'cv' ? 'cv' : 't04'}`}>
+                <a href={withBase(`/practice/?bank=${courseId === 'cv' ? 'cv' : 't04'}`)}>
                   <GraduationCap className="h-4 w-4 text-primary" />
                   <span>Practice Arena</span>
                 </a>
@@ -164,7 +164,7 @@ export function CourseOverview({ courseId }: { courseId: CourseId }) {
 
               <CardContent className="pt-2 flex items-center justify-between gap-2">
                 <Button asChild size="sm" variant="secondary" className="w-full justify-between">
-                  <a href={`/${courseId}/${mod.slug}/`}>
+                  <a href={withBase(`/${courseId}/${mod.slug}/`)}>
                     <span>Open {mod.kind === 'essentials' ? 'Checklist' : 'Module'}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </a>

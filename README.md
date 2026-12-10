@@ -1,5 +1,7 @@
 # AI Course Reviewers (Astro + React + Tailwind CSS + shadcn/ui)
 
+**Live Site:** https://luisdavidantonio.github.io/ai-course-reviewers/
+
 An exam-prep web application refactoring both standalone reviewers — **Computer Vision** and **Machine Learning** — into a unified static **Astro + React islands + Tailwind CSS v4 + shadcn/ui** site, while preserving each course's original color palette, typography, and interactive canvas/SVG simulators.
 
 ## Architecture & Source Layout

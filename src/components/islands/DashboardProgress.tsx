@@ -3,6 +3,7 @@ import { getProgressSnapshot, type ProgressSnapshot } from '@/lib/progress';
 import { getModule } from '@/data/courses';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { withBase } from '@/lib/utils';
 import { Eye, Brain, Play, GraduationCap, ArrowRight } from 'lucide-react';
 
 export function DashboardProgress() {
@@ -100,7 +101,7 @@ export function DashboardProgress() {
 
           <div className="flex flex-wrap gap-2 pt-1">
             <a
-              href={`/cv/${cvResumeSlug}/`}
+              href={withBase(`/cv/${cvResumeSlug}/`)}
               className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-md px-4 text-sm font-bold transition-opacity hover:opacity-90"
               style={{ backgroundColor: 'var(--cv-primary)', color: 'var(--cv-primary-fg)' }}
             >
@@ -108,7 +109,7 @@ export function DashboardProgress() {
               <span>{snap?.cv.lastTab ? `Resume ${cvResumeMod?.shortTitle}` : 'Start Essentials'}</span>
             </a>
             <a
-              href="/cv/"
+              href={withBase('/cv/')}
               className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border px-3 text-sm font-semibold transition-colors"
               style={{ borderColor: 'var(--cv-border)', color: 'var(--cv-ink)', backgroundColor: 'var(--cv-card)' }}
             >
@@ -116,7 +117,7 @@ export function DashboardProgress() {
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
             <a
-              href="/practice/?bank=cv"
+              href={withBase('/practice/?bank=cv')}
               className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-bold"
               style={{ backgroundColor: 'var(--cv-accent)', color: 'var(--cv-ink)' }}
             >
@@ -190,7 +191,7 @@ export function DashboardProgress() {
 
           <div className="flex flex-wrap gap-2 pt-1">
             <a
-              href={`/ml/${mlResumeSlug}/`}
+              href={withBase(`/ml/${mlResumeSlug}/`)}
               className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-md px-4 text-sm font-bold transition-opacity hover:opacity-90"
               style={{ backgroundColor: 'var(--ml-primary)', color: 'var(--ml-primary-fg)' }}
             >
@@ -198,7 +199,7 @@ export function DashboardProgress() {
               <span>{snap?.ml.lastTab ? `Resume ${mlResumeMod?.shortTitle}` : 'Start 10-Day Plan'}</span>
             </a>
             <a
-              href="/ml/"
+              href={withBase('/ml/')}
               className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border px-3 text-sm font-semibold transition-colors"
               style={{ borderColor: 'var(--ml-border)', color: 'var(--ml-ink)', backgroundColor: 'var(--ml-card)' }}
             >
@@ -206,7 +207,7 @@ export function DashboardProgress() {
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
             <a
-              href="/practice/?bank=t04"
+              href={withBase('/practice/?bank=t04')}
               className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-bold"
               style={{ backgroundColor: 'var(--ml-accent)', color: 'var(--ml-ink)' }}
             >

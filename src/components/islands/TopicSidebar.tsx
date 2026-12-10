@@ -5,7 +5,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { cn, withBase } from '@/lib/utils';
 import { Check, GraduationCap } from 'lucide-react';
 
 export function TopicSidebar({
@@ -97,7 +97,7 @@ export function TopicSidebar({
       <div className="border-b border-border p-3.5 space-y-2">
         <div className="flex items-center justify-between gap-2">
           <a
-            href={`/${courseId}/`}
+            href={withBase(`/${courseId}/`)}
             onClick={onNavigate}
             className="text-sm font-extrabold text-foreground hover:text-primary transition-colors"
           >
@@ -125,7 +125,7 @@ export function TopicSidebar({
             return (
               <a
                 key={mod.slug}
-                href={`/${courseId}/${mod.slug}/`}
+                href={withBase(`/${courseId}/${mod.slug}/`)}
                 onClick={onNavigate}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
@@ -171,7 +171,7 @@ export function TopicSidebar({
 
       <div className="border-t border-border p-3">
         <Button asChild size="sm" variant="outline" className="w-full justify-start">
-          <a href={`/practice/?bank=${courseId === 'cv' ? 'cv' : 't04'}`} onClick={onNavigate}>
+          <a href={withBase(`/practice/?bank=${courseId === 'cv' ? 'cv' : 't04'}`)} onClick={onNavigate}>
             <GraduationCap className="h-4 w-4 text-primary" />
             <span>
               Practice {courseId === 'cv' ? '143 CV MCQs' : '105 ML Questions'}
