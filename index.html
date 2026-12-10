@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Course Reviewers</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf8f3,#12151b);--surface:light-dark(#ffffff,#1a1e27);--sunk:light-dark(#f2f0ea,#171b23);--tint:light-dark(#eef0fa,#1c2233);--ink:light-dark(#1b1f2a,#e6e8ee);--mute:light-dark(#555c6b,#a5acbb);--line:light-dark(#dedad0,#2e3442);--c1:light-dark(#3345b0,#9eaaff);--c1s:light-dark(#e4e8fb,#222b4a);--c1d:light-dark(#1f2c7a,#d7ddff);--c2:light-dark(#9a5208,#f0aa5c);--c3:light-dark(#0f766e,#5ad1c2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Overpass","Segoe UI",system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+.wrap{max-width:980px;width:100%;margin:0 auto;padding:clamp(24px,4vw,48px) max(16px,4vw)}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px}
+h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em}
+.sub{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+.seg button{font:600 13.5px/1 inherit;min-height:36px;padding:8px 12px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button:hover{background:var(--tint)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.tag{align-self:flex-start;font:800 12px/1 inherit;letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border-radius:5px;background:var(--c1s);color:var(--c1d)}
+.card h2{margin:0;font-size:22px;line-height:1.2}
+.card p{margin:0;color:var(--mute)}
+.meta{margin:0;padding-left:18px;font-size:14.5px}
+.meta li{margin:4px 0}
+.cta{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border-radius:8px;background:var(--c1);color:var(--bg);text-decoration:none;font-weight:700;font-size:15px}
+.cta:hover{filter:brightness(1.06)}
+.panel{margin-top:24px;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.panel h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.keys{display:grid;gap:8px 18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));font-size:14.5px}
+kbd{font:700 11.5px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;padding:2px 6px;border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+footer{margin-top:auto;padding:16px max(16px,4vw) 28px;max-width:980px;width:100%;margin-inline:auto;color:var(--mute);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>AI Course Reviewers</h1>
+      <p class="sub">Single-file offline interactive study reviewers for Computer Vision and Machine Learning. Open directly in any modern browser over <code>file://</code> or HTTP.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Theme">
+      <button data-t="light" type="button">Light</button>
+      <button data-t="auto" type="button" aria-pressed="true">Auto</button>
+      <button data-t="dark" type="button">Dark</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <article class="card">
+      <span class="tag">12 Modules · Single File</span>
+      <h2>Computer Vision Reviewer</h2>
+      <p>Comprehensive lecture &amp; exam study companion covering Foundations through 3D Vision, plus consolidated Essentials, Math Reference, and MCQ drills.</p>
+      <ul class="meta">
+        <li><b>Tabs:</b> Essentials, Math, MCQ + Topics 01–09</li>
+        <li><b>Features:</b> Global search across all tabs, progress tracking badges, theme sync, lazy iframe caching</li>
+      </ul>
+      <a class="cta" href="./cv-reviewer-all-lectures.html">Open CV Reviewer →</a>
+    </article>
+
+    <article class="card">
+      <span class="tag">13 Modules · Single File</span>
+      <h2>Machine Learning Megareviewer</h2>
+      <p>Full interactive ML exam suite pairing the 10-day Essentials guide with 12 deep-dive topic notebooks, SVG/canvas labs, 44 T04 drill questions, and 61 T11 quiz items.</p>
+      <ul class="meta">
+        <li><b>Tabs:</b> Essentials + Topics T01–T12</li>
+        <li><b>Features:</b> Cross-topic &amp; quiz search (<code>/</code> or <code>⌘K</code>), persistent state badges, unified keyboard shortcuts</li>
+      </ul>
+      <a class="cta" href="./ml-megareviewer.html">Open ML Megareviewer →</a>
+    </article>
+  </main>
+
+  <section class="panel" aria-label="Shared keyboard shortcuts">
+    <h3>Shared Keyboard Shortcuts (Inside Both Reviewers)</h3>
+    <div class="keys">
+      <div><kbd>/</kbd> or <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd> — Global search</div>
+      <div><kbd>[</kbd> / <kbd>]</kbd> or <kbd>Alt+←</kbd> / <kbd>Alt+→</kbd> — Prev / next topic</div>
+      <div><kbd>0</kbd> · <kbd>1</kbd>–<kbd>9</kbd> — Jump to Essentials or Topic 1–9</div>
+      <div><kbd>?</kbd> / <kbd>Esc</kbd> — Shortcuts help / close modal</div>
+    </div>
+  </section>
+</div>
+<footer>Works 100% offline with zero external runtime dependencies. Progress and theme preferences are stored in browser <code>localStorage</code> where supported.</footer>
+<script>
+const root=document.documentElement;
+let theme='auto';
+try{theme=localStorage.getItem('mega-theme')||'auto'}catch(e){}
+function apply(){
+  theme==='auto'?root.removeAttribute('data-theme'):root.setAttribute('data-theme',theme);
+  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===theme)));
+}
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{
+  theme=b.dataset.t;
+  try{localStorage.setItem('mega-theme',theme)}catch(e){}
+  apply();
+}));
+apply();
+</script>
+</body>
+</html>
