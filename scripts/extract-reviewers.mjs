@@ -40,12 +40,14 @@ const CV_BRIDGE_SCRIPT = `<script>
     var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
     if(!a)return;
     var tab=a.getAttribute('data-tab');
+    var h=a.getAttribute('href')||'';
     if(tab&&window.parent!==window){
       e.preventDefault();
-      window.parent.postMessage({course:'cv',action:'go',id:tab,anchor:''},'*');
+      var idx0=h.indexOf('#');
+      var anc0=idx0>=0?h.slice(idx0):'';
+      window.parent.postMessage({course:'cv',action:'go',id:tab,anchor:anc0},'*');
       return;
     }
-    var h=a.getAttribute('href')||'';
     var clean=h.split('#')[0].split('/').pop();
     if(clean&&MAP[clean]&&window.parent!==window){
       e.preventDefault();
