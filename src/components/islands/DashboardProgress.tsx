@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { getProgressSnapshot, QUESTIONS_DATA, type ProgressSnapshot } from '@/lib/progress';
-import { getModule } from '@/data/courses';
+import { getModule, ML_EXAM_TOPIC_SLUGS } from '@/data/courses';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { withBase } from '@/lib/utils';
@@ -29,8 +29,9 @@ export function DashboardProgress() {
           100
       )
     : 0;
+  const mlConfTotal = snap ? snap.ml.confTotal : ML_EXAM_TOPIC_SLUGS.length;
   const mlQuizTotal = snap ? snap.ml.mcqTotal : QUESTIONS_DATA.mlMcq.length;
-  const mlTotalItems = 12 + mlQuizTotal;
+  const mlTotalItems = mlConfTotal + mlQuizTotal;
   const mlDoneItems = snap ? snap.ml.confCount + snap.ml.mcqAnswered : 0;
   const mlPct = snap ? Math.round((mlDoneItems / Math.max(1, mlTotalItems)) * 100) : 0;
 
@@ -152,7 +153,7 @@ export function DashboardProgress() {
               variant="outline"
               style={{ borderColor: 'var(--ml-border)', color: 'var(--ml-ink)' }}
             >
-              13 Modules · {mlQuizTotal} Questions
+              {mlConfTotal} Exam Topics · {mlQuizTotal} Questions
             </Badge>
           </div>
           <CardTitle className="text-2xl pt-2" style={{ color: 'var(--ml-ink)' }}>
@@ -179,7 +180,7 @@ export function DashboardProgress() {
             </div>
             <div className="flex flex-wrap justify-between gap-2 text-xs pt-0.5" style={{ color: 'var(--ml-mute)' }}>
               <span>
-                Topics Confident: <strong style={{ color: 'var(--ml-ink)' }}>{snap ? `${snap.ml.confCount}/12` : '—'}</strong>
+                Topics Confident: <strong style={{ color: 'var(--ml-ink)' }}>{snap ? `${snap.ml.confCount}/${mlConfTotal}` : '—'}</strong>
               </span>
               <span>
                 ML Practice Bank:{' '}

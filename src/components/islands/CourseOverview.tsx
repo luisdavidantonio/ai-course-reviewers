@@ -52,8 +52,8 @@ export function CourseOverview({ courseId }: { courseId: CourseId }) {
     const quizDone = snap.ml.mcqAnswered;
     const quizTot = snap.ml.mcqTotal;
     return {
-      pct: Math.round(((snap.ml.confCount + quizDone) / Math.max(1, 12 + quizTot)) * 100),
-      primaryStat: `${snap.ml.confCount} / 12 topics marked confident`,
+      pct: Math.round(((snap.ml.confCount + quizDone) / Math.max(1, snap.ml.confTotal + quizTot)) * 100),
+      primaryStat: `${snap.ml.confCount} / ${snap.ml.confTotal} exam topics marked confident`,
       secondaryStat: `${quizDone} / ${quizTot} ML MCQs solved (${snap.ml.mcqCorrect} correct)`,
     };
   }, [snap, courseId]);
@@ -99,7 +99,7 @@ export function CourseOverview({ courseId }: { courseId: CourseId }) {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {course.modules.map((mod) => {
-          const isMlLecture = courseId === 'ml' && mod.slug !== 'ess';
+          const isMlLecture = courseId === 'ml' && mod.slug !== 'ess' && !mod.notOnExam;
           const isConf = isMlLecture && Boolean(snap?.ml.confMap[mod.slug]);
           const cvTot = QUESTIONS_DATA.cvEssTotals.perTopic[mod.slug] || 0;
           const cvDone = snap?.cv.essPerTopic[mod.slug] || 0;
@@ -124,6 +124,11 @@ export function CourseOverview({ courseId }: { courseId: CourseId }) {
                     {mod.questionCount && (
                       <Badge variant="outline" className="text-[10px]">
                         {mod.questionCount} Qs
+                      </Badge>
+                    )}
+                    {mod.notOnExam && (
+                      <Badge variant="outline" className="text-[10px]">
+                        Not on exam
                       </Badge>
                     )}
                     {isMlLecture && (

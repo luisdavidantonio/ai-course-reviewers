@@ -10,6 +10,7 @@ export interface CourseModule {
   kind: ModuleKind;
   hasLabs?: boolean;
   questionCount?: number;
+  notOnExam?: boolean;
 }
 
 export interface CourseMeta {
@@ -233,11 +234,11 @@ export const ML_MODULES: CourseModule[] = [
   {
     slug: 't11',
     code: '11',
-    title: 'Recommender Systems (61 Q)',
+    title: 'Recommender Systems',
     shortTitle: 'Recommenders',
-    summary: 'Collaborative filtering (user/item k-NN), matrix factorization, cold start, evaluation & 61-question quiz.',
-    kind: 'drill',
-    questionCount: 61,
+    summary: 'Not on exam · Reference notes covering collaborative filtering, matrix factorization & cold start.',
+    kind: 'lecture',
+    notOnExam: true,
   },
   {
     slug: 't12',
@@ -249,6 +250,10 @@ export const ML_MODULES: CourseModule[] = [
     hasLabs: true,
   },
 ];
+
+export const ML_EXAM_TOPIC_SLUGS = ML_MODULES.filter(
+  (m) => m.slug !== 'ess' && !m.notOnExam
+).map((m) => m.slug);
 
 export const COURSES: Record<CourseId, CourseMeta> = {
   cv: {

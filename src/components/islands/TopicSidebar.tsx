@@ -44,11 +44,12 @@ export function TopicSidebar({
       };
     }
     const conf = snap.ml.confCount;
+    const confTot = snap.ml.confTotal;
     const quizDone = snap.ml.mcqAnswered;
     const quizTot = snap.ml.mcqTotal;
-    const pct = Math.round(((conf + quizDone) / (12 + quizTot)) * 100);
+    const pct = Math.round(((conf + quizDone) / Math.max(1, confTot + quizTot)) * 100);
     return {
-      label: `${conf}/12 topics · ${quizDone}/${quizTot} ML MCQs`,
+      label: `${conf}/${confTot} exam topics · ${quizDone}/${quizTot} ML MCQs`,
       pct,
     };
   }, [snap, courseId]);
@@ -74,7 +75,7 @@ export function TopicSidebar({
       return { text: `${done}/${tot}`, done: done >= tot };
     }
     if (slug === 'ess') {
-      return { text: `${snap.ml.confCount}/12`, done: snap.ml.confCount === 12 };
+      return { text: `${snap.ml.confCount}/${snap.ml.confTotal}`, done: snap.ml.confCount === snap.ml.confTotal };
     }
     const isConf = Boolean(snap.ml.confMap[slug]);
     const topicDone = snap.ml.perTopicAnswered[slug] || 0;
@@ -128,7 +129,9 @@ export function TopicSidebar({
                   'group flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors',
                   active
                     ? 'bg-primary text-primary-foreground font-bold shadow-2xs'
-                    : 'text-foreground hover:bg-accent hover:text-accent-foreground font-medium'
+                    : mod.notOnExam
+                      ? 'text-muted-foreground opacity-75 hover:bg-accent hover:text-accent-foreground hover:opacity-100 font-medium'
+                      : 'text-foreground hover:bg-accent hover:text-accent-foreground font-medium'
                 )}
               >
                 <span
@@ -142,7 +145,19 @@ export function TopicSidebar({
                   {mod.code}
                 </span>
                 <span className="min-w-0 flex-1 truncate">{mod.shortTitle}</span>
-                {badge && (
+                {mod.notOnExam ? (
+                  <span
+                    className={cn(
+                      'inline-flex items-center rounded-full px-1.5 py-0.5 text-[10px] font-semibold shrink-0',
+                      active
+                        ? 'bg-primary-foreground/20 text-primary-foreground'
+                        : 'bg-secondary text-muted-foreground'
+                    )}
+                  >
+                    Not on exam
+                  </span>
+                ) : (
+                  badge && (
                   <span
                     className={cn(
                       'inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold shrink-0',
@@ -158,6 +173,7 @@ export function TopicSidebar({
                     )}
                     {badge.text}
                   </span>
+                  )
                 )}
               </a>
             );

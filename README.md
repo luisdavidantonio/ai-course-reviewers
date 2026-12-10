@@ -13,7 +13,7 @@ An exam-prep web application refactoring both standalone reviewers — **Compute
   - `AppHeader.tsx` & `CommandSearch.tsx` (`⌘K` / `/` global search across 1,560+ indexed concepts & questions)
   - `TopicSidebar.tsx` & `TopicViewport.tsx` (theme-synced lab viewport with confidence tracking and live progress badges)
   - `DashboardProgress.tsx` & `CourseOverview.tsx` (course readiness cards and quick-resume)
-  - `PracticeArena.tsx` (native trainer for all **368** questions: 143 CV MCQs + 225 unified ML questions spanning T01–T12, with Study Mode & Timed Exam Mode)
+  - `PracticeArena.tsx` (native trainer for **307** exam questions: 143 CV MCQs + 164 exam-scoped ML MCQs across T01–T10 & T12, with T11 marked not on exam, Study Mode & Timed Exam Mode)
 - `scripts/extract-reviewers.mjs` — Deterministic extractor that splits the legacy single-file HTML sources into `public/modules/{cv,ml}/*.html`, `public/search-index.json`, and `src/data/questions.json`.
 
 ### Preserved Standalone Single-File Reviewers
@@ -39,4 +39,4 @@ npm run preview     # Preview production build locally
 - `/` — Course Hub with live readiness telemetry
 - `/cv/` & `/cv/{ess,math,mcq,t01..t09}/` — Computer Vision course overview and interactive labs
 - `/ml/` & `/ml/{ess,t01..t12}/` — Machine Learning course overview and interactive labs
-- `/practice/` — Unified Practice & Timed Exam Arena (368 questions)
+- `/practice/` — Unified Practice & Timed Exam Arena (307 exam questions)

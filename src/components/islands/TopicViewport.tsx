@@ -32,7 +32,7 @@ export function TopicViewport({
   const course = getCourse(courseId);
   const [confident, setConfident] = React.useState(false);
 
-  const isMlLecture = courseId === 'ml' && mod.slug !== 'ess';
+  const isMlLecture = courseId === 'ml' && mod.slug !== 'ess' && !mod.notOnExam;
 
   React.useEffect(() => {
     try {
@@ -195,6 +195,11 @@ export function TopicViewport({
         </div>
 
         <div className="flex items-center gap-1.5">
+          {mod.notOnExam && (
+            <Badge variant="outline" className="text-xs">
+              Not on exam · Reference only
+            </Badge>
+          )}
           {isMlLecture && (
             <Button
               size="sm"

@@ -292,9 +292,9 @@ const mlT11 = (t11Ctx.Q || []).map((item, idx) => ({
   explanation: item.e,
 }));
 
-// Build unified ML question bank ordered T01 -> T12 (120 extra + 44 T04 + 61 T11 = 225)
+// Build unified exam-scoped ML question bank ordered T01 -> T12, excluding T11 (not on exam): 120 extra + 44 T04 = 164
 const mlExtraRaw = JSON.parse(fs.readFileSync(ML_EXTRA_SOURCE, 'utf8'));
-const ML_TOPIC_ORDER = ['t01', 't02', 't03', 't04', 't05', 't06', 't07', 't08', 't09', 't10', 't11', 't12'];
+const ML_TOPIC_ORDER = ['t01', 't02', 't03', 't04', 't05', 't06', 't07', 't08', 't09', 't10', 't12'];
 const ML_TOPIC_LABELS = {
   t01: 'T01 · Introduction to ML',
   t02: 'T02 · Supervised Learning',
@@ -400,5 +400,5 @@ fs.writeFileSync(
 );
 
 console.log(
-  `Extracted CV (${Object.keys(cvDocs).length} modules, ${cvMcq.length} MCQs, ${cvEssTotals.total} ess items), ML (${Object.keys(mlDocs).length} modules, ${mlMcq.length} MCQs: ${mlExtraRaw.length} extra + ${mlT04.length} T04 + ${mlT11.length} T11), Search index (${searchIndex.length} entries)`
+  `Extracted CV (${Object.keys(cvDocs).length} modules, ${cvMcq.length} MCQs, ${cvEssTotals.total} ess items), ML (${Object.keys(mlDocs).length} modules, ${mlMcq.length} MCQs: ${mlExtraRaw.length} extra + ${mlT04.length} T04; T11 excluded from exam), Search index (${searchIndex.length} entries)`
 );

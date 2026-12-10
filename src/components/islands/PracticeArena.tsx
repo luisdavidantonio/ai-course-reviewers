@@ -164,13 +164,7 @@ export function PracticeArena() {
           setTopicFilter('T04 · Model Evaluation');
         }
       } else if (b === 't11') {
-        if (Number.isFinite(idx) && idx >= 0) {
-          const t11Items = QUESTIONS_DATA.mlMcq.filter((m) => m.storageKind === 't11');
-          const hit = t11Items[idx];
-          if (hit) setCursor(hit.idx);
-        } else {
-          setTopicFilter('T11 · Recommender Systems');
-        }
+        setTopicFilter('all');
       } else {
         if (topicParam) {
           const matchTopic = QUESTIONS_DATA.mlMcq.find((m) => m.topicKey === topicParam)?.topicLabel;

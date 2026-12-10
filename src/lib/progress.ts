@@ -1,4 +1,5 @@
 import questionsData from '@/data/questions.json';
+import { ML_EXAM_TOPIC_SLUGS } from '@/data/courses';
 
 export interface CvQuestion {
   idx: number;
@@ -109,6 +110,7 @@ export interface ProgressSnapshot {
   };
   ml: {
     confCount: number;
+    confTotal: number;
     confMap: Record<string, boolean>;
     mcqAnswered: number;
     mcqCorrect: number;
@@ -160,8 +162,7 @@ export function getProgressSnapshot(): ProgressSnapshot {
 
   const confMap: Record<string, boolean> = {};
   let confCount = 0;
-  for (let i = 1; i <= 12; i++) {
-    const id = `t${String(i).padStart(2, '0')}`;
+  for (const id of ML_EXAM_TOPIC_SLUGS) {
     if (mlConf[id]) {
       confMap[id] = true;
       confCount++;
@@ -232,6 +233,7 @@ export function getProgressSnapshot(): ProgressSnapshot {
     },
     ml: {
       confCount,
+      confTotal: ML_EXAM_TOPIC_SLUGS.length,
       confMap,
       mcqAnswered: mlMcqAnswered,
       mcqCorrect: mlMcqCorrect,
