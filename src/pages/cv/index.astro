@@ -1,0 +1,12 @@
+---
+import CourseLayout from '@/layouts/CourseLayout.astro';
+import { CourseOverview } from '@/components/islands/CourseOverview';
+---
+
+<CourseLayout
+  title="Computer Vision Reviewer · Overview"
+  description="12 Computer Vision modules covering Filters, Gradients, HOG/SIFT, Faces, BoW, CNNs, Detection, Transformers, and Segmentation."
+  courseId="cv"
+>
+  <CourseOverview client:load courseId="cv" />
+</CourseLayout>

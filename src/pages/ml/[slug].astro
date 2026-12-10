@@ -1,0 +1,39 @@
+---
+import CourseLayout from '@/layouts/CourseLayout.astro';
+import { ML_MODULES, type CourseModule } from '@/data/courses';
+import { TopicViewport } from '@/components/islands/TopicViewport';
+
+export function getStaticPaths() {
+  return ML_MODULES.map((mod, idx) => {
+    const prevMod = ML_MODULES[(idx - 1 + ML_MODULES.length) % ML_MODULES.length];
+    const nextMod = ML_MODULES[(idx + 1) % ML_MODULES.length];
+    return {
+      params: { slug: mod.slug },
+      props: { mod, prevMod, nextMod },
+    };
+  });
+}
+
+interface Props {
+  mod: CourseModule;
+  prevMod: CourseModule;
+  nextMod: CourseModule;
+}
+
+const { mod, prevMod, nextMod } = Astro.props;
+---
+
+<CourseLayout
+  title={`${mod.shortTitle} · Machine Learning Megareviewer`}
+  description={mod.summary}
+  courseId="ml"
+  activeSlug={mod.slug}
+>
+  <TopicViewport
+    client:load
+    courseId="ml"
+    mod={mod}
+    prevMod={prevMod}
+    nextMod={nextMod}
+  />
+</CourseLayout>

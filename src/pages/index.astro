@@ -1,0 +1,71 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { DashboardProgress } from '@/components/islands/DashboardProgress';
+---
+
+<BaseLayout
+  title="AI Course Reviewers · Computer Vision & Machine Learning"
+  description="Interactive Astro + React + Tailwind + shadcn/ui exam-prep reviewers with preserved course color palettes and 248 practice questions."
+  course="hub"
+>
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+    <section class="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-xs">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-bold text-foreground">
+            <span>25 Interactive Modules · 248 Exam Questions · Offline-Ready Labs</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+            AI Exam-Prep Course Reviewers
+          </h1>
+          <p class="text-base text-muted-foreground leading-relaxed">
+            Study Computer Vision in its cool teal palette (<code class="font-mono text-xs">#0d7068</code> / Figtree) and Machine Learning in its warm archival indigo palette (<code class="font-mono text-xs">#3345b0</code> / Overpass), share instant <kbd class="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs font-bold">⌘K</kbd> search, and drill all 248 past-exam &amp; quiz items in Practice Arena.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a
+            href="/practice/"
+            class="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Open Practice Arena (248 Qs)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Courses">
+      <DashboardProgress client:load />
+    </section>
+
+    <section class="grid gap-4 sm:grid-cols-3">
+      <div class="rounded-xl border border-border bg-card p-5 space-y-1.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-primary">
+          Global Search (⌘K / /)
+        </div>
+        <h2 class="font-bold text-base">1,560+ Indexed Sections &amp; Items</h2>
+        <p class="text-sm text-muted-foreground">
+          Jump straight to any formula, trap box, dendrogram rule, or quiz question across both courses.
+        </p>
+      </div>
+      <div class="rounded-xl border border-border bg-card p-5 space-y-1.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-primary">
+          80+ Interactive Visual Labs
+        </div>
+        <h2 class="font-bold text-base">Zero-Loss Canvas &amp; SVG Simulators</h2>
+        <p class="text-sm text-muted-foreground">
+          Convolve kernels, test Canny thresholds, drag SVM boundaries, step K-means, and train SOMs live.
+        </p>
+      </div>
+      <div class="rounded-xl border border-border bg-card p-5 space-y-1.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-primary">
+          Timed Mock Exams
+        </div>
+        <h2 class="font-bold text-base">Study &amp; Countdown Modes</h2>
+        <p class="text-sm text-muted-foreground">
+          Filter missed questions, switch 10/20/30-question timed mocks, and persist progress in <code class="font-mono text-xs">localStorage</code>.
+        </p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

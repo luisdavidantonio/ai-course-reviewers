@@ -1,0 +1,39 @@
+---
+import CourseLayout from '@/layouts/CourseLayout.astro';
+import { CV_MODULES, type CourseModule } from '@/data/courses';
+import { TopicViewport } from '@/components/islands/TopicViewport';
+
+export function getStaticPaths() {
+  return CV_MODULES.map((mod, idx) => {
+    const prevMod = CV_MODULES[(idx - 1 + CV_MODULES.length) % CV_MODULES.length];
+    const nextMod = CV_MODULES[(idx + 1) % CV_MODULES.length];
+    return {
+      params: { slug: mod.slug },
+      props: { mod, prevMod, nextMod },
+    };
+  });
+}
+
+interface Props {
+  mod: CourseModule;
+  prevMod: CourseModule;
+  nextMod: CourseModule;
+}
+
+const { mod, prevMod, nextMod } = Astro.props;
+---
+
+<CourseLayout
+  title={`${mod.shortTitle} · Computer Vision Reviewer`}
+  description={mod.summary}
+  courseId="cv"
+  activeSlug={mod.slug}
+>
+  <TopicViewport
+    client:load
+    courseId="cv"
+    mod={mod}
+    prevMod={prevMod}
+    nextMod={nextMod}
+  />
+</CourseLayout>

@@ -1,15 +1,40 @@
-# AI Course Reviewers
+# AI Course Reviewers (Astro + React + Tailwind CSS + shadcn/ui)
 
-A single repository containing two independent, self-contained, offline-first (`file://` and HTTP compatible) interactive course reviewers:
+An exam-prep web application refactoring both standalone reviewers — **Computer Vision** and **Machine Learning** — into a unified static **Astro + React islands + Tailwind CSS v4 + shadcn/ui** site, while preserving each course's original color palette, typography, and interactive canvas/SVG simulators.
 
-- **[Computer Vision Reviewer](./computer-vision/)** — [`computer-vision/cv-reviewer-all-lectures.html`](./computer-vision/cv-reviewer-all-lectures.html) (12 embedded modules: Essentials, Math Reference, MCQ, Topics 01–09)
-- **[Machine Learning Megareviewer](./machine-learning/)** — [`machine-learning/ml-megareviewer.html`](./machine-learning/ml-megareviewer.html) (13 embedded modules: Essentials, Topics 01–12, including the 44-question `t04` drill and 61-question `t11` quiz)
+## Architecture & Source Layout
 
-Each reviewer lives in its own directory and opens directly as a standalone single-file HTML application with zero external build steps or runtime dependencies.
+- `src/layouts/BaseLayout.astro`, `CourseLayout.astro` — Theme-synchronized shell with anti-FOUC bootstrapper, collapsible course sidebar, and global keyboard shortcuts.
+- `src/styles/global.css` — Preserved CSS tokens for **Computer Vision** (`#0d7068` / `#5fd3c6` teal on `#f3f6f5` / `#0d1514`, coral `#b8432b` / `#ff9b7d`, Figtree) and **Machine Learning** (`#3345b0` / `#9eaaff` indigo on `#faf8f3` / `#12151b`, amber `#9a5208` / `#f0aa5c`, Overpass).
+- `src/components/ui/` — Reusable shadcn/ui primitives (`Button`, `Badge`, `Card`, `Dialog`, `Sheet`, `Command`, `Input`, `Progress`, `ScrollArea`, `Separator`, `Tabs`, `Tooltip`).
+- `src/components/islands/` — Hydrated React islands:
+  - `AppHeader.tsx` & `CommandSearch.tsx` (`⌘K` / `/` global search across 1,560+ indexed concepts & questions)
+  - `TopicSidebar.tsx` & `TopicViewport.tsx` (theme-synced lab viewport with confidence tracking and live progress badges)
+  - `DashboardProgress.tsx` & `CourseOverview.tsx` (course readiness cards and quick-resume)
+  - `PracticeArena.tsx` (native trainer for all **248** questions: 143 CV MCQs + 44 ML T04 drills + 61 ML T11 quizzes, with Study Mode & Timed Exam Mode)
+- `scripts/extract-reviewers.mjs` — Deterministic extractor that splits the legacy single-file HTML sources into `public/modules/{cv,ml}/*.html`, `public/search-index.json`, and `src/data/questions.json`.
 
-## Shared Capabilities
+### Preserved Standalone Single-File Reviewers
 
-- **Global Search (`/` or `⌘K` / `Ctrl+K`)** across all embedded modules, formulas, definitions, and drills/quizzes
-- **Unified Keyboard Shortcuts (`?`)** across shell and child iframes (`[`/`]` or `Alt+←`/`→`, `0`–`9`, `Esc`)
-- **Persistent Tab & Progress Badges** backed by `localStorage`
-- **Two-Way Light / Auto / Dark Theme Sync** across outer shell and lazy-cached `<iframe srcdoc>` views
+The original offline single-file HTML reviewers remain intact inside their own directories:
+
+- [`computer-vision/cv-reviewer-all-lectures.html`](./computer-vision/cv-reviewer-all-lectures.html)
+- [`machine-learning/ml-megareviewer.html`](./machine-learning/ml-megareviewer.html)
+
+## Commands
+
+```bash
+npm install         # Install dependencies
+npm run extract     # Generate public/modules/, public/search-index.json, src/data/questions.json
+npm run dev         # Start local Astro dev server
+npm run check       # Run astro check && tsc --noEmit
+npm run build       # Build static production site to dist/
+npm run preview     # Preview production build locally
+```
+
+## Routes
+
+- `/` — Course Hub with live readiness telemetry
+- `/cv/` & `/cv/{ess,math,mcq,t01..t09}/` — Computer Vision course overview and interactive labs
+- `/ml/` & `/ml/{ess,t01..t12}/` — Machine Learning course overview and interactive labs
+- `/practice/` — Unified Practice & Timed Exam Arena (248 questions)

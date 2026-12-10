@@ -1,0 +1,12 @@
+---
+import CourseLayout from '@/layouts/CourseLayout.astro';
+import { CourseOverview } from '@/components/islands/CourseOverview';
+---
+
+<CourseLayout
+  title="Machine Learning Megareviewer · Overview"
+  description="13 Machine Learning modules covering Essentials, Supervised Learning, k-NN/CBR, Model Evaluation, SVM, Feature Selection, Clustering, PCA/ICA, Visualization, Recommender Systems, and Bias & Fairness."
+  courseId="ml"
+>
+  <CourseOverview client:load courseId="ml" />
+</CourseLayout>

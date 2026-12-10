@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ok: var(--ok);
+  --color-oks: var(--oks);
+  --color-warm: var(--course-warm);
+
+  --font-sans: var(--font-course, "Figtree", "Overpass", "Segoe UI", system-ui, sans-serif);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+/* Default / Hub palette: warm archival canvas with explicit CV & ML accent swatches */
+:root {
+  color-scheme: light dark;
+  --background: #faf8f3;
+  --foreground: #1b1f2a;
+  --card: #ffffff;
+  --card-foreground: #1b1f2a;
+  --popover: #ffffff;
+  --popover-foreground: #1b1f2a;
+  --primary: #3345b0;
+  --primary-foreground: #faf8f3;
+  --secondary: #f2f0ea;
+  --secondary-foreground: #1b1f2a;
+  --muted: #eef0fa;
+  --muted-foreground: #555c6b;
+  --accent: #e4e8fb;
+  --accent-foreground: #1f2c7a;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #dedad0;
+  --input: #dedad0;
+  --ring: #9a5208;
+  --ok: #1d6b47;
+  --oks: #dff3e8;
+  --course-warm: #9a5208;
+  --font-course: "Figtree", "Overpass", "Segoe UI", system-ui, sans-serif;
+
+  /* Branded course swatches for the Home Hub */
+  --cv-bg: #f3f6f5;
+  --cv-card: #ffffff;
+  --cv-tint: #e2efec;
+  --cv-ink: #132220;
+  --cv-mute: #4f6360;
+  --cv-border: #d0dfdb;
+  --cv-primary: #0d7068;
+  --cv-primary-fg: #f3f6f5;
+  --cv-warm: #b8432b;
+  --cv-accent: #d7eeeb;
+
+  --ml-bg: #faf8f3;
+  --ml-card: #ffffff;
+  --ml-tint: #eef0fa;
+  --ml-ink: #1b1f2a;
+  --ml-mute: #555c6b;
+  --ml-border: #dedad0;
+  --ml-primary: #3345b0;
+  --ml-primary-fg: #faf8f3;
+  --ml-warm: #9a5208;
+  --ml-accent: #e4e8fb;
+}
+
+.dark,
+[data-theme="dark"] {
+  --background: #12151b;
+  --foreground: #e6e8ee;
+  --card: #1a1e27;
+  --card-foreground: #e6e8ee;
+  --popover: #1a1e27;
+  --popover-foreground: #e6e8ee;
+  --primary: #9eaaff;
+  --primary-foreground: #12151b;
+  --secondary: #171b23;
+  --secondary-foreground: #e6e8ee;
+  --muted: #1c2233;
+  --muted-foreground: #a5acbb;
+  --accent: #222b4a;
+  --accent-foreground: #d7ddff;
+  --destructive: #ff8a80;
+  --destructive-foreground: #12151b;
+  --border: #2e3442;
+  --input: #2e3442;
+  --ring: #f0aa5c;
+  --ok: #72d6a3;
+  --oks: #163524;
+  --course-warm: #f0aa5c;
+
+  --cv-bg: #0d1514;
+  --cv-card: #142120;
+  --cv-tint: #18302d;
+  --cv-ink: #e1ecea;
+  --cv-mute: #9db3af;
+  --cv-border: #263d3a;
+  --cv-primary: #5fd3c6;
+  --cv-primary-fg: #0d1514;
+  --cv-warm: #ff9b7d;
+  --cv-accent: #133a36;
+
+  --ml-bg: #12151b;
+  --ml-card: #1a1e27;
+  --ml-tint: #1c2233;
+  --ml-ink: #e6e8ee;
+  --ml-mute: #a5acbb;
+  --ml-border: #2e3442;
+  --ml-primary: #9eaaff;
+  --ml-primary-fg: #12151b;
+  --ml-warm: #f0aa5c;
+  --ml-accent: #222b4a;
+}
+
+/* Computer Vision exact palette (#f3f6f5 / #0d1514 + teal #0d7068 / #5fd3c6 + coral #b8432b / #ff9b7d) */
+[data-course="cv"] {
+  --background: #f3f6f5;
+  --foreground: #132220;
+  --card: #ffffff;
+  --card-foreground: #132220;
+  --popover: #ffffff;
+  --popover-foreground: #132220;
+  --primary: #0d7068;
+  --primary-foreground: #f3f6f5;
+  --secondary: #e2efec;
+  --secondary-foreground: #132220;
+  --muted: #e2efec;
+  --muted-foreground: #4f6360;
+  --accent: #d7eeeb;
+  --accent-foreground: #132220;
+  --destructive: #b8432b;
+  --destructive-foreground: #ffffff;
+  --border: #d0dfdb;
+  --input: #d0dfdb;
+  --ring: #0d7068;
+  --ok: #2c7a2e;
+  --oks: #e4f4dd;
+  --course-warm: #b8432b;
+  --font-course: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+
+.dark[data-course="cv"],
+[data-theme="dark"][data-course="cv"] {
+  --background: #0d1514;
+  --foreground: #e1ecea;
+  --card: #142120;
+  --card-foreground: #e1ecea;
+  --popover: #142120;
+  --popover-foreground: #e1ecea;
+  --primary: #5fd3c6;
+  --primary-foreground: #0d1514;
+  --secondary: #18302d;
+  --secondary-foreground: #e1ecea;
+  --muted: #18302d;
+  --muted-foreground: #9db3af;
+  --accent: #133a36;
+  --accent-foreground: #e1ecea;
+  --destructive: #ff9b7d;
+  --destructive-foreground: #0d1514;
+  --border: #263d3a;
+  --input: #263d3a;
+  --ring: #5fd3c6;
+  --ok: #8fdc85;
+  --oks: #1b3418;
+  --course-warm: #ff9b7d;
+}
+
+/* Machine Learning exact palette (#faf8f3 / #12151b + indigo #3345b0 / #9eaaff + amber #9a5208 / #f0aa5c) */
+[data-course="ml"] {
+  --background: #faf8f3;
+  --foreground: #1b1f2a;
+  --card: #ffffff;
+  --card-foreground: #1b1f2a;
+  --popover: #ffffff;
+  --popover-foreground: #1b1f2a;
+  --primary: #3345b0;
+  --primary-foreground: #faf8f3;
+  --secondary: #f2f0ea;
+  --secondary-foreground: #1b1f2a;
+  --muted: #eef0fa;
+  --muted-foreground: #555c6b;
+  --accent: #e4e8fb;
+  --accent-foreground: #1f2c7a;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #dedad0;
+  --input: #dedad0;
+  --ring: #9a5208;
+  --ok: #1d6b47;
+  --oks: #dff3e8;
+  --course-warm: #9a5208;
+  --font-course: "Overpass", "Segoe UI", system-ui, sans-serif;
+}
+
+.dark[data-course="ml"],
+[data-theme="dark"][data-course="ml"] {
+  --background: #12151b;
+  --foreground: #e6e8ee;
+  --card: #1a1e27;
+  --card-foreground: #e6e8ee;
+  --popover: #1a1e27;
+  --popover-foreground: #e6e8ee;
+  --primary: #9eaaff;
+  --primary-foreground: #12151b;
+  --secondary: #171b23;
+  --secondary-foreground: #e6e8ee;
+  --muted: #1c2233;
+  --muted-foreground: #a5acbb;
+  --accent: #222b4a;
+  --accent-foreground: #d7ddff;
+  --destructive: #ff8a80;
+  --destructive-foreground: #12151b;
+  --border: #2e3442;
+  --input: #2e3442;
+  --ring: #f0aa5c;
+  --ok: #72d6a3;
+  --oks: #163524;
+  --course-warm: #f0aa5c;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+  body {
+    @apply bg-background text-foreground antialiased min-h-screen;
+  }
+}

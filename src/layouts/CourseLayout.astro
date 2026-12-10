@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { CourseId } from '@/data/courses';
+import { TopicSidebar } from '@/components/islands/TopicSidebar';
+
+interface Props {
+  title: string;
+  description?: string;
+  courseId: CourseId;
+  activeSlug?: string;
+}
+
+const { title, description, courseId, activeSlug } = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  course={courseId}
+  courseId={courseId}
+  activeSlug={activeSlug}
+>
+  <div class="mx-auto flex max-w-[1600px]">
+    <aside class="hidden lg:block w-72 shrink-0 border-r border-border h-[calc(100dvh-3.5rem)] sticky top-14">
+      <TopicSidebar client:load courseId={courseId} activeSlug={activeSlug} />
+    </aside>
+    <main class="min-w-0 flex-1">
+      <slot />
+    </main>
+  </div>
+</BaseLayout>

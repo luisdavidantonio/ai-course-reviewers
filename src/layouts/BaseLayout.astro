@@ -1,0 +1,73 @@
+---
+import '@/styles/global.css';
+import type { CourseId } from '@/data/courses';
+import { AppHeader } from '@/components/islands/AppHeader';
+import { CommandSearch } from '@/components/islands/CommandSearch';
+
+interface Props {
+  title: string;
+  description?: string;
+  course?: 'hub' | CourseId;
+  courseId?: CourseId;
+  activeSlug?: string;
+}
+
+const {
+  title,
+  description = 'Interactive exam-prep reviewers for Computer Vision and Machine Learning.',
+  course = 'hub',
+  courseId,
+  activeSlug,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const defaultSearchScope = courseId || 'all';
+---
+
+<!doctype html>
+<html lang="en" data-course={course}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Overpass:ital,wght@0,400;0,600;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        var mode = 'auto';
+        var keys = ['mega-theme', 'ess-theme', 'cv-theme'];
+        for (var i = 0; i < keys.length; i++) {
+          try {
+            var v = localStorage.getItem(keys[i]);
+            if (v === 'light' || v === 'dark' || v === 'auto') {
+              mode = v;
+              break;
+            }
+          } catch (e) {}
+        }
+        var root = document.documentElement;
+        if (mode === 'auto') root.removeAttribute('data-theme');
+        else root.setAttribute('data-theme', mode);
+        var dark =
+          mode === 'dark' ||
+          (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        root.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-background text-foreground">
+    <AppHeader
+      client:load
+      currentPath={currentPath}
+      courseId={courseId}
+      activeSlug={activeSlug}
+    />
+    <CommandSearch client:load defaultScope={defaultSearchScope} />
+    <slot />
+  </body>
+</html>
