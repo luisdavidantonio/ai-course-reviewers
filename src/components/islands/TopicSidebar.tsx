@@ -44,11 +44,11 @@ export function TopicSidebar({
       };
     }
     const conf = snap.ml.confCount;
-    const quizDone = snap.ml.t04Answered + snap.ml.t11Answered;
-    const quizTot = snap.ml.t04Total + snap.ml.t11Total;
+    const quizDone = snap.ml.mcqAnswered;
+    const quizTot = snap.ml.mcqTotal;
     const pct = Math.round(((conf + quizDone) / (12 + quizTot)) * 100);
     return {
-      label: `${conf}/12 topics · ${quizDone}/${quizTot} quiz items`,
+      label: `${conf}/12 topics · ${quizDone}/${quizTot} ML MCQs`,
       pct,
     };
   }, [snap, courseId]);
@@ -77,16 +77,12 @@ export function TopicSidebar({
       return { text: `${snap.ml.confCount}/12`, done: snap.ml.confCount === 12 };
     }
     const isConf = Boolean(snap.ml.confMap[slug]);
-    if (slug === 't04' && snap.ml.t04Answered > 0) {
+    const topicDone = snap.ml.perTopicAnswered[slug] || 0;
+    const topicTot = snap.ml.perTopicTotal[slug] || 0;
+    if (topicDone > 0 && topicTot > 0) {
       return {
-        text: `${isConf ? '✓ ' : ''}${snap.ml.t04Answered}/44`,
-        done: isConf || snap.ml.t04Answered === 44,
-      };
-    }
-    if (slug === 't11' && snap.ml.t11Answered > 0) {
-      return {
-        text: `${isConf ? '✓ ' : ''}${snap.ml.t11Answered}/61`,
-        done: isConf || snap.ml.t11Answered === 61,
+        text: `${isConf ? '✓ ' : ''}${topicDone}/${topicTot}`,
+        done: isConf || topicDone === topicTot,
       };
     }
     return isConf ? { text: '✓', done: true } : null;
@@ -171,10 +167,13 @@ export function TopicSidebar({
 
       <div className="border-t border-border p-3">
         <Button asChild size="sm" variant="outline" className="w-full justify-start">
-          <a href={withBase(`/practice/?bank=${courseId === 'cv' ? 'cv' : 't04'}`)} onClick={onNavigate}>
+          <a href={withBase(`/practice/?bank=${courseId === 'cv' ? 'cv' : 'ml'}`)} onClick={onNavigate}>
             <GraduationCap className="h-4 w-4 text-primary" />
             <span>
-              Practice {courseId === 'cv' ? '143 CV MCQs' : '105 ML Questions'}
+              Practice{' '}
+              {courseId === 'cv'
+                ? `${QUESTIONS_DATA.cvMcq.length} CV MCQs`
+                : `${QUESTIONS_DATA.mlMcq.length} ML MCQs`}
             </span>
           </a>
         </Button>

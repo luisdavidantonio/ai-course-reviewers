@@ -2,11 +2,14 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { DashboardProgress } from '@/components/islands/DashboardProgress';
 import { withBase } from '@/lib/utils';
+import { QUESTIONS_DATA } from '@/lib/progress';
+
+const totalQuestions = QUESTIONS_DATA.cvMcq.length + QUESTIONS_DATA.mlMcq.length;
 ---
 
 <BaseLayout
   title="AI Course Reviewers · Computer Vision & Machine Learning"
-  description="Interactive Astro + React + Tailwind + shadcn/ui exam-prep reviewers with preserved course color palettes and 248 practice questions."
+  description={`Interactive Astro + React + Tailwind + shadcn/ui exam-prep reviewers with preserved course color palettes and ${totalQuestions} practice questions.`}
   course="hub"
 >
   <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
@@ -14,13 +17,13 @@ import { withBase } from '@/lib/utils';
       <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div class="space-y-3 max-w-2xl">
           <div class="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-bold text-foreground">
-            <span>25 Interactive Modules · 248 Exam Questions · Offline-Ready Labs</span>
+            <span>25 Interactive Modules · {totalQuestions} Exam Questions · Offline-Ready Labs</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
             AI Exam-Prep Course Reviewers
           </h1>
           <p class="text-base text-muted-foreground leading-relaxed">
-            Study Computer Vision in its cool teal palette (<code class="font-mono text-xs">#0d7068</code> / Figtree) and Machine Learning in its warm archival indigo palette (<code class="font-mono text-xs">#3345b0</code> / Overpass), share instant <kbd class="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs font-bold">⌘K</kbd> search, and drill all 248 past-exam &amp; quiz items in Practice Arena.
+            Study Computer Vision in its cool teal palette (<code class="font-mono text-xs">#0d7068</code> / Figtree) and Machine Learning in its warm archival indigo palette (<code class="font-mono text-xs">#3345b0</code> / Overpass), share instant <kbd class="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs font-bold">⌘K</kbd> search, and drill all {totalQuestions} past-exam &amp; quiz items in Practice Arena.
           </p>
         </div>
 
@@ -29,7 +32,7 @@ import { withBase } from '@/lib/utils';
             href={withBase('/practice/')}
             class="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90"
           >
-            Open Practice Arena (248 Qs)
+            Open Practice Arena ({totalQuestions} Qs)
           </a>
         </div>
       </div>

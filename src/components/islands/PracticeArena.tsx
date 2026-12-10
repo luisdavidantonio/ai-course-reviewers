@@ -6,6 +6,7 @@ import {
   emitProgressUpdate,
   sameIndexSet,
   type CvMcqSaved,
+  type MlExtraSaved,
   type MlT04Saved,
   type MlT11Saved,
 } from '@/lib/progress';
@@ -29,14 +30,17 @@ import {
   Trophy,
 } from 'lucide-react';
 
-type BankId = 'cv' | 't04' | 't11';
+type BankId = 'cv' | 'ml';
+type StorageKind = 'cv' | 't04' | 't11' | 'mlExtra';
 type ModeType = 'study' | 'exam';
 type StatusFilter = 'all' | 'unanswered' | 'missed' | 'correct';
 
 interface UnifiedQuestion {
   bank: BankId;
   idx: number;
+  storageKind: StorageKind;
   storageKey: string;
+  topicKey: string;
   topic: string;
   source: string;
   question: string;
@@ -51,7 +55,9 @@ function buildBank(bank: BankId): UnifiedQuestion[] {
     return QUESTIONS_DATA.cvMcq.map((q) => ({
       bank: 'cv',
       idx: q.idx,
+      storageKind: 'cv',
       storageKey: String(q.idx),
+      topicKey: q.topicKey,
       topic: q.topicLabel,
       source: q.source || q.kind,
       question: q.question,
@@ -61,26 +67,14 @@ function buildBank(bank: BankId): UnifiedQuestion[] {
       explanation: q.explanation,
     }));
   }
-  if (bank === 't04') {
-    return QUESTIONS_DATA.mlT04.map((q) => ({
-      bank: 't04',
-      idx: q.idx,
-      storageKey: String(q.idx),
-      topic: q.topic,
-      source: 'ML T04 Evaluation Drill',
-      question: q.question,
-      options: q.options,
-      answer: [q.answer],
-      multi: false,
-      explanation: q.explanation,
-    }));
-  }
-  return QUESTIONS_DATA.mlT11.map((q) => ({
-    bank: 't11',
+  return QUESTIONS_DATA.mlMcq.map((q) => ({
+    bank: 'ml',
     idx: q.idx,
-    storageKey: String(q.num),
-    topic: `Tag ${q.tag} · Q${q.num}`,
-    source: 'ML T11 Recommenders Quiz',
+    storageKind: q.storageKind,
+    storageKey: q.storageKey,
+    topicKey: q.topicKey,
+    topic: q.topicLabel,
+    source: q.source,
     question: q.question,
     options: q.options,
     answer: q.answer,
@@ -89,8 +83,8 @@ function buildBank(bank: BankId): UnifiedQuestion[] {
   }));
 }
 
-function getSavedSelection(bank: BankId, q: UnifiedQuestion): { sel: number[]; done: boolean } {
-  if (bank === 'cv') {
+function getSavedSelection(q: UnifiedQuestion): { sel: number[]; done: boolean } {
+  if (q.storageKind === 'cv') {
     const saved = readJsonStorage<CvMcqSaved>('cv-mcq-v2', {})[q.storageKey];
     if (saved === undefined || saved === null) return { sel: [], done: false };
     if (typeof saved === 'number') {
@@ -98,30 +92,38 @@ function getSavedSelection(bank: BankId, q: UnifiedQuestion): { sel: number[]; d
     }
     return { sel: saved, done: true };
   }
-  if (bank === 't04') {
+  if (q.storageKind === 't04') {
     const saved = readJsonStorage<MlT04Saved>('t04-drill-v1', {})[q.storageKey];
     return typeof saved === 'number' ? { sel: [saved], done: true } : { sel: [], done: false };
   }
-  const saved = readJsonStorage<MlT11Saved>('t11-reviewer-v1', {})[q.storageKey];
-  if (!saved || !saved.done || !Array.isArray(saved.sel)) return { sel: [], done: false };
-  return { sel: saved.sel, done: true };
+  if (q.storageKind === 't11') {
+    const saved = readJsonStorage<MlT11Saved>('t11-reviewer-v1', {})[q.storageKey];
+    if (!saved || !saved.done || !Array.isArray(saved.sel)) return { sel: [], done: false };
+    return { sel: saved.sel, done: true };
+  }
+  const saved = readJsonStorage<MlExtraSaved>('ml-extra-mcq-v1', {})[q.storageKey];
+  return typeof saved === 'number' ? { sel: [saved], done: true } : { sel: [], done: false };
 }
 
-function saveSelection(bank: BankId, q: UnifiedQuestion, sel: number[]) {
-  if (bank === 'cv') {
+function saveSelection(q: UnifiedQuestion, sel: number[]) {
+  if (q.storageKind === 'cv') {
     const store = readJsonStorage<CvMcqSaved>('cv-mcq-v2', {});
     store[q.storageKey] = q.multi ? [...sel].sort((a, b) => a - b) : (sel[0] ?? -1);
     writeJsonStorage('cv-mcq-v2', store);
-  } else if (bank === 't04') {
+  } else if (q.storageKind === 't04') {
     const store = readJsonStorage<MlT04Saved>('t04-drill-v1', {});
     store[q.storageKey] = sel[0] ?? 0;
     writeJsonStorage('t04-drill-v1', store);
-  } else {
+  } else if (q.storageKind === 't11') {
     const store = readJsonStorage<MlT11Saved>('t11-reviewer-v1', {});
     const prev = store[q.storageKey];
     const attempts = prev?.attempts ? [...prev.attempts, sel] : [sel];
     store[q.storageKey] = { sel, done: true, attempts };
     writeJsonStorage('t11-reviewer-v1', store);
+  } else {
+    const store = readJsonStorage<MlExtraSaved>('ml-extra-mcq-v1', {});
+    store[q.storageKey] = sel[0] ?? 0;
+    writeJsonStorage('ml-extra-mcq-v1', store);
   }
   emitProgressUpdate();
 }
@@ -144,17 +146,43 @@ export function PracticeArena() {
   const [examSubmitted, setExamSubmitted] = React.useState<boolean>(false);
   const [secondsLeft, setSecondsLeft] = React.useState<number>(20 * 60);
 
-  // Parse initial deep-link ?bank=cv|t04|t11&q=idx
+  // Parse initial deep-link ?bank=cv|ml|t04|t11&topic=t05&q=idx
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const b = params.get('bank');
     const qParam = params.get('q');
-    const targetBank: BankId = b === 't04' || b === 't11' || b === 'cv' ? b : 'cv';
-    setBank(targetBank);
-    if (qParam !== null) {
-      const idx = Number(qParam);
-      if (Number.isFinite(idx) && idx >= 0) setCursor(idx);
+    const topicParam = params.get('topic');
+    const idx = qParam !== null ? Number(qParam) : NaN;
+
+    if (b === 'ml' || b === 't04' || b === 't11') {
+      setBank('ml');
+      if (b === 't04') {
+        if (Number.isFinite(idx) && idx >= 0) {
+          const hit = QUESTIONS_DATA.mlMcq.find((m) => m.storageKind === 't04' && m.storageKey === String(idx));
+          if (hit) setCursor(hit.idx);
+        } else {
+          setTopicFilter('T04 · Model Evaluation');
+        }
+      } else if (b === 't11') {
+        if (Number.isFinite(idx) && idx >= 0) {
+          const t11Items = QUESTIONS_DATA.mlMcq.filter((m) => m.storageKind === 't11');
+          const hit = t11Items[idx];
+          if (hit) setCursor(hit.idx);
+        } else {
+          setTopicFilter('T11 · Recommender Systems');
+        }
+      } else {
+        if (topicParam) {
+          const matchTopic = QUESTIONS_DATA.mlMcq.find((m) => m.topicKey === topicParam)?.topicLabel;
+          if (matchTopic) setTopicFilter(matchTopic);
+        }
+        if (Number.isFinite(idx) && idx >= 0) setCursor(idx);
+      }
+      return;
     }
+
+    setBank('cv');
+    if (Number.isFinite(idx) && idx >= 0) setCursor(idx);
   }, []);
 
   // Keep page color theme synced with active bank (CV teal vs ML indigo)
@@ -190,14 +218,14 @@ export function PracticeArena() {
     let correct = 0;
     let missed = 0;
     for (const q of allQuestions) {
-      const s = getSavedSelection(bank, q);
+      const s = getSavedSelection(q);
       if (!s.done) continue;
       answered++;
       if (sameIndexSet(s.sel, q.answer)) correct++;
       else missed++;
     }
     return { total: allQuestions.length, answered, correct, missed };
-  }, [allQuestions, bank, version]);
+  }, [allQuestions, version]);
 
   const filteredQuestions = React.useMemo(() => {
     const kw = search.trim().toLowerCase();
@@ -207,7 +235,7 @@ export function PracticeArena() {
         return false;
       }
       if (statusFilter !== 'all') {
-        const s = getSavedSelection(bank, q);
+        const s = getSavedSelection(q);
         if (statusFilter === 'unanswered' && s.done) return false;
         if (statusFilter === 'correct' && (!s.done || !sameIndexSet(s.sel, q.answer))) return false;
         if (statusFilter === 'missed' && (!s.done || sameIndexSet(s.sel, q.answer))) return false;
@@ -221,7 +249,7 @@ export function PracticeArena() {
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
     return copy;
-  }, [allQuestions, topicFilter, statusFilter, search, shuffled, bank, version]);
+  }, [allQuestions, topicFilter, statusFilter, search, shuffled, version]);
 
   const activeList = mode === 'exam' && examQueue.length ? examQueue : filteredQuestions;
   const safeCursor = Math.min(cursor, Math.max(0, activeList.length - 1));
@@ -235,7 +263,7 @@ export function PracticeArena() {
     if (mode === 'exam') {
       setPending(examAnswers[currentQ.idx] || []);
     } else {
-      const saved = getSavedSelection(bank, currentQ);
+      const saved = getSavedSelection(currentQ);
       setPending(saved.done ? saved.sel : []);
     }
   }, [currentQ?.idx, mode, bank, version]);
@@ -245,8 +273,8 @@ export function PracticeArena() {
     if (mode === 'exam') {
       return { sel: examAnswers[currentQ.idx] || [], done: examSubmitted };
     }
-    return getSavedSelection(bank, currentQ);
-  }, [currentQ, mode, bank, examAnswers, examSubmitted, version]);
+    return getSavedSelection(currentQ);
+  }, [currentQ, mode, examAnswers, examSubmitted, version]);
 
   const startTimedExam = (size: 10 | 20 | 30) => {
     const pool = [...filteredQuestions.length ? filteredQuestions : allQuestions];
@@ -271,7 +299,7 @@ export function PracticeArena() {
 
     if (mode === 'study') {
       if (!currentQ.multi) {
-        saveSelection(bank, currentQ, [optIdx]);
+        saveSelection(currentQ, [optIdx]);
         setPending([optIdx]);
         setVersion((v) => v + 1);
       } else {
@@ -292,15 +320,15 @@ export function PracticeArena() {
 
   const handleCheckMulti = () => {
     if (!currentQ || !pending.length) return;
-    saveSelection(bank, currentQ, pending);
+    saveSelection(currentQ, pending);
     setVersion((v) => v + 1);
   };
 
   const handleResetBank = () => {
     if (!window.confirm('Clear all saved answers for this question bank?')) return;
-    const key = bank === 'cv' ? 'cv-mcq-v2' : bank === 't04' ? 't04-drill-v1' : 't11-reviewer-v1';
+    const keys = bank === 'cv' ? ['cv-mcq-v2'] : ['t04-drill-v1', 't11-reviewer-v1', 'ml-extra-mcq-v1'];
     try {
-      localStorage.removeItem(key);
+      for (const k of keys) localStorage.removeItem(k);
     } catch {
       // ignore
     }
@@ -357,7 +385,7 @@ export function PracticeArena() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <Badge variant="accent" className="mb-1.5">
-            248 Total Questions · Exam-Prep Trainer
+            {QUESTIONS_DATA.cvMcq.length + QUESTIONS_DATA.mlMcq.length} Total Questions · Exam-Prep Trainer
           </Badge>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Practice &amp; Mock Exam Arena
@@ -376,9 +404,8 @@ export function PracticeArena() {
           }}
         >
           <TabsList>
-            <TabsTrigger value="cv">CV MCQ (143)</TabsTrigger>
-            <TabsTrigger value="t04">ML T04 (44)</TabsTrigger>
-            <TabsTrigger value="t11">ML T11 (61)</TabsTrigger>
+            <TabsTrigger value="cv">CV MCQ ({QUESTIONS_DATA.cvMcq.length})</TabsTrigger>
+            <TabsTrigger value="ml">ML MCQ ({QUESTIONS_DATA.mlMcq.length})</TabsTrigger>
           </TabsList>
         </Tabs>
       </div>
@@ -550,7 +577,7 @@ export function PracticeArena() {
             const st =
               mode === 'exam'
                 ? { sel: examAnswers[q.idx] || [], done: examSubmitted }
-                : getSavedSelection(bank, q);
+                : getSavedSelection(q);
             const hasPick = st.sel.length > 0;
             const isCorrect = st.done && sameIndexSet(st.sel, q.answer);
             const isWrong = st.done && hasPick && !isCorrect;

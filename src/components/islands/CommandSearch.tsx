@@ -7,6 +7,7 @@ import {
 } from '@/components/ui/command';
 import { Badge } from '@/components/ui/badge';
 import { cn, withBase } from '@/lib/utils';
+import { QUESTIONS_DATA } from '@/lib/progress';
 import { BookOpen, Eye, Brain, HelpCircle, ArrowRight } from 'lucide-react';
 
 export interface SearchEntry {
@@ -176,7 +177,7 @@ export function CommandSearch({
     { id: 'all', label: 'All (25 Modules)' },
     { id: 'cv', label: 'Computer Vision' },
     { id: 'ml', label: 'Machine Learning' },
-    { id: 'question', label: 'Questions (248)' },
+    { id: 'question', label: `Questions (${QUESTIONS_DATA.cvMcq.length + QUESTIONS_DATA.mlMcq.length})` },
   ];
 
   return (

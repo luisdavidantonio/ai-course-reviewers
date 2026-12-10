@@ -49,12 +49,12 @@ export function CourseOverview({ courseId }: { courseId: CourseId }) {
         secondaryStat: `${snap.cv.mcqAnswered} / ${snap.cv.mcqTotal} MCQs answered (${snap.cv.mcqCorrect} correct)`,
       };
     }
-    const quizDone = snap.ml.t04Answered + snap.ml.t11Answered;
-    const quizTot = snap.ml.t04Total + snap.ml.t11Total;
+    const quizDone = snap.ml.mcqAnswered;
+    const quizTot = snap.ml.mcqTotal;
     return {
       pct: Math.round(((snap.ml.confCount + quizDone) / Math.max(1, 12 + quizTot)) * 100),
       primaryStat: `${snap.ml.confCount} / 12 topics marked confident`,
-      secondaryStat: `${quizDone} / ${quizTot} drill & quiz items solved (${snap.ml.t04Correct + snap.ml.t11Correct} correct)`,
+      secondaryStat: `${quizDone} / ${quizTot} ML MCQs solved (${snap.ml.mcqCorrect} correct)`,
     };
   }, [snap, courseId]);
 
@@ -80,7 +80,7 @@ export function CourseOverview({ courseId }: { courseId: CourseId }) {
                 </a>
               </Button>
               <Button asChild variant="outline">
-                <a href={withBase(`/practice/?bank=${courseId === 'cv' ? 'cv' : 't04'}`)}>
+                <a href={withBase(`/practice/?bank=${courseId === 'cv' ? 'cv' : 'ml'}`)}>
                   <GraduationCap className="h-4 w-4 text-primary" />
                   <span>Practice Arena</span>
                 </a>

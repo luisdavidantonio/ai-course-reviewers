@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { getProgressSnapshot, type ProgressSnapshot } from '@/lib/progress';
+import { getProgressSnapshot, QUESTIONS_DATA, type ProgressSnapshot } from '@/lib/progress';
 import { getModule } from '@/data/courses';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -29,8 +29,9 @@ export function DashboardProgress() {
           100
       )
     : 0;
-  const mlTotalItems = snap ? 12 + snap.ml.t04Total + snap.ml.t11Total : 117;
-  const mlDoneItems = snap ? snap.ml.confCount + snap.ml.t04Answered + snap.ml.t11Answered : 0;
+  const mlQuizTotal = snap ? snap.ml.mcqTotal : QUESTIONS_DATA.mlMcq.length;
+  const mlTotalItems = 12 + mlQuizTotal;
+  const mlDoneItems = snap ? snap.ml.confCount + snap.ml.mcqAnswered : 0;
   const mlPct = snap ? Math.round((mlDoneItems / Math.max(1, mlTotalItems)) * 100) : 0;
 
   const cvResumeSlug = snap?.cv.lastTab && getModule('cv', snap.cv.lastTab) ? snap.cv.lastTab : 'ess';
@@ -151,7 +152,7 @@ export function DashboardProgress() {
               variant="outline"
               style={{ borderColor: 'var(--ml-border)', color: 'var(--ml-ink)' }}
             >
-              13 Modules · 105 Questions
+              13 Modules · {mlQuizTotal} Questions
             </Badge>
           </div>
           <CardTitle className="text-2xl pt-2" style={{ color: 'var(--ml-ink)' }}>
@@ -181,9 +182,9 @@ export function DashboardProgress() {
                 Topics Confident: <strong style={{ color: 'var(--ml-ink)' }}>{snap ? `${snap.ml.confCount}/12` : '—'}</strong>
               </span>
               <span>
-                T04 + T11 Quizzes:{' '}
+                ML Practice Bank:{' '}
                 <strong style={{ color: 'var(--ml-ink)' }}>
-                  {snap ? `${snap.ml.t04Answered + snap.ml.t11Answered}/105` : '—'}
+                  {snap ? `${snap.ml.mcqAnswered}/${mlQuizTotal}` : '—'}
                 </strong>
               </span>
             </div>
@@ -207,12 +208,12 @@ export function DashboardProgress() {
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
             <a
-              href={withBase('/practice/?bank=t04')}
+              href={withBase('/practice/?bank=ml')}
               className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-bold"
               style={{ backgroundColor: 'var(--ml-accent)', color: 'var(--ml-ink)' }}
             >
               <GraduationCap className="h-4 w-4" />
-              <span>105 Qs</span>
+              <span>{mlQuizTotal} Qs</span>
             </a>
           </div>
         </CardContent>

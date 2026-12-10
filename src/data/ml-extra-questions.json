@@ -1,0 +1,1931 @@
+[
+  {
+    "id": "t01-01",
+    "topicKey": "t01",
+    "topicLabel": "T01 · Introduction to ML",
+    "subtopic": "Mitchell T-P-E",
+    "question": "In Tom Mitchell's 1998 formal definition of machine learning, what must improve with experience E?",
+    "options": [
+      "Performance P on tasks in T",
+      "Size of the training dataset",
+      "Number of tuned model parameters",
+      "Speed of offline preprocessing"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Mitchell defines learning via the triple ⟨T, P, E⟩: a program learns from experience E with respect to task class T and performance measure P if its performance P on tasks in T improves with E."
+  },
+  {
+    "id": "t01-02",
+    "topicKey": "t01",
+    "topicLabel": "T01 · Introduction to ML",
+    "subtopic": "Spam T-P-E",
+    "question": "For an email spam filter that learns as a user labels inbox messages, which role is experience E?",
+    "options": [
+      "Fraction of unseen emails filtered correctly",
+      "Labeled stream of past inbox messages",
+      "Classifying each arriving email as spam",
+      "Ratio of blocked ham to delivered spam"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "In the lecture spam exercise, T is classifying emails as spam or not spam, P is classification accuracy (or cost-sensitive precision/recall), and E is the user-labeled archive of prior emails."
+  },
+  {
+    "id": "t01-03",
+    "topicKey": "t01",
+    "topicLabel": "T01 · Introduction to ML",
+    "subtopic": "History & Definitions",
+    "question": "Which distinction accurately contrasts Arthur Samuel's 1952 contribution with his 1959 checkers paper?",
+    "options": [
+      "1952 introduced LSTMs; 1959 defined boosting",
+      "1952 proved PAC bounds; 1959 coined AI",
+      "1952 coined 'machine learning'; 1959 defined it",
+      "1952 built Perceptron; 1959 proposed backpropagation"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Samuel coined the phrase 'machine learning' in 1952 for his IBM checkers work, whereas his classic textbook definition ('ability to learn without being explicitly programmed') appeared in his 1959 paper."
+  },
+  {
+    "id": "t01-04",
+    "topicKey": "t01",
+    "topicLabel": "T01 · Introduction to ML",
+    "subtopic": "Why ML",
+    "question": "What does the 'knowledge-engineering bottleneck' describe as a motivation for machine learning?",
+    "options": [
+      "Hardware memory limits during minimax search",
+      "Shortage of labeled images on public hubs",
+      "Rising cost of renting GPU compute clusters",
+      "Difficulty encoding expert rules by hand"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "For perceptual or complex tasks such as speech, faces, or spam filtering, domain experts cannot articulate explicit, exhaustive if-then rules, motivating systems that induce rules from data."
+  },
+  {
+    "id": "t01-05",
+    "topicKey": "t01",
+    "topicLabel": "T01 · Introduction to ML",
+    "subtopic": "Feedback Loop",
+    "question": "During the iterative ML workflow, which split may guide hyperparameter and model choices without biasing the final evaluation?",
+    "options": [
+      "Production traffic logged after rollout",
+      "Validation split held out from training",
+      "Test split reserved for final error",
+      "Raw unsplit dataset before preprocessing"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Iterative model selection uses validation performance to choose hyperparameters or algorithms. Repeatedly adjusting design choices in response to test scores turns the test set into validation data."
+  },
+  {
+    "id": "t01-06",
+    "topicKey": "t01",
+    "topicLabel": "T01 · Introduction to ML",
+    "subtopic": "Designing a Learner",
+    "question": "Which four choices define the design of a machine learning system in the checkers framework?",
+    "options": [
+      "Splits, loss, batch size, optimizer",
+      "Features, scaler, kernel, validation fold",
+      "Experience, target function, representation, learner",
+      "Sensors, actuators, reward, policy table"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Designing a learning system requires choosing: (1) training experience, (2) exact target function, (3) function representation, and (4) weight-update learning algorithm."
+  },
+  {
+    "id": "t01-07",
+    "topicKey": "t01",
+    "topicLabel": "T01 · Introduction to ML",
+    "subtopic": "Learning Paradigms",
+    "question": "A learner trains on 500 expert-labeled scans plus 50,000 unlabeled hospital scans. Which paradigm does this describe?",
+    "options": [
+      "Reinforcement learning from delayed rewards",
+      "Unsupervised clustering of raw patient scans",
+      "Tabular Markov decision control policies",
+      "Semi-supervised learning (labeled + unlabeled)"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Semi-supervised learning leverages a small labeled set alongside abundant unlabeled data when annotations are costly to collect."
+  },
+  {
+    "id": "t01-08",
+    "topicKey": "t01",
+    "topicLabel": "T01 · Introduction to ML",
+    "subtopic": "ML vs AI",
+    "question": "How is machine learning positioned relative to Artificial Intelligence and Herbert Simon's view of learning?",
+    "options": [
+      "Subfield of AI learning from experience",
+      "Strict superset containing symbolic search",
+      "Unrelated branch limited to linear regression",
+      "Engineering subfield restricted to neural nets"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Machine Learning is a subfield of AI focused on systems that improve performance from experience (matching Simon's broad definition of learning), alongside symbolic logic, search, and planning."
+  },
+  {
+    "id": "t01-09",
+    "topicKey": "t01",
+    "topicLabel": "T01 · Introduction to ML",
+    "subtopic": "History Anchors",
+    "question": "Why did Minsky and Papert highlight XOR when analyzing Frank Rosenblatt's single-layer Perceptron (1957)?",
+    "options": [
+      "Perceptrons require continuous outputs on XOR",
+      "Hebbian updates only operate on binary trees",
+      "Single linear split fails non-linear patterns",
+      "Weight updates diverge whenever inputs equal one"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "A single Perceptron implements one linear threshold boundary, which cannot separate non-linearly separable patterns like XOR without hidden layers and non-linear activations."
+  },
+  {
+    "id": "t01-10",
+    "topicKey": "t01",
+    "topicLabel": "T01 · Introduction to ML",
+    "subtopic": "Task Types",
+    "question": "Predicting a student's exact continuous numerical exam score from study hours and attendance is an example of:",
+    "options": [
+      "Dimensionality reduction into orthogonal components",
+      "Partitional clustering without supervision",
+      "Multiclass discrete category classification",
+      "Regression over a continuous real output"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Regression learns a mapping to continuous numeric values, whereas classification assigns discrete labels from a finite category set."
+  },
+  {
+    "id": "t01-11",
+    "topicKey": "t01",
+    "topicLabel": "T01 · Introduction to ML",
+    "subtopic": "Landmark Algorithms",
+    "question": "What key advantage did Hochreiter and Schmidhuber's LSTM (1997) introduce for sequential learning?",
+    "options": [
+      "Gated memory stops vanishing gradients",
+      "Analytical closed-form solution via normal equations",
+      "Exact pruning of minimax search game trees",
+      "Zero-parameter lazy storage of raw sequences"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "LSTMs added memory gates that preserve gradient flow across thousands of sequence steps, overcoming the vanishing-gradient bottleneck of vanilla recurrent networks."
+  },
+  {
+    "id": "t01-12",
+    "topicKey": "t01",
+    "topicLabel": "T01 · Introduction to ML",
+    "subtopic": "Active Learning",
+    "question": "How does active learning differ from standard passive supervised learning?",
+    "options": [
+      "Replaces training labels with cluster centroids",
+      "Queries labels for uncertain points",
+      "Updates model weights solely on the test split",
+      "Discards features with low Pearson correlation"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Active learning allows the algorithm to actively request oracle labels for the most uncertain or informative unlabeled examples, cutting annotation cost."
+  },
+
+  {
+    "id": "t02-01",
+    "topicKey": "t02",
+    "topicLabel": "T02 · Supervised Learning",
+    "subtopic": "Empirical Risk",
+    "question": "Two lines achieve empirical losses E(A) = 2.5 and E(B) = 0.5 on the training set. What is the argmin over {A, B}?",
+    "options": [
+      "Candidate hypothesis B with lower risk",
+      "Value 0.5 itself rather than B",
+      "Midpoint hypothesis averaging weights of A and B",
+      "Value 2.5 maximizing margin on training data"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Whereas min returns the lowest objective value (0.5), argmin returns the candidate argument that attains it—namely hypothesis B."
+  },
+  {
+    "id": "t02-02",
+    "topicKey": "t02",
+    "topicLabel": "T02 · Supervised Learning",
+    "subtopic": "Gradient Descent Demo",
+    "question": "Why does the half-MSE cost J(w) = (1/2N) Σ(ŷᵢ − yᵢ)² include the ½ factor compared with standard MSE?",
+    "options": [
+      "Shifts optimal weights toward larger positive slopes",
+      "Cancels the factor of 2 in derivatives",
+      "Converts quadratic regression loss into hinge loss",
+      "Normalizes gradients against feature correlation"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Differentiating (ŷᵢ − yᵢ)² brings down a factor of 2, which cancels ½ cleanly without changing the location of the minimizing line."
+  },
+  {
+    "id": "t02-03",
+    "topicKey": "t02",
+    "topicLabel": "T02 · Supervised Learning",
+    "subtopic": "Conditioning",
+    "question": "In the linear-regression contour plot, what geometric condition causes a narrow, elongated valley with high condition number κ(XᵀX)?",
+    "options": [
+      "Exact zero intercept across every input sample",
+      "Small training sample count under 100 rows",
+      "Disparate feature scales or strong correlation",
+      "Using half-MSE instead of full squared error"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Steeply differing curvatures λ_max / λ_min create a narrow valley where a safe step size across the walls crawls slowly along the canyon floor. Standardizing balances ranges, though correlated columns can still leave κ large."
+  },
+  {
+    "id": "t02-04",
+    "topicKey": "t02",
+    "topicLabel": "T02 · Supervised Learning",
+    "subtopic": "Losses",
+    "question": "Comparing linear regression with squared loss against linear models using hinge loss max{0, 1 − y·h(x)}, which statement holds?",
+    "options": [
+      "Hinge loss is strictly non-convex in parameters",
+      "Squared loss vanishes past margin one",
+      "Only squared loss achieves zero training risk",
+      "Convex hinge lacks derivative at 1"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Both squared loss and hinge loss are convex in linear parameters w, but hinge loss has a sharp kink at y·h(x) = 1 where its derivative jumps."
+  },
+  {
+    "id": "t02-05",
+    "topicKey": "t02",
+    "topicLabel": "T02 · Supervised Learning",
+    "subtopic": "i.i.d. Assumption",
+    "question": "If the dataset records multiple hospital visits per patient, why can naive row-level random splitting violate i.i.d. testing?",
+    "options": [
+      "Features within one visit must remain uncorrelated",
+      "Same-patient visits share train/test dependencies",
+      "Random row splits always duplicate class priors",
+      "Standardizing requires grouping every patient row"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "The i.i.d. assumption expects independently drawn cases (visits by one patient are dependent). Grouping splits by patient prevents leakage of patient-specific traits into the test score."
+  },
+  {
+    "id": "t02-06",
+    "topicKey": "t02",
+    "topicLabel": "T02 · Supervised Learning",
+    "subtopic": "Convexity",
+    "question": "Why does gradient descent converge to a global optimum on linear least squares yet risk poor local optima on multilayer ANNs?",
+    "options": [
+      "Linear models update parameters in random order",
+      "Linear models restrict step sizes to binary steps",
+      "Squared linear loss is convex; nested activations aren't",
+      "Neural networks prohibit feature standardization upfront"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "A linear predictor composed with squared loss yields a convex bowl with no spurious local minima, whereas composing non-linear layers in ANNs creates non-convex landscapes."
+  },
+  {
+    "id": "t02-07",
+    "topicKey": "t02",
+    "topicLabel": "T02 · Supervised Learning",
+    "subtopic": "Data Leakage",
+    "question": "When applying z-score standardization z = (x − μ)/σ before model evaluation, how must μ and σ be computed?",
+    "options": [
+      "Computed on the combined full table first",
+      "Estimated independently on the held-out test split",
+      "Fixed to zero and one for every dataset",
+      "Fitted on training data, then applied everywhere"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Fitting μ and σ (or imputers/encoders) on validation or test rows leaks test distribution statistics into preprocessing. Fit strictly on the training fold and transform held-out splits with those saved values."
+  },
+  {
+    "id": "t02-08",
+    "topicKey": "t02",
+    "topicLabel": "T02 · Supervised Learning",
+    "subtopic": "ERM Caveat",
+    "question": "Why can minimizing empirical risk E(h | X) on the training set fail to deliver good generalization?",
+    "options": [
+      "Overly expressive hypotheses fit noise instead of g",
+      "Empirical averages underestimate gradient step sizes",
+      "Squared loss forbids linear decision boundaries",
+      "Training sets always lack categorical attributes"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "A flexible hypothesis space H can achieve near-zero training risk by memorizing idiosyncratic noise in the sample, hurting accuracy on unseen future examples."
+  },
+  {
+    "id": "t02-09",
+    "topicKey": "t02",
+    "topicLabel": "T02 · Supervised Learning",
+    "subtopic": "When to Use ML",
+    "question": "Which prerequisite is essential before applying supervised ML rather than solving a problem analytically?",
+    "options": [
+      "Exact analytical equation already links inputs to target",
+      "Uniform random labels lacking any underlying structure",
+      "Pattern exists without closed-form rule, plus data",
+      "Linearly separable classes in every two features"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Supervised ML requires (1) a genuine underlying pattern, (2) difficulty writing it down cleanly as a closed-form equation or rule, and (3) representative data."
+  },
+  {
+    "id": "t02-10",
+    "topicKey": "t02",
+    "topicLabel": "T02 · Supervised Learning",
+    "subtopic": "Categorical Encoding",
+    "question": "Why should nominal unordered categories (e.g. 'red', 'blue', 'green') use one-hot encoding rather than integers 1, 2, 3?",
+    "options": [
+      "Integer codes always trigger division by zero",
+      "One-hot vectors automatically prevent class imbalance",
+      "Label encoding doubles training runtime in k-NN",
+      "Integers imply false ordering and midpoint distances"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Assigning 1, 2, 3 imposes spurious arithmetic order and distances (making 'blue' seem halfway between 'red' and 'green'); one-hot binary indicators keep unordered categories equidistant."
+  },
+  {
+    "id": "t02-11",
+    "topicKey": "t02",
+    "topicLabel": "T02 · Supervised Learning",
+    "subtopic": "Statistical Significance",
+    "question": "In a non-parametric rank test comparing classifiers across datasets, what does a small p-value (e.g. p = 0.01) directly measure?",
+    "options": [
+      "Rarity of such ranks under equal-performance null",
+      "Probability that the top classifier is always right",
+      "Exact percentage margin in classification accuracy",
+      "Fraction of datasets free of label noise"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "A p-value measures how extreme the observed test statistic would be if the global null hypothesis (equal performance across algorithms) held; it gives evidence against equality, not effect magnitude."
+  },
+  {
+    "id": "t02-12",
+    "topicKey": "t02",
+    "topicLabel": "T02 · Supervised Learning",
+    "subtopic": "Step Size",
+    "question": "If gradient descent with fixed learning rate α oscillates with rising cost J(w) after each update, what is the primary cause?",
+    "options": [
+      "Gradient vanished at an interior flat plateau",
+      "Learning rate α is too large and overshoots",
+      "Half-MSE cost cannot decrease under convex loss",
+      "Dataset features were normalized to zero mean"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "When step size α is too large relative to local curvature, updates jump across the valley walls to higher cost values, causing divergence rather than steady descent."
+  },
+
+  {
+    "id": "t03-01",
+    "topicKey": "t03",
+    "topicLabel": "T03 · Lazy Learning: k-NN, IBL, CBR",
+    "subtopic": "Eager vs Lazy",
+    "question": "How do lazy learners (k-NN, CBR) differ fundamentally from eager learners (decision trees, SVMs) in when generalization happens?",
+    "options": [
+      "Lazy defers approximation until query time arrives",
+      "Eager defers weight fitting until inference starts",
+      "Lazy compresses data into one global polynomial",
+      "Eager retains every raw training row unindexed"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Lazy learners store training examples and build local approximations on demand for each query, whereas eager learners fit one global summary model upfront during training."
+  },
+  {
+    "id": "t03-02",
+    "topicKey": "t03",
+    "topicLabel": "T03 · Lazy Learning: k-NN, IBL, CBR",
+    "subtopic": "1-NN & Cover-Hart",
+    "question": "Under infinite i.i.d. samples, how does 1-Nearest Neighbour asymptotic error compare to the Bayes optimal error R* (Cover & Hart)?",
+    "options": [
+      "Never exceeds the exact Bayes risk R*",
+      "Bounded above by roughly twice Bayes risk",
+      "Always equals 50% regardless of class overlap",
+      "Shrinks to zero whenever data stay continuous"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Cover & Hart proved that as n → ∞, asymptotic 1-NN error is at most R*(2 − C·R*/(C−1)) ≤ 2 R*(1 − R*) ≤ 2 R*, i.e., at most twice the Bayes optimal error rate."
+  },
+  {
+    "id": "t03-03",
+    "topicKey": "t03",
+    "topicLabel": "T03 · Lazy Learning: k-NN, IBL, CBR",
+    "subtopic": "Choosing k",
+    "question": "As k increases toward the full dataset size |D| in unweighted k-NN, what happens to bias, variance, and predictions?",
+    "options": [
+      "Variance rises while boundaries wrap single outliers",
+      "Training accuracy reaches 100% on noisy classes",
+      "Variance drops, bias rises, predicts global majority",
+      "Distance ratios force equal votes for all classes"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Large k smooths the boundary (cutting variance against single outliers at the cost of higher local bias); when k = |D|, every query returns the overall dataset majority class."
+  },
+  {
+    "id": "t03-04",
+    "topicKey": "t03",
+    "topicLabel": "T03 · Lazy Learning: k-NN, IBL, CBR",
+    "subtopic": "Distance Weighting",
+    "question": "Why does distance-weighted k-NN set neighbour weight wᵢ = 1 / d(x_q, xᵢ)² (with exact match if d = 0)?",
+    "options": [
+      "Removes the need to scale wide features",
+      "Guarantees zero runtime storage for training tables",
+      "Converts Manhattan distance into cosine similarity",
+      "Limits far neighbours' pull via 1/d²"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Weighting votes by inverse squared distance lets very close matches dominate distant neighbours inside the k-neighbourhood, making predictions far less sensitive to picking slightly too large k."
+  },
+  {
+    "id": "t03-05",
+    "topicKey": "t03",
+    "topicLabel": "T03 · Lazy Learning: k-NN, IBL, CBR",
+    "subtopic": "IB1 Coverage",
+    "question": "In the IB1 coverage guarantee (with tolerance ε, uncovered share γ, and confidence δ = 0.05), what does δ = 0.05 govern?",
+    "options": [
+      "Minimum test accuracy guaranteed on every query",
+      "At most 5% chance training draw misses coverage",
+      "Exact fraction of outliers trimmed from memory",
+      "Fixed learning rate applied to weight updates"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "In the IB1 PAC-style sample bound, 1 − δ = 95% bounds the probability of drawing a training sample that fails to ε-cover all but γ of the population; it does not directly guarantee 95% accuracy."
+  },
+  {
+    "id": "t03-06",
+    "topicKey": "t03",
+    "topicLabel": "T03 · Lazy Learning: k-NN, IBL, CBR",
+    "subtopic": "IB2 vs IB3",
+    "question": "Why did Aha, Kibler & Albert replace IB2 with IB3 when designing incremental instance-based learning?",
+    "options": [
+      "IB2 stores interior redundant points instead of borders",
+      "IB2 requires normalizing continuous inputs above ten",
+      "IB2 keeps noisy outliers since noise gets misclassified",
+      "IB2 forces complete retraining after each test point"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Because IB2 saves every misclassified point, noisy/mislabeled points are always misclassified and stored forever. IB3 tracks instance accuracy records ('wait and see') and drops unreliable exemplars."
+  },
+  {
+    "id": "t03-07",
+    "topicKey": "t03",
+    "topicLabel": "T03 · Lazy Learning: k-NN, IBL, CBR",
+    "subtopic": "Instance Reduction",
+    "question": "Which contrast correctly pairs Condensation (CNN) vs Edition (ENN) in instance reduction?",
+    "options": [
+      "CNN discards boundaries; ENN discards interior clusters",
+      "CNN drops outliers; ENN expands noisy boundary sets",
+      "Both require training a parametric neural network",
+      "CNN keeps boundary points; ENN scrubs noisy mismatches"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Condensation (CNN) keeps misclassified boundary points for high storage reduction (yet retains noise); Edition (ENN) deletes points disagreeing with their k-NN majority to scrub outliers; hybrid DROP3 combines both."
+  },
+  {
+    "id": "t03-08",
+    "topicKey": "t03",
+    "topicLabel": "T03 · Lazy Learning: k-NN, IBL, CBR",
+    "subtopic": "Voronoi Geometry",
+    "question": "Which property holds for the nearest-neighbour relationship in a 1-NN Voronoi diagram?",
+    "options": [
+      "Asymmetric: A→B doesn't imply inverse",
+      "Cell boundaries stay identical under L1 and L2",
+      "Deleting any interior point alters every Voronoi cell",
+      "Relation is strictly symmetric across every point pair"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Nearest-neighbour is asymmetric (point B can be A's closest neighbour while C sits even closer to B), and changing between L1 Manhattan and L2 Euclidean reshapes the Voronoi cell polygons."
+  },
+  {
+    "id": "t03-09",
+    "topicKey": "t03",
+    "topicLabel": "T03 · Lazy Learning: k-NN, IBL, CBR",
+    "subtopic": "CBR 4-RE Cycle",
+    "question": "What is the canonical order of the four phases in the Case-Based Reasoning (CBR) cycle?",
+    "options": [
+      "Reduce → Reweight → Regress → Recompute",
+      "Represent → Rank → Replace → Regularize",
+      "Retrieve → Reuse → Revise → Retain",
+      "Retrieve → Revise → Retain → Reuse"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "The 4-RE CBR cycle proceeds as: Retrieve similar past case(s), Reuse/adapt their solution, Revise after testing/repairing in context, and Retain verified new experience."
+  },
+  {
+    "id": "t03-10",
+    "topicKey": "t03",
+    "topicLabel": "T03 · Lazy Learning: k-NN, IBL, CBR",
+    "subtopic": "CBR Adaptation",
+    "question": "A car-diagnosis CBR system retrieves an electrical repair plan and replaces 'headlight fuse' with 'brake-light fuse' without changing steps. Which adaptation is this?",
+    "options": [
+      "Generative derivational replay from first principles",
+      "Null adaptation copying the retrieved label verbatim",
+      "Structural transformation inserting new test steps",
+      "Substitutional adaptation swapping matching parts"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Substitution preserves the retrieved plan skeleton while swapping specific components/parameters to fit the query; null leaves it untouched, transformation alters structure, and generative replays the derivation."
+  },
+  {
+    "id": "t03-11",
+    "topicKey": "t03",
+    "topicLabel": "T03 · Lazy Learning: k-NN, IBL, CBR",
+    "subtopic": "Retention Policy",
+    "question": "Under CBR's Oblivion-by-Goodness (OG) retention policy G ← G + α(r − G), what happens when a retained case proves unhelpful repeatedly?",
+    "options": [
+      "Its goodness score falls until it is evicted",
+      "All older cases in memory are wiped at once",
+      "Every misclassified query is copied twice into storage",
+      "Similarity weights automatically invert sign per feature"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Each failed outcome (r = 0) lowers goodness G toward 0, allowing the case base to evict low-utility or noisy cases instead of growing unboundedly."
+  },
+  {
+    "id": "t03-12",
+    "topicKey": "t03",
+    "topicLabel": "T03 · Lazy Learning: k-NN, IBL, CBR",
+    "subtopic": "Weaknesses",
+    "question": "Why can unweighted Euclidean k-NN perform poorly when 100 irrelevant noisy columns are added to 2 true signal features?",
+    "options": [
+      "Euclidean norms turn negative past 50 dimensions",
+      "Irrelevant columns drown signal in pairwise distances",
+      "Cross-validation splits require fewer than ten features",
+      "Majority voting cannot handle binary target labels"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Under Euclidean distance, noise across many irrelevant features adds variance equally alongside relevant features, washing out true proximity (curse of dimensionality)."
+  },
+
+  {
+    "id": "t05-01",
+    "topicKey": "t05",
+    "topicLabel": "T05 · Support Vector Machines",
+    "subtopic": "Max Margin & Support Vectors",
+    "question": "In a linear SVM trained with weight vector w, what are the margin width ρ and the effect of removing a point with αᵢ = 0?",
+    "options": [
+      "Margin is 2/‖w‖; removing αᵢ=0 changes nothing",
+      "Margin is 1/‖w‖; removing αᵢ=0 doubles bias",
+      "Margin is 2/‖w‖; all points shift decision boundary",
+      "Margin is ‖w‖²; deleting αᵢ=0 breaks feasibility"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Each canonical margin hyperplane sits distance 1/‖w‖ from the separator, giving total street width ρ = 2/‖w‖. Since w = Σ αᵢyᵢxᵢ only uses support vectors (αᵢ > 0), points with αᵢ = 0 do not affect the solution."
+  },
+  {
+    "id": "t05-02",
+    "topicKey": "t05",
+    "topicLabel": "T05 · Support Vector Machines",
+    "subtopic": "Reading Multipliers",
+    "question": "In a soft-margin SVM with cost parameter C, where does a training point with dual multiplier 0 < αᵢ < C lie?",
+    "options": [
+      "Strictly outside the margin with slack ξᵢ > 0",
+      "Exactly on the margin boundary with ξᵢ = 0",
+      "On the wrong side of the separator (ξᵢ > 1)",
+      "At the dataset centroid with zero constraint activity"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "By KKT complementarity: αᵢ = 0 is strictly outside the margin; 0 < αᵢ < C is a free support vector sitting right on yᵢ(wᵀxᵢ + b) = 1 (used to compute b); αᵢ = C hits the box cap (inside margin or misclassified)."
+  },
+  {
+    "id": "t05-03",
+    "topicKey": "t05",
+    "topicLabel": "T05 · Support Vector Machines",
+    "subtopic": "Why the Dual",
+    "question": "What are the two main reasons SVMs convert the constrained primal QP into the dual formulation?",
+    "options": [
+      "Eliminates parameter C and turns problem non-convex",
+      "Guarantees sparse weights directly in raw features",
+      "Simpler box bounds and inner-product kernel substitution",
+      "Forces all non-linear boundaries into linear rules"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "The dual simplifies constraints to 0 ≤ αᵢ ≤ C and Σ αᵢyᵢ = 0, and data vectors appear strictly inside inner products xᵢᵀxⱼ—allowing kernel K(xᵢ, xⱼ) replacement without computing φ(x)."
+  },
+  {
+    "id": "t05-04",
+    "topicKey": "t05",
+    "topicLabel": "T05 · Support Vector Machines",
+    "subtopic": "Soft Margin & C",
+    "question": "How does increasing the soft-margin regularization hyperparameter C toward very large values change the SVM trade-off?",
+    "options": [
+      "Widens margin while tolerating more training slack",
+      "Forces every training point to keep αᵢ = 0",
+      "Replaces RBF boundaries with strictly linear splits",
+      "Narrower margin fitting errors (overfit risk)"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "In min ½‖w‖² + C Σ ξᵢ, large C heavily penalizes slack errors ξᵢ, shrinking the margin to fit training examples (lower bias, higher variance); C → ∞ recovers hard-margin SVM."
+  },
+  {
+    "id": "t05-05",
+    "topicKey": "t05",
+    "topicLabel": "T05 · Support Vector Machines",
+    "subtopic": "Mercer Condition",
+    "question": "According to Mercer's finite-sample Gram matrix condition, when is a symmetric function K(x, y) a valid kernel?",
+    "options": [
+      "Gram matrix isn't invertible when rows stay unique",
+      "Gram matrix Kᵢⱼ = K(xᵢ,xⱼ) is symmetric PSD",
+      "Every Gram entry must lie strictly within [0, 1]",
+      "Kernel function factorizes into explicit polynomials only"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "K is a valid inner-product kernel if its Gram matrix satisfies cᵀKc ≥ 0 (positive semidefinite) for every finite sample and coefficient vector c. Repeated points yield duplicate rows, so K can be singular yet still PSD."
+  },
+  {
+    "id": "t05-06",
+    "topicKey": "t05",
+    "topicLabel": "T05 · Support Vector Machines",
+    "subtopic": "VC Dimension",
+    "question": "What is the VC dimension of oriented hyperplanes in ℝⁿ, and why isn't VC dimension equal to parameter count?",
+    "options": [
+      "Always n; single parameters limit capacity to 1",
+      "Always 2ⁿ; extra dimensions forbid separating points",
+      "n + 1 in ℝⁿ; sin(αx) has 1 parameter, VC = ∞",
+      "2n + 1; polynomial kernels match exact sample size"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Oriented hyperplanes in ℝⁿ shatter up to n + 1 general-position points (lines in ℝ² shatter 3). Parameter count does not equal VC dimension: sin(αx) has one parameter α yet infinite VC dimension."
+  },
+  {
+    "id": "t05-07",
+    "topicKey": "t05",
+    "topicLabel": "T05 · Support Vector Machines",
+    "subtopic": "Perceptron vs SVM",
+    "question": "How does a trained linear SVM differ from the classical Perceptron on linearly separable data?",
+    "options": [
+      "Perceptron maximizes margin; SVM picks random split",
+      "SVM cannot separate classes without an RBF kernel",
+      "Perceptron solves a global dual QP over multipliers",
+      "Perceptron picks any separator; SVM picks max-margin"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "The Perceptron stops once training error hits zero, yielding one of infinitely many order-dependent lines; an SVM uniquely maximizes the margin to the nearest points on both sides."
+  },
+  {
+    "id": "t05-08",
+    "topicKey": "t05",
+    "topicLabel": "T05 · Support Vector Machines",
+    "subtopic": "Global Optimum",
+    "question": "Why does SVM training avoid the local-minimum trap common in multilayer neural networks?",
+    "options": [
+      "SVM solves a convex QP where local = global",
+      "SVM enforces orthogonal weights on every layer",
+      "Gradient boosting eliminates non-convex saddle valleys",
+      "Dual constraints limit multipliers to binary values"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "The SVM primal and dual objectives are convex quadratic programs over linear constraints, so any local optimum is guaranteed to be globally optimal (and unique when the Hessian is positive definite)."
+  },
+  {
+    "id": "t05-09",
+    "topicKey": "t05",
+    "topicLabel": "T05 · Support Vector Machines",
+    "subtopic": "Kernels",
+    "question": "Which kernel maps inputs implicitly into an infinite-dimensional feature space by weighting squared Euclidean distance exp(−γ‖x − y‖²)?",
+    "options": [
+      "Homogeneous quadratic polynomial kernel",
+      "Two-layer hyperbolic tangent sigmoid kernel",
+      "Gaussian Radial Basis Function (RBF) kernel",
+      "Unnormalized dot-product linear kernel"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "The Gaussian RBF kernel exp(−γ‖x − y‖²) corresponds to an infinite-dimensional Taylor feature expansion and places local similarity bumps centered around each support vector."
+  },
+  {
+    "id": "t05-10",
+    "topicKey": "t05",
+    "topicLabel": "T05 · Support Vector Machines",
+    "subtopic": "scikit-learn API",
+    "question": "Which statement accurately describes scikit-learn's `SVC` versus `LinearSVC`?",
+    "options": [
+      "LinearSVC supports RBF kernels and uses OvO voting",
+      "SVC omits multi-class support and uses Newton steps",
+      "Both require non-linear kernels even on linearly separable sets",
+      "SVC supports kernels with OvO; LinearSVC is linear-only"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "`SVC` (and `NuSVC`) solves the kernelized dual with one-versus-one multi-class voting, whereas `LinearSVC` has no kernel parameter and uses one-versus-rest by default."
+  },
+  {
+    "id": "t05-11",
+    "topicKey": "t05",
+    "topicLabel": "T05 · Support Vector Machines",
+    "subtopic": "Geometric vs Functional Margin",
+    "question": "Why is the geometric margin y(wᵀx + b)/‖w‖ preferred over the raw functional margin y(wᵀx + b)?",
+    "options": [
+      "Scale-invariant Euclidean distance, unlike functional margin",
+      "Functional margin vanishes whenever w equals unit length",
+      "Geometric margin removes bias term b completely",
+      "Functional margin turns negative for every support vector"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Scaling (w, b) by k > 0 inflates the functional margin y(wᵀx + b) arbitrarily without moving the separating line, whereas dividing by ‖w‖ gives the scale-invariant geometric distance."
+  },
+  {
+    "id": "t05-12",
+    "topicKey": "t05",
+    "topicLabel": "T05 · Support Vector Machines",
+    "subtopic": "Soft-margin Dual",
+    "question": "What is the ONLY structural change in the dual QP optimization problem when moving from hard-margin to soft-margin SVM?",
+    "options": [
+      "Dropping equality constraint Σ αᵢyᵢ = 0 completely",
+      "Adding upper box bound 0 ≤ αᵢ ≤ C",
+      "Replacing K(xᵢ, xⱼ) with Euclidean squared distance",
+      "Introducing quadratic slack penalties αᵢ² in objective"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Remarkably, slack variables ξᵢ disappear from the dual objective formula itself; the only change in the dual QP is bounding multipliers from above by αᵢ ≤ C."
+  },
+
+  {
+    "id": "t06-01",
+    "topicKey": "t06",
+    "topicLabel": "T06 · Feature Selection",
+    "subtopic": "Selection vs Projection",
+    "question": "How does feature selection differ from feature extraction / projection (such as PCA or LDA)?",
+    "options": [
+      "Selection picks original features unchanged; extraction combines them",
+      "Selection builds orthogonal axes; extraction keeps raw subset",
+      "Selection discards rows; extraction deletes noisy columns",
+      "Both require measuring fewer attributes only at train time"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Feature selection chooses a subset of original variables intact (preserving domain meaning and avoiding future measurement cost), whereas PCA/LDA create new combined variables requiring all inputs."
+  },
+  {
+    "id": "t06-02",
+    "topicKey": "t06",
+    "topicLabel": "T06 · Feature Selection",
+    "subtopic": "Search Strategies",
+    "question": "Across exhaustive, heuristic (greedy), and non-deterministic subset search over M features, which guarantees finding the optimal subset?",
+    "options": [
+      "Sequential forward generation in O(M) passes",
+      "Exhaustive O(2ᴹ) evaluation across every subset",
+      "Las Vegas randomized search stopped after 100 steps",
+      "Univariate ranking by highest Pearson correlation"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Only exhaustive search tests all 2ᴹ candidate subsets to certify global optimality; greedy heuristic search gets trapped in local choices, and any-time random search cannot certify optimality."
+  },
+  {
+    "id": "t06-03",
+    "topicKey": "t06",
+    "topicLabel": "T06 · Feature Selection",
+    "subtopic": "Filter vs Wrapper vs Embedded",
+    "question": "Which drawback characterizes Filter methods compared with Wrapper methods?",
+    "options": [
+      "Filters retrain the downstream classifier per subset",
+      "Filters require cross-validation on every feature pair",
+      "Filters ignore the target learner's inductive bias",
+      "Filters only work inside decision tree splits"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Filters evaluate subsets using intrinsic criteria (entropy, correlation, consistency) quickly and model-independently, so the selected subset may not suit a specific classifier's bias."
+  },
+  {
+    "id": "t06-04",
+    "topicKey": "t06",
+    "topicLabel": "T06 · Feature Selection",
+    "subtopic": "Embedded Methods",
+    "question": "Why are embedded methods (such as CART split selection) faster than wrappers while still remaining model-aware?",
+    "options": [
+      "Ignore class labels during attribute selection",
+      "Check all 2ᴹ subsets in parallel beforehand",
+      "Replace validation error with Pearson correlation",
+      "Integrate selection directly inside model training"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Embedded methods perform feature selection as part of the learning algorithm itself (no separate outer loop retraining candidate subsets), though the selection remains specific to that learner."
+  },
+  {
+    "id": "t06-05",
+    "topicKey": "t06",
+    "topicLabel": "T06 · Feature Selection",
+    "subtopic": "Entropy & IG",
+    "question": "A balanced dataset of 8 samples (4+, 4−; entropy 1 bit) is split by feature A into pure branches (4+, 0−) and (0+, 4−). What is IG(A)?",
+    "options": [
+      "0 bits because both branches have equal size",
+      "1 bit because conditional uncertainty drops to zero",
+      "0.5 bits after averaging the two leaf counts",
+      "2 bits from summing binary entropy across branches"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Both pure child branches have conditional entropy 0 bits, so weighted conditional entropy is 0 and Information Gain IG(A) = 1 − 0 = 1 bit."
+  },
+  {
+    "id": "t06-06",
+    "topicKey": "t06",
+    "topicLabel": "T06 · Feature Selection",
+    "subtopic": "Named Algorithms",
+    "question": "Which named algorithm scores subsets with `max I(C, f) − β Σ I(f, s)` using a greedy forward heuristic to trade relevance against redundancy?",
+    "options": [
+      "Focus breadth-first consistency search",
+      "Las Vegas Wrapper (LVW) accuracy search",
+      "Mutual Information Feature Selection (MIFS)",
+      "Univariate Guyon-Elisseeff Pearson ranking"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "MIFS greedily adds the feature f maximizing class mutual information I(C, f) penalized by β times total redundancy Σ I(f, s) with already selected features s."
+  },
+  {
+    "id": "t06-07",
+    "topicKey": "t06",
+    "topicLabel": "T06 · Feature Selection",
+    "subtopic": "Relief",
+    "question": "In the Relief algorithm, how does a randomly sampled instance update feature weight w(j)?",
+    "options": [
+      "Sets w(j) equal to inverse feature variance",
+      "Drops j whenever nearest miss shares value",
+      "Adds squared hit gap and subtracts miss gap",
+      "Subtracts hit mismatch and adds miss difference"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Relief decreases w(j) when feature j differs between instance I and its nearest same-class neighbour (hit), and increases w(j) when j separates I from its nearest opposite-class neighbour (miss)."
+  },
+  {
+    "id": "t06-08",
+    "topicKey": "t06",
+    "topicLabel": "T06 · Feature Selection",
+    "subtopic": "XOR Trap",
+    "question": "Why does Guyon & Elisseeff's univariate variable ranking often fail on an XOR target y = x₁ ⊕ x₂?",
+    "options": [
+      "Neither feature scores individually, so both get dropped",
+      "Pearson R returns +1 forcing infinite tie loops",
+      "Exhaustive O(2ᴹ) search ignores non-linear interactions",
+      "Mutual information treats XOR bits as identical copies"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "A variable useless on its own (zero single-variable correlation or information gain in XOR) can be essential jointly with another variable, causing univariate ranking to discard it."
+  },
+  {
+    "id": "t06-09",
+    "topicKey": "t06",
+    "topicLabel": "T06 · Feature Selection",
+    "subtopic": "Redundancy Trap",
+    "question": "Why is the statement 'selecting the k most relevant features yields the best k-feature subset' false?",
+    "options": [
+      "Information criteria penalize low-entropy features",
+      "Wrapping forces linear correlation below zero",
+      "Highly relevant features can be mutually redundant",
+      "Only orthogonal PCA components lack class relevance"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Relevance ≠ usefulness: the top k individually relevant columns are often near-duplicates sharing the same information, adding little compared to complementary features."
+  },
+  {
+    "id": "t06-10",
+    "topicKey": "t06",
+    "topicLabel": "T06 · Feature Selection",
+    "subtopic": "LVF vs LVW",
+    "question": "What separates Las Vegas Filter (LVF) from Las Vegas Wrapper (LVW) while both use non-deterministic random subset sampling?",
+    "options": [
+      "LVF searches forward greedily; LVW is exhaustive",
+      "LVF outputs feature weights; LVW creates projections",
+      "LVF deletes rows; LVW deletes duplicate labels",
+      "LVF checks consistency; LVW checks classifier error"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Both LVF and LVW sample random subsets anytime, but LVF is a fast consistency filter (keeping smallest subsets below γ inconsistencies), whereas LVW wraps a classifier using validation accuracy."
+  },
+  {
+    "id": "t06-11",
+    "topicKey": "t06",
+    "topicLabel": "T06 · Feature Selection",
+    "subtopic": "Focus",
+    "question": "Which evaluation criterion and search order does the Focus algorithm apply?",
+    "options": [
+      "Consistency checked exhaustively by growing subset size",
+      "Classification accuracy via backward greedy elimination",
+      "Mutual information via randomized Las Vegas jumps",
+      "Pearson R computed independently per column"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Focus searches subsets exhaustively in increasing size (breadth-first: 1, 2, …) and halts at the smallest subset achieving zero inconsistency rate (consistency filter)."
+  },
+  {
+    "id": "t06-12",
+    "topicKey": "t06",
+    "topicLabel": "T06 · Feature Selection",
+    "subtopic": "Reduction Axis",
+    "question": "How does feature selection differ structurally from T03 instance reduction on an m × d data table?",
+    "options": [
+      "Feature selection deletes rows; reduction deletes columns",
+      "Feature selection drops columns; reduction drops rows",
+      "Both strictly compress only categorical text attributes",
+      "Both discard columns while creating synthetic rows"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Feature selection reduces dimensionality by removing irrelevant or redundant columns (features), whereas instance/prototype reduction (CNN, ENN, DROP3) removes redundant or noisy rows (examples)."
+  },
+
+  {
+    "id": "t07-01",
+    "topicKey": "t07",
+    "topicLabel": "T07 · Clustering I: Hierarchical",
+    "subtopic": "Metric Axioms",
+    "question": "Why is the cosine dissimilarity 1 − cos(x, y) classified as a proximity measure rather than a true distance metric?",
+    "options": [
+      "Violates triangle inequality across non-collinear triples",
+      "Assigns strictly negative dissimilarity to equal vectors",
+      "Changes value whenever vector x and y swap",
+      "Cannot distinguish orthogonal vectors from parallel ones"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "While a metric satisfies non-negativity, identity, symmetry, and triangle inequality, 1 − cos(x, y) (like 1 − corr) generally violates the triangle inequality—making it a measure rather than a metric."
+  },
+  {
+    "id": "t07-02",
+    "topicKey": "t07",
+    "topicLabel": "T07 · Clustering I: Hierarchical",
+    "subtopic": "Jaccard Similarity",
+    "question": "Reader 1 borrowed books {A, B} and Reader 2 borrowed {B, C} out of a 10,000-book catalogue. What is their Jaccard similarity, and why use it?",
+    "options": [
+      "2/3 because catalogue size dominates common zeros",
+      "1/3, ignoring thousands of jointly absent books",
+      "9,997/10,000 by matching empty shelf zeroes",
+      "1/2 averaged over union of both shelves"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "|{B}| / |{A, B, C}| = 1/3. Jaccard ignores shared absences (0–0 matches), which would otherwise overwhelm sparse binary sets such as baskets or documents."
+  },
+  {
+    "id": "t07-03",
+    "topicKey": "t07",
+    "topicLabel": "T07 · Clustering I: Hierarchical",
+    "subtopic": "Single Linkage",
+    "question": "What cluster shape bias and noise vulnerability define Single-Linkage (MIN) agglomerative clustering?",
+    "options": [
+      "Forms tight equal spheres; resists bridge outliers",
+      "Splits large clusters; avoids dendrogram chaining",
+      "Traces elongated chains; vulnerable to bridge noise",
+      "Optimizes global SSE; creates cluster inversions"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Because MIN merges using the closest pair between clusters, it recovers sinuous non-elliptical shapes nicely, yet even a thin bridge of noisy points fuses separate clusters (chaining)."
+  },
+  {
+    "id": "t07-04",
+    "topicKey": "t07",
+    "topicLabel": "T07 · Clustering I: Hierarchical",
+    "subtopic": "Ward's Linkage",
+    "question": "Two singletons at x = 0 and x = 4 (SSE = 0 each) merge under Ward's method. What is the new cluster's SSE and Ward's link relationship?",
+    "options": [
+      "SSE stays 0; mirrors single linkage on norms",
+      "SSE = 4; matches unweighted Manhattan linkage",
+      "SSE = 16; maximizes pairwise diameter between clusters",
+      "SSE = 8; mirrors K-means variance objective ΔSSE"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Merging {0} and {4} puts mean at 2, giving SSE = (0 − 2)² + (4 − 2)² = 8. Ward's merges the pair giving minimum ΔSSE—sharing the exact same objective as K-means."
+  },
+  {
+    "id": "t07-05",
+    "topicKey": "t07",
+    "topicLabel": "T07 · Clustering I: Hierarchical",
+    "subtopic": "Similarity vs Distance",
+    "question": "If the proximity matrix stores pairwise similarities (larger = closer) instead of distances, how do Single and Complete linkage rules change?",
+    "options": [
+      "Both remain unchanged, taking minimum across pairs",
+      "Single switches to max similarity; complete to min",
+      "Both merge only pairs whose similarity hits zero",
+      "Ward's replaces single linkage with mean cosine"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Under distances, single = min (closest pair) and complete = max (farthest pair); with similarities (higher = closer), closest means max similarity and farthest means min similarity."
+  },
+  {
+    "id": "t07-06",
+    "topicKey": "t07",
+    "topicLabel": "T07 · Clustering I: Hierarchical",
+    "subtopic": "HAC Trade-offs",
+    "question": "Which pair of properties correctly characterizes standard Agglomerative HAC vs K-means?",
+    "options": [
+      "Linear O(m) memory; optimizes global SSE objective",
+      "Requires K upfront; points swap clusters freely",
+      "No seed sensitivity; merges cannot be undone later",
+      "Guaranteed global SSE minimum; cuts require re-running"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "HAC needs neither K upfront nor random initialization (so no seed/local-minima issues), yet optimizes no global objective, cannot undo early bad merges, and requires O(m²) memory."
+  },
+  {
+    "id": "t07-07",
+    "topicKey": "t07",
+    "topicLabel": "T07 · Clustering I: Hierarchical",
+    "subtopic": "Centroid Inversions",
+    "question": "Which linkage rule can produce non-monotonic dendrogram inversions where a later merge height drops below an earlier merge?",
+    "options": [
+      "Single linkage (MIN) on Euclidean points",
+      "Complete linkage (MAX) on metric distances",
+      "Unweighted group average (UPGMA) linkage",
+      "Centroid linkage measuring mean-vector distance"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Merging two clusters shifts the combined centroid so it can sit closer to a third cluster than the prior merge distance, causing dendrogram inversions; MIN, MAX, average, and Ward stay monotonic."
+  },
+  {
+    "id": "t07-08",
+    "topicKey": "t07",
+    "topicLabel": "T07 · Clustering I: Hierarchical",
+    "subtopic": "Minkowski Family",
+    "question": "For Δ = (4, 3), what are the Minkowski distances r = 1 (Manhattan), r = 2 (Euclidean), and r → ∞ (Chebyshev)?",
+    "options": [
+      "Manhattan 7, Euclidean 5, Chebyshev 4",
+      "Manhattan 5, Euclidean 7, Chebyshev 3",
+      "Manhattan 4, Euclidean 5, Chebyshev 7",
+      "Manhattan 7, Euclidean 4, Chebyshev 3"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "L1 Manhattan = |4| + |3| = 7; L2 Euclidean = √(4² + 3²) = 5; L∞ Chebyshev = max(|4|, |3|) = 4."
+  },
+  {
+    "id": "t07-09",
+    "topicKey": "t07",
+    "topicLabel": "T07 · Clustering I: Hierarchical",
+    "subtopic": "K-medoids / PAM",
+    "question": "Why does K-medoids (PAM) handle outliers and arbitrary distance tables better than standard K-means?",
+    "options": [
+      "Uses L2² mean vectors weighted by fuzzy exponent",
+      "Runs faster in linear time without pairwise scans",
+      "Chooses actual dataset medoids minimizing distance sum",
+      "Substitutes mode frequencies across numeric dimensions"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "PAM restricts cluster representatives to actual dataset objects (medoids) and minimizes sum of arbitrary dissimilarities (rather than squared L2 to a mean), making it robust to outliers."
+  },
+  {
+    "id": "t07-10",
+    "topicKey": "t07",
+    "topicLabel": "T07 · Clustering I: Hierarchical",
+    "subtopic": "K-prototypes",
+    "question": "When clustering tables with mixed numeric columns and nominal categorical columns, which K-means variant uses Σ(xⱼ − yⱼ)² + γ Σ δ(xⱼ, yⱼ)?",
+    "options": [
+      "Pure K-modes with Hamming mismatch counts",
+      "Bisecting K-means over dendrogram cuts",
+      "Online competitive K-means with unit weights",
+      "K-prototypes blending means and categorical modes"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "K-prototypes represents clusters with numeric means plus categorical modes and adds γ-weighted category mismatches δ = 0/1 to squared Euclidean distance."
+  },
+  {
+    "id": "t07-11",
+    "topicKey": "t07",
+    "topicLabel": "T07 · Clustering I: Hierarchical",
+    "subtopic": "Cosine Similarity",
+    "question": "When comparing TF-IDF text documents of widely varying word lengths, why is cosine similarity preferred over Euclidean distance?",
+    "options": [
+      "Measures angle direction ignoring document magnitude",
+      "Works natively on zero-length empty vectors",
+      "Guarantees triangle inequality on normalized scores",
+      "Computes categorical mismatch counts without TF-IDF"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Cosine measures angular direction cos(θ) = x·y / (|x||y|), treating a 200-word article and a 2,000-word article with the same topic word proportions as identical (broken only for zero vectors)."
+  },
+  {
+    "id": "t07-12",
+    "topicKey": "t07",
+    "topicLabel": "T07 · Clustering I: Hierarchical",
+    "subtopic": "Complete Linkage",
+    "question": "Which weakness affects Complete-Linkage (MAX) HAC even though it avoids Single-Linkage chaining noise?",
+    "options": [
+      "Always fuses distant clusters across single bridges",
+      "May break genuine large or elongated clusters apart",
+      "Depends heavily on random initial seed locations",
+      "Requires knowing cluster count K before building tree"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Because MAX judges cluster distance by the farthest point pair, it prefers compact globular shapes of similar diameter and can split truly elongated or large clusters prematurely."
+  },
+
+  {
+    "id": "t08-01",
+    "topicKey": "t08",
+    "topicLabel": "T08 · Clustering II: K-Means, FCM, EM",
+    "subtopic": "K-means Geometry",
+    "question": "Why does standard K-means fail on crescent-shaped (non-convex) clusters or clusters with very unequal sizes and densities?",
+    "options": [
+      "Nearest-mean Euclidean Voronoi boundaries force convex splits",
+      "Mean updates diverge unless cluster variances match exactly",
+      "Iterative E-steps assign negative posterior weights",
+      "Linear O(Iknm) cost prohibits dense point regions"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Assigning every point to its nearest centroid under Euclidean distance partitions space into linear Voronoi hyperplanes (always convex cells), splitting crescents and stealing points from wide clusters."
+  },
+  {
+    "id": "t08-02",
+    "topicKey": "t08",
+    "topicLabel": "T08 · Clustering II: K-Means, FCM, EM",
+    "subtopic": "K-means++",
+    "question": "How does K-means++ choose each new initial seed after picking the first centroid uniformly at random?",
+    "options": [
+      "Runs Ward's HAC to initialize centroid averages",
+      "Samples remaining points proportional to squared D(x)²",
+      "Selects median vectors per coordinate at random",
+      "Splits the highest-SSE cluster via bisecting trials"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "K-means++ picks subsequent seeds randomly with probability proportional to D(x)² (squared distance to the nearest chosen seed), spreading seeds apart before standard K-means iterations."
+  },
+  {
+    "id": "t08-03",
+    "topicKey": "t08",
+    "topicLabel": "T08 · Clustering II: K-Means, FCM, EM",
+    "subtopic": "Fuzzy C-Means Formula",
+    "question": "In Fuzzy C-Means with m = 2, a point has distances d₁ = 1 and d₂ = 2 to two prototypes. What are u₁ and u₂?",
+    "options": [
+      "u₁ = 0.67 and u₂ = 0.33 (linear ratio)",
+      "u₁ = 1.00 and u₂ = 0.00 (hard nearest)",
+      "u₁ = 0.80 and u₂ = 0.20 (inverse squared)",
+      "u₁ = 0.50 and u₂ = 0.50 (diffuse split)"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "With m = 2, exponent 2/(m − 1) = 2: inverse squared distances are 1/1² = 1 and 1/2² = 0.25, normalizing to u₁ = 1 / 1.25 = 0.80 and u₂ = 0.25 / 1.25 = 0.20."
+  },
+  {
+    "id": "t08-04",
+    "topicKey": "t08",
+    "topicLabel": "T08 · Clustering II: K-Means, FCM, EM",
+    "subtopic": "FCM vs EM",
+    "question": "Why are Fuzzy C-Means membership grades uᵢₖ (which sum to 1) NOT equivalent to EM Gaussian-mixture posterior probabilities P(Cⱼ | x)?",
+    "options": [
+      "EM responsibilities can drop below zero per cluster",
+      "FCM restricts prototypes to actual dataset medoids",
+      "EM grades never sum to one across clusters",
+      "FCM uses distance ratios, lacking density or priors"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "FCM grades measure normalized distance-based similarity under objective Jₘ rather than posterior probabilities derived from a generative likelihood p(x) = Σ πⱼ 𝒩(x | μⱼ, Σⱼ)."
+  },
+  {
+    "id": "t08-05",
+    "topicKey": "t08",
+    "topicLabel": "T08 · Clustering II: K-Means, FCM, EM",
+    "subtopic": "EM Algorithm",
+    "question": "What happens during the Expectation (E) step and Maximization (M) step of EM for a Gaussian Mixture Model?",
+    "options": [
+      "E computes discrete argmax; M minimizes Ward ΔSSE",
+      "E updates responsibilities; M updates μ, Σ, and π",
+      "E samples new points; M merges closest centroids",
+      "E swaps medoids; M decays fuzzy exponent m"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Given current Gaussians, the E-step computes posterior responsibilities P(Cⱼ | x) = πⱼ𝒩(x|μⱼ, Σⱼ) / p(x); the M-step re-estimates means μⱼ, covariances Σⱼ, and priors πⱼ weighted by those responsibilities."
+  },
+  {
+    "id": "t08-06",
+    "topicKey": "t08",
+    "topicLabel": "T08 · Clustering II: K-Means, FCM, EM",
+    "subtopic": "GMM Log-Likelihood",
+    "question": "Why does EM monitor the log-likelihood Σ log p(xᵢ) (for independent observations) rather than raw likelihood ∏ p(xᵢ)?",
+    "options": [
+      "Converts Gaussian densities into bounded fuzzy grades",
+      "Forces all mixture covariance matrices to stay diagonal",
+      "Turns products into sums while keeping same optima",
+      "Guarantees avoiding singularities on overlapping points"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Because log is strictly increasing, maximizing Σ log p(xᵢ) shares the exact same optimal parameters as maximizing ∏ p(xᵢ) while avoiding numerical underflow from multiplying tiny densities."
+  },
+  {
+    "id": "t08-07",
+    "topicKey": "t08",
+    "topicLabel": "T08 · Clustering II: K-Means, FCM, EM",
+    "subtopic": "Fuzzifier m",
+    "question": "In Fuzzy C-Means, how does varying the fuzzifier exponent m > 1 affect the resulting partition?",
+    "options": [
+      "m → 1 gives 1/c ties; large m crisp",
+      "m must stay below 1 to keep uᵢₖ ≤ 1",
+      "Larger m converts Euclidean distance into Mahalanobis distance",
+      "m → 1⁺ turns crisp; large m blurs to 1/c"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "As m → 1⁺, weights concentrate on the closest prototype (crisp K-means limit); as m grows large, grades diffuse toward uniform 1/c (with 1.1–5 typical in practice)."
+  },
+  {
+    "id": "t08-08",
+    "topicKey": "t08",
+    "topicLabel": "T08 · Clustering II: K-Means, FCM, EM",
+    "subtopic": "Cluster Validation",
+    "question": "Which validation metric belongs to EXTERNAL cluster validation (requiring ground-truth class labels) rather than internal validation?",
+    "options": [
+      "Adjusted Rand Index (ARI) and NMI",
+      "Silhouette width s = (b − a) / max(a, b)",
+      "Calinski–Harabasz variance ratio index",
+      "Xie–Beni fuzzy partition compactness index"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "ARI, NMI, and Purity compare clusters against known ground-truth labels (external validation); Silhouette, Davies–Bouldin, Calinski–Harabasz, BIC, and Xie–Beni measure compactness/separation without labels."
+  },
+  {
+    "id": "t08-09",
+    "topicKey": "t08",
+    "topicLabel": "T08 · Clustering II: K-Means, FCM, EM",
+    "subtopic": "Silhouette Score",
+    "question": "In silhouette score s = (b − a) / max(a, b) for point x, what does a negative value s < 0 indicate?",
+    "options": [
+      "Point lies exactly at its own cluster mean",
+      "Clusters form perfectly compact well-separated spheres",
+      "Own-cluster distance a exceeds nearest-other distance b",
+      "Dataset has fewer than three clusters total"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Here a is mean distance to points in the same cluster and b is smallest mean distance to another cluster; s < 0 means a > b, suggesting x sits closer to a neighbouring cluster."
+  },
+  {
+    "id": "t08-10",
+    "topicKey": "t08",
+    "topicLabel": "T08 · Clustering II: K-Means, FCM, EM",
+    "subtopic": "Bisecting K-means",
+    "question": "How does Bisecting K-means mitigate random seed sensitivity, and what post-step is often applied?",
+    "options": [
+      "Fixes seeds randomly once; never updates centroids afterward",
+      "Runs DBSCAN density pruning before final mean step",
+      "Computes exact NP-hard global SSE via integer programming",
+      "Picks best of multiple 2-means splits; then standard K-means"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Bisecting K-means repeatedly splits one cluster using multiple 2-means trials (keeping lowest SSE) until reaching k; because that greedy tree isn't always a local k-means minimum, polishing with standard K-means helps."
+  },
+  {
+    "id": "t08-11",
+    "topicKey": "t08",
+    "topicLabel": "T08 · Clustering II: K-Means, FCM, EM",
+    "subtopic": "GMM Elliptical Covariance",
+    "question": "Why can EM with full Gaussian Mixture covariances Σⱼ recover elongated, tilted clusters that K-means splits badly?",
+    "options": [
+      "Full covariances Σⱼ adapt Mahalanobis shape per cluster",
+      "EM replaces Euclidean distances with single-link chains",
+      "EM optimizes over arbitrary non-metric cosine tables",
+      "Mixing weights πⱼ force every cluster equal size"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Each GMM component fits its own mean μⱼ, weight πⱼ, and covariance matrix Σⱼ—modeling stretched, rotated elliptical densities instead of isotropic spheres."
+  },
+  {
+    "id": "t08-12",
+    "topicKey": "t08",
+    "topicLabel": "T08 · Clustering II: K-Means, FCM, EM",
+    "subtopic": "NP-hardness & Complexity",
+    "question": "What are the runtime complexity and global-optimality status of standard Lloyd's K-means algorithm?",
+    "options": [
+      "O(n²) time and space; always finds global SSE",
+      "Linear O(Iknm) time; converges only to local SSE",
+      "O(2ⁿ) exponential time; independent of seed choice",
+      "O(n³) time; immune to extreme outlier pull"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Finding the exact global minimum SSE is NP-hard; Lloyd's algorithm runs in linear O(I·k·n·m) time in sample count n and converges monotonically to a seed-dependent local SSE minimum."
+  },
+
+  {
+    "id": "t09-01",
+    "topicKey": "t09",
+    "topicLabel": "T09 · Factor Analysis: PCA & ICA",
+    "subtopic": "PCA Objective",
+    "question": "What statistical property does Principal Component Analysis (PCA) directly maximize along its first orthogonal axis PC1?",
+    "options": [
+      "Greatest possible sample variance λ₁ along PC1",
+      "Greatest possible higher-order kurtosis across inputs",
+      "Maximum differential entropy across rotated latent noise",
+      "Minimum correlation with a supervised class target"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "PCA rotates axes orthogonally so PC1 aligns with the direction maximizing projected variance (given by the largest eigenvalue λ₁ of the covariance or correlation matrix)—variance and entropy are distinct properties."
+  },
+  {
+    "id": "t09-02",
+    "topicKey": "t09",
+    "topicLabel": "T09 · Factor Analysis: PCA & ICA",
+    "subtopic": "Uncorrelated vs Independent",
+    "question": "Suppose X is drawn equally from {−1, 0, +1} and Y = X². What do covariance cov(X, Y) and statistical independence say about (X, Y)?",
+    "options": [
+      "Cov > 0 and statistically independent",
+      "Cov = 0 yet strictly dependent (PCA misses it)",
+      "Cov = 0 and independent (whitening separates completely)",
+      "Cov < 0 because squared terms reverse orientation"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Symmetric positive/negative products cancel giving cov(X, Y) = 0 (uncorrelated), yet knowing X determines Y = X² completely. Because uncorrelated ≠ independent, whitening leaves higher-order dependence for ICA."
+  },
+  {
+    "id": "t09-03",
+    "topicKey": "t09",
+    "topicLabel": "T09 · Factor Analysis: PCA & ICA",
+    "subtopic": "FA vs PCA Arrow",
+    "question": "Which statement correctly differentiates the generative direction and rotation behaviour of Factor Analysis (FA) vs PCA?",
+    "options": [
+      "PCA models latent factors generating noisy input rows",
+      "FA yields orthogonal axes uniquely ranked by eigenvalue",
+      "FA maps factors to variables with infinite rotations",
+      "FA uses fourth-order kurtosis while PCA uses correlation"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "FA models observed variables as latent factors × loadings + unique error (infinitely many equivalent rotations exist); PCA computes deterministic orthogonal components as combinations of variables."
+  },
+  {
+    "id": "t09-04",
+    "topicKey": "t09",
+    "topicLabel": "T09 · Factor Analysis: PCA & ICA",
+    "subtopic": "Covariance vs Correlation",
+    "question": "When variables have wildly incompatible units (e.g. income in euros vs age in years), which matrix should PCA decompose and what is Kaiser's cutoff?",
+    "options": [
+      "Raw covariance matrix; keep λ above average distance",
+      "Squared distance matrix; keep eigenvalues strictly positive",
+      "Anti-symmetric Gram matrix; retain components below one",
+      "Correlation matrix (standardized); keep λ > 1"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Standardizing puts variables on unit variance (correlation-matrix PCA), preventing large-unit scales from dominating PC1; since trace = d (mean λ = 1), Kaiser's heuristic keeps PCs with λ > 1."
+  },
+  {
+    "id": "t09-05",
+    "topicKey": "t09",
+    "topicLabel": "T09 · Factor Analysis: PCA & ICA",
+    "subtopic": "ICA Gaussian Limit",
+    "question": "Why must at most ONE underlying source in Independent Component Analysis (ICA) be Gaussian?",
+    "options": [
+      "Correlation matrices become singular on Gaussian sets",
+      "Mixed Gaussians stay rotationally indistinguishable",
+      "Non-Gaussian mixtures always yield infinite eigenvalues",
+      "Centring erases every Gaussian variable before whitening"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Since a linear combination of independent Gaussians stays Gaussian with circular density after whitening, orthogonal rotations leave the joint distribution identical—multiple Gaussian sources cannot be unmixed."
+  },
+  {
+    "id": "t09-06",
+    "topicKey": "t09",
+    "topicLabel": "T09 · Factor Analysis: PCA & ICA",
+    "subtopic": "ICA Ambiguities",
+    "question": "Which indeterminacies inherently remain even after solving Blind Source Separation x = A s via ICA?",
+    "options": [
+      "Only sign flips; overall variances remain fixed",
+      "Missing sensors can still recover arbitrarily many sources",
+      "Scale, sign, and order stay ambiguous",
+      "Sources must stay mutually orthogonal in input space"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Scaling or flipping any source sᵢ is absorbed inversely into column aᵢ of mixing matrix A, and components have no natural variance ordering (unlike PCA)—leaving scale/sign and permutation ambiguities."
+  },
+  {
+    "id": "t09-07",
+    "topicKey": "t09",
+    "topicLabel": "T09 · Factor Analysis: PCA & ICA",
+    "subtopic": "Whitening Math",
+    "question": "After centring and whitening x_w = V D^(−½) Vᵀ x in ICA preprocessing, why is estimating the unmixing transform called 'half the problem'?",
+    "options": [
+      "Drops odd-indexed columns to halve input dimension",
+      "Fixes the sign of every latent source automatically",
+      "Discards half the training observations during PCA",
+      "Reduces A to orthogonal matrix: n(n−1)/2 unknowns"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Enforcing E{x_w x_wᵀ} = I imposes n(n+1)/2 constraints, leaving only an orthogonal rotation with n(n−1)/2 degrees of freedom to find."
+  },
+  {
+    "id": "t09-08",
+    "topicKey": "t09",
+    "topicLabel": "T09 · Factor Analysis: PCA & ICA",
+    "subtopic": "Non-Gaussianity Measures",
+    "question": "How do differential entropy H(y) and negentropy J(y) = H(y_gauss) − H(y) behave at a Gaussian distribution of fixed variance?",
+    "options": [
+      "Gaussian maximizes entropy H, giving zero negentropy J",
+      "Gaussian minimizes entropy H, giving maximum negentropy",
+      "Both entropy H and negentropy J equal zero",
+      "Kurtosis equals one while negentropy turns strictly negative"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Among equal-variance variables, the Gaussian distribution has the largest possible differential entropy H, so negentropy J(y) = H(y_gauss) − H(y) ≥ 0 equals 0 if and only if y is Gaussian."
+  },
+  {
+    "id": "t09-09",
+    "topicKey": "t09",
+    "topicLabel": "T09 · Factor Analysis: PCA & ICA",
+    "subtopic": "Kurtosis Trade-off",
+    "question": "Why do practical ICA solvers like FastICA prefer smooth negentropy approximations over raw excess kurtosis E{y⁴} − 3(E{y²})²?",
+    "options": [
+      "Kurtosis equals nonzero values on exact Gaussian distributions",
+      "Kurtosis ignores super-Gaussian speech signals completely",
+      "Fourth powers make kurtosis heavily sensitive to outliers",
+      "Negentropy executes faster without centring or whitening"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "While kurtosis is algebraically simple, raising samples to the 4th power makes it highly sensitive to rare extreme outliers and statistically brittle compared with bounded negentropy contrasts."
+  },
+  {
+    "id": "t09-10",
+    "topicKey": "t09",
+    "topicLabel": "T09 · Factor Analysis: PCA & ICA",
+    "subtopic": "PCA Steps & Manifold Limit",
+    "question": "Why does standard PCA flatten a nonlinear 'Swiss roll' surface cleanly into overlapping layers rather than unrolling it?",
+    "options": [
+      "Eigendecomposition forces positive eigenvalues to cancel out",
+      "Kaiser's heuristic removes more than half the components",
+      "Correlation matrices assume independent non-Gaussian sources",
+      "PCA is strictly linear and preserves Euclidean variance"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Because PCA finds a linear hyperplane maximizing variance in Euclidean space, curved low-dimensional manifolds like a spiral Swiss roll get crushed rather than unfolded along geodesic distances (which Isomap handles)."
+  },
+  {
+    "id": "t09-11",
+    "topicKey": "t09",
+    "topicLabel": "T09 · Factor Analysis: PCA & ICA",
+    "subtopic": "EFA vs CFA",
+    "question": "How does Exploratory Factor Analysis (EFA) differ from Confirmatory Factor Analysis (CFA)?",
+    "options": [
+      "EFA discovers structure early; CFA tests a hypothesis",
+      "EFA requires labels; CFA runs without any covariance",
+      "CFA solves Blind Source Separation; EFA uses kernels",
+      "EFA enforces orthogonal components; CFA keeps correlated PCs"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "EFA (the type studied in this course) groups correlated variables into latent constructs without specifying structure upfront, whereas CFA tests a pre-specified factor model against data."
+  },
+  {
+    "id": "t09-12",
+    "topicKey": "t09",
+    "topicLabel": "T09 · Factor Analysis: PCA & ICA",
+    "subtopic": "Explained Variance",
+    "question": "If the eigenvalues of a 2×2 covariance matrix are λ₁ = 1.284 and λ₂ = 0.049, roughly what share of total variance does PC1 explain?",
+    "options": [
+      "About 50% since both eigenvectors have unit norm",
+      "About 96% (1.284 / 1.333 of total trace)",
+      "About 64% after dividing by sample count n − 1",
+      "Exact 100% once variables are centred to zero"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Total variance is Σλⱼ = 1.284 + 0.049 = 1.333, so PC1 accounts for 1.284 / 1.333 ≈ 96.3% of the dataset variance."
+  },
+
+  {
+    "id": "t10-01",
+    "topicKey": "t10",
+    "topicLabel": "T10 · Visualization: MDS, Isomap, SOM",
+    "subtopic": "SOM Two Spaces",
+    "question": "In a Self-Organizing Map (SOM), what distinct distance metric governs Competition (picking the BMU) vs Cooperation (updating neighbours)?",
+    "options": [
+      "Input space picks BMU; grid picks neighbours",
+      "Map-grid distance picks BMU; cosine picks neighbours",
+      "Geodesic k-NN paths pick BMU; input variance updates",
+      "Pairwise MDS stress picks both winner and neighbours"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "A SOM uses two notions of 'near': Competition compares input vector x to prototype weight wᵢ in high-dimensional input space (argmin ‖x − wᵢ‖), while Cooperation spreads updates to nodes near the winner on the 2-D map grid."
+  },
+  {
+    "id": "t10-02",
+    "topicKey": "t10",
+    "topicLabel": "T10 · Visualization: MDS, Isomap, SOM",
+    "subtopic": "SOM Schedules",
+    "question": "Why must initial SOM neighbourhood radius σ(0) exceed roughly half the map diameter during the ordering phase?",
+    "options": [
+      "Guarantees quantization error reaches zero on round one",
+      "Ensures global grid unfolding instead of twisted folds",
+      "Forces all node prototypes onto identical sample means",
+      "Eliminates the need for decaying learning rate α(t)"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "A wide initial neighbourhood couples distant grid nodes so the lattice unfolds smoothly across the manifold during ordering; tiny initial σ(0) freezes local folds before global topology aligns."
+  },
+  {
+    "id": "t10-03",
+    "topicKey": "t10",
+    "topicLabel": "T10 · Visualization: MDS, Isomap, SOM",
+    "subtopic": "SOM Quality",
+    "question": "What do Quantization Error (QE) and Topographic Error (TE) measure on a trained SOM, and why is near-zero QE alone dangerous?",
+    "options": [
+      "QE counts adjacent ties; TE measures input scaling",
+      "Both require known class labels to score clusters",
+      "QE is fit accuracy; TE tracks non-adjacent 1st/2nd BMUs",
+      "TE shrinks monotonically whenever map grid folds tightly"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "QE measures mean input-to-BMU distance (fit accuracy), whereas TE measures the share of inputs whose 1st and 2nd BMUs are not adjacent on the grid. Overfitting tiny QE folds the map and worsens TE."
+  },
+  {
+    "id": "t10-04",
+    "topicKey": "t10",
+    "topicLabel": "T10 · Visualization: MDS, Isomap, SOM",
+    "subtopic": "SOM Limit",
+    "question": "What classic clustering algorithm does a Self-Organizing Map reduce to when its neighbourhood radius shrinks so only the winning unit updates (φ = 0)?",
+    "options": [
+      "Classical metric Multidimensional Scaling (Torgerson)",
+      "Single-linkage hierarchical agglomerative clustering",
+      "Curvilinear Component Analysis minimizing local gaps",
+      "Online K-means clustering without spatial topology"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "With zero neighbourhood (h_ci = 1 for winner c only, 0 otherwise), only the BMU prototype moves toward each input—which is online K-means, sacrificing grid topology ordering."
+  },
+  {
+    "id": "t10-05",
+    "topicKey": "t10",
+    "topicLabel": "T10 · Visualization: MDS, Isomap, SOM",
+    "subtopic": "Classical MDS Formula",
+    "question": "In Torgerson's Classical MDS B = −½ J P⁽²⁾ J, what operation does P⁽²⁾ denote and what does double-centring with J produce?",
+    "options": [
+      "Matrix product P × P yielding raw sample variances",
+      "Entrywise squared P → centred B = XXᵀ",
+      "Monotonic rank order transformed into cluster labels",
+      "Orthogonal rotation aligning axes cleanly north to south"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "P⁽²⁾ squares each distance entrywise (not matrix multiplication P²); subtracting row/column means and adding grand mean via J = I − (1/n)11ᵀ converts squared Euclidean distances into an origin-centred Gram matrix B = XXᵀ."
+  },
+  {
+    "id": "t10-06",
+    "topicKey": "t10",
+    "topicLabel": "T10 · Visualization: MDS, Isomap, SOM",
+    "subtopic": "MDS Ambiguity",
+    "question": "When Classical MDS recovers a 2-D map of Danish cities solely from pairwise road/air distances, why aren't map axes immediately readable as North–South and East–West?",
+    "options": [
+      "Double-centring shifts map coordinates onto integer grids",
+      "Classical MDS optimizes iteratively from random city seeds",
+      "Distances stay invariant under arbitrary rotation and reflection",
+      "Eigenvectors discard the two largest variance directions"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Pairwise distances carry no absolute compass orientation, so coordinates X = E_m Λ_m^½ are unique only up to orthogonal rotation and mirror reflection."
+  },
+  {
+    "id": "t10-07",
+    "topicKey": "t10",
+    "topicLabel": "T10 · Visualization: MDS, Isomap, SOM",
+    "subtopic": "Metric vs Non-metric MDS",
+    "question": "When mapping human perceptual ratings (e.g., 1–7 subjective similarity judgements), why is Non-metric MDS preferred over Classical Metric MDS?",
+    "options": [
+      "Preserves exact Euclidean ratios regardless of human drift",
+      "Avoids iterative optimization using closed-form eigensolutions",
+      "Maps curved manifolds by constructing k-NN shortest paths",
+      "Fits only monotonic rank order rather than intervals"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Human ratings reliably preserve ordinal rankings ('A is more similar to B than C') rather than strict Euclidean ratio intervals, matching Non-metric MDS's monotonic distance stress objective."
+  },
+  {
+    "id": "t10-08",
+    "topicKey": "t10",
+    "topicLabel": "T10 · Visualization: MDS, Isomap, SOM",
+    "subtopic": "Isomap",
+    "question": "How does Isomap unfold curved nonlinear manifolds (like the Swiss roll), and what failure occurs if neighbourhood parameter k is set too large?",
+    "options": [
+      "k-NN geodesics + MDS; large k creates cross-gap shortcuts",
+      "Cosine PCA + SOM; large k zeroes topographic error",
+      "Sammon mapping + EM; large k turns clusters linear",
+      "Single-link HAC + stress; large k fractures manifold components"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Isomap computes shortest-path geodesic distances on a k-NN graph and embeds them with Classical MDS. Too large k jumps across empty gaps ('short-circuiting' folded sheets); too small k disconnects the graph."
+  },
+  {
+    "id": "t10-09",
+    "topicKey": "t10",
+    "topicLabel": "T10 · Visualization: MDS, Isomap, SOM",
+    "subtopic": "Projection Distortions",
+    "question": "Comparing MDS/PCA distortion (dx − dy)² against Sammon Mapping (dx − dy)² / dx and CCA (dx − dy)² e^(−dy), how do Sammon and CCA differ in emphasis?",
+    "options": [
+      "Sammon prioritizes large global gaps; CCA equals PCA",
+      "CCA weights by input norm; Sammon ignores close pairs",
+      "Sammon weights small dx; CCA local dy",
+      "Both require supervised labels to normalize input distortion"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Dividing by dx in Sammon Mapping amplifies errors on originally close pairs; multiplying by e^(−dy) in CCA concentrates weight on local output neighbourhoods, letting distant clusters tear apart cleanly."
+  },
+  {
+    "id": "t10-10",
+    "topicKey": "t10",
+    "topicLabel": "T10 · Visualization: MDS, Isomap, SOM",
+    "subtopic": "SOM Input Requirement",
+    "question": "Unlike Classical MDS, what input does a SOM require and why should feature dimensions be normalized first?",
+    "options": [
+      "Pairwise distance tables; scaling drops matrix diagonal zeros",
+      "Categorical labels only; scaling breaks Voronoi ties",
+      "Geodesic shortest paths; scaling eliminates graph shortcuts",
+      "Vectors; unscaled axes distort Euclidean BMUs"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Whereas MDS works solely from pairwise proximities, SOM trains on feature vectors using Euclidean distance ‖x − wᵢ‖ in input space—so unnormalized wide-scale features would dominate BMU selection."
+  },
+  {
+    "id": "t10-11",
+    "topicKey": "t10",
+    "topicLabel": "T10 · Visualization: MDS, Isomap, SOM",
+    "subtopic": "Isomap Out-of-Sample",
+    "question": "Comparing projection usability on newly arriving test points, which limitation affects Isomap and Classical MDS vs SOM and PCA?",
+    "options": [
+      "MDS/Isomap embed fixed points; mapping new points is hard",
+      "SOM and PCA require recomputing full eigendecomposition per query",
+      "Classical MDS discards all training distances during fitting",
+      "SOM cannot assign a BMU to unseen test vectors"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "PCA applies a learned projection matrix and SOM finds the nearest BMU instantaneously for any unseen test vector, whereas Classical MDS and Isomap solve an n × n embedding directly over the given sample."
+  },
+  {
+    "id": "t10-12",
+    "topicKey": "t10",
+    "topicLabel": "T10 · Visualization: MDS, Isomap, SOM",
+    "subtopic": "DIKW Hierarchy",
+    "question": "In the lecture's visualization introduction (Data → information → knowledge → wisdom), what mistake does visual analytics warn against?",
+    "options": [
+      "Normalizing continuous features before building 2-D grids",
+      "Equating denser raw chart information with actual understanding",
+      "Using non-metric MDS on human preference judgements",
+      "Reducing feature dimensionality below three linear axes"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Adding more raw pixels, dimensions, or chart clutter increases 'information' while often reducing human insight—effective visualization distills structure toward knowledge and wisdom."
+  },
+
+  {
+    "id": "t12-01",
+    "topicKey": "t12",
+    "topicLabel": "T12 · Bias, Fairness & EU AI Act",
+    "subtopic": "Calibration",
+    "question": "What does the 'Calibration' fairness criterion require for a risk predictor across protected groups?",
+    "options": [
+      "Equal observed rate per comparable score",
+      "Strictly zero false positives in every protected subgroup",
+      "Equal average predicted risk regardless of base rates",
+      "Complete omission of all correlated features and proxies"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Calibration requires outcomes to be conditionally independent of group given the score—so at any comparable score (e.g., 0.2), the observed positive outcome rate (~20%) matches across protected groups."
+  },
+  {
+    "id": "t12-02",
+    "topicKey": "t12",
+    "topicLabel": "T12 · Bias, Fairness & EU AI Act",
+    "subtopic": "Impossibility Theorem",
+    "question": "Why can't an imperfect classifier simultaneously satisfy Classification Parity (equal FPR/FNR) and Calibration when base rates differ between groups?",
+    "options": [
+      "Removing protected columns prevents gradient convergence",
+      "Differing base rates make parity and calibration contradictory",
+      "Post-processing re-ranking turns models strictly deterministic",
+      "ROC area automatically drops to 0.5 under parity"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "By the Kleinberg–Chouldechova impossibility result, when actual outcome prevalence (base rates) differs across groups, an imperfect risk score cannot equalize error rates (FPR/FNR) and calibrate score bands at once."
+  },
+  {
+    "id": "t12-03",
+    "topicKey": "t12",
+    "topicLabel": "T12 · Bias, Fairness & EU AI Act",
+    "subtopic": "Anti-classification",
+    "question": "Why does 'fairness through unawareness' (dropping the protected attribute column such as race or gender) rarely eliminate disparate outcomes?",
+    "options": [
+      "Loss functions reject inputs without sensitive attributes",
+      "Base rates automatically equalize after removing columns",
+      "Correlated proxy variables encode the dropped attribute",
+      "Calibration forbids omitting protected columns in EU law"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Postal codes, schools, spending patterns, or wording choices ('women's chess club') act as strong correlated proxies reconstructing protected attributes even when explicit columns are removed."
+  },
+  {
+    "id": "t12-04",
+    "topicKey": "t12",
+    "topicLabel": "T12 · Bias, Fairness & EU AI Act",
+    "subtopic": "COMPAS Asymmetry",
+    "question": "What asymmetric error pattern did ProPublica's audit uncover in the COMPAS recidivism risk tool?",
+    "options": [
+      "Higher accuracy for White non-reoffenders and zero misses",
+      "Higher false positives for White defendants only",
+      "Identical false-positive and false-negative rates across groups",
+      "Higher FPR on Black defendants; higher FNR White"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Non-reoffending Black defendants were flagged high-risk nearly twice as often (45% vs 23% FPR), whereas re-offending White defendants were mislabelled low-risk nearly twice as often (48% vs 28% FNR)."
+  },
+  {
+    "id": "t12-05",
+    "topicKey": "t12",
+    "topicLabel": "T12 · Bias, Fairness & EU AI Act",
+    "subtopic": "Healthcare Cost Proxy",
+    "question": "Why did the widely used U.S. health-care risk algorithm systematically underestimate illness severity for Black patients?",
+    "options": [
+      "Trained on future cost proxy instead of illness",
+      "Missing lab records inverted regression slopes for age",
+      "Explicit race column carried negative regularization weight",
+      "Evaluated exclusively on private hospital test splits"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Predicting health-care spending rather than true clinical need acted as a biased proxy: historical access barriers meant equally sick Black patients generated lower medical costs."
+  },
+  {
+    "id": "t12-06",
+    "topicKey": "t12",
+    "topicLabel": "T12 · Bias, Fairness & EU AI Act",
+    "subtopic": "Exposure vs Visibility",
+    "question": "Slot 1 has weight 2 and slot 2 has weight 1. Group A holds only slot 2 against a 50% catalogue reference. What is A's exposure share and gap Δ?",
+    "options": [
+      "50% exposure and 0 percentage-point disparity",
+      "33.3% exposure; −16.7 percentage-point gap vs 50%",
+      "66.7% exposure; +16.7 percentage-point over-exposure",
+      "25.0% exposure; −25.0 percentage-point disparity"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "Visibility is 1/2 = 50%, whereas position-weighted exposure is 1 / (2 + 1) = 33.3%. Comparing to the declared 50% reference yields Δ = 33.3% − 50% = −16.7 percentage points (under-exposed)."
+  },
+  {
+    "id": "t12-07",
+    "topicKey": "t12",
+    "topicLabel": "T12 · Bias, Fairness & EU AI Act",
+    "subtopic": "Mitigation Stages",
+    "question": "You must improve provider fairness on an already-trained proprietary recommendation engine whose weights cannot be altered. Which intervention family fits?",
+    "options": [
+      "Pre-processing resampling on raw rating logs",
+      "In-processing fairness regularizers inside gradient updates",
+      "Post-processing list re-ranking on model outputs",
+      "Inverse-propensity feature selection before training"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Post-processing operates strictly on output scores or ranked lists after inference, treating the underlying recommender as an untouched black box (unlike pre-processing data or in-processing training changes)."
+  },
+  {
+    "id": "t12-08",
+    "topicKey": "t12",
+    "topicLabel": "T12 · Bias, Fairness & EU AI Act",
+    "subtopic": "Steck Calibration",
+    "question": "What empirical finding emerged from Steck's genre-calibrated recommendation re-ranking study and the research examples?",
+    "options": [
+      "Increased NDCG relevance by 10% across all groups",
+      "Eliminated provider unfairness without any ranking cost",
+      "Improved accuracy only when dropping all user history",
+      "Cut NDCG 5–20% while leaving model-dependent bias"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Re-ranking lists to match past genre proportions still left slight model-dependent bias and cost 5%–20% in NDCG, whereas targeted provider visibility/exposure re-ranking achieved fairness with minimal relevance loss."
+  },
+  {
+    "id": "t12-09",
+    "topicKey": "t12",
+    "topicLabel": "T12 · Bias, Fairness & EU AI Act",
+    "subtopic": "EU AI Act Tiers",
+    "question": "Under the EU AI Act (2024) risk-based framework, how are applications like credit scoring, hiring tools, and law-enforcement profiling classified?",
+    "options": [
+      "High-risk systems needing governance and conformity checks",
+      "Minimal-risk tools exempt from legal requirements",
+      "Unacceptable-risk AI subject to total EU prohibition",
+      "Transparency-only chatbots needing simple user disclosure"
+    ],
+    "answer": 0,
+    "multi": false,
+    "explanation": "Systems impacting fundamental rights and livelihoods (hiring, credit, education, law enforcement) fall in the High-Risk tier requiring strict data governance, logging, oversight, and conformity assessments."
+  },
+  {
+    "id": "t12-10",
+    "topicKey": "t12",
+    "topicLabel": "T12 · Bias, Fairness & EU AI Act",
+    "subtopic": "Trustworthy AI KR5",
+    "question": "Which key requirement among the EU High-Level Expert Group's 7 Trustworthy AI requirements is KR5?",
+    "options": [
+      "Human agency and operational technical oversight",
+      "Diversity, non-discrimination and fairness (KR5)",
+      "Robustness, accuracy and physical cybersecurity safety",
+      "Privacy, consent and cryptographic data governance"
+    ],
+    "answer": 1,
+    "multi": false,
+    "explanation": "The 7 Trustworthy AI requirements include KR5 specifically covering Diversity, Non-discrimination, and Fairness alongside transparency, accountability, safety, privacy, human oversight, and societal well-being."
+  },
+  {
+    "id": "t12-11",
+    "topicKey": "t12",
+    "topicLabel": "T12 · Bias, Fairness & EU AI Act",
+    "subtopic": "Equality vs Equity",
+    "question": "In the lecture terminology, what distinguishes equity from equality?",
+    "options": [
+      "Equality uses proxies; equity omits protected columns",
+      "Equality minimizes RMSE; equity enforces uniform base rates",
+      "Equality: equal treatment; equity: levels barriers",
+      "Equity assigns identical scores regardless of qualification"
+    ],
+    "answer": 2,
+    "multi": false,
+    "explanation": "Equality provides identical treatment/resources to every group, whereas equity accounts for unequal baseline barriers and structural disadvantages so all groups have a genuine chance to succeed."
+  },
+  {
+    "id": "t12-12",
+    "topicKey": "t12",
+    "topicLabel": "T12 · Bias, Fairness & EU AI Act",
+    "subtopic": "Feedback Loops",
+    "question": "Why is bias in recommender systems described as a self-reinforcing loop rather than a one-time dataset flaw?",
+    "options": [
+      "Random weight seeds double dataset dimensionality hourly",
+      "Softmax layers erase minority labels during backprop",
+      "Cross-validation resets user history after each click",
+      "UI rankings skew user clicks, feeding biased logs back"
+    ],
+    "answer": 3,
+    "multi": false,
+    "explanation": "Data biases shape model scores, model ranking/presentation biases steer which items users see and click (exposure/position bias), and those skewed interactions become tomorrow's training data."
+  }
+]

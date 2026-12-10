@@ -8,6 +8,7 @@ const ROOT = path.resolve(__dirname, '..');
 
 const CV_SOURCE = path.join(ROOT, 'computer-vision', 'cv-reviewer-all-lectures.html');
 const ML_SOURCE = path.join(ROOT, 'machine-learning', 'ml-megareviewer.html');
+const ML_EXTRA_SOURCE = path.join(ROOT, 'src', 'data', 'ml-extra-questions.json');
 
 const OUT_CV_DIR = path.join(ROOT, 'public', 'modules', 'cv');
 const OUT_ML_DIR = path.join(ROOT, 'public', 'modules', 'ml');
@@ -291,7 +292,81 @@ const mlT11 = (t11Ctx.Q || []).map((item, idx) => ({
   explanation: item.e,
 }));
 
-// Append all 248 questions to search index
+// Build unified ML question bank ordered T01 -> T12 (120 extra + 44 T04 + 61 T11 = 225)
+const mlExtraRaw = JSON.parse(fs.readFileSync(ML_EXTRA_SOURCE, 'utf8'));
+const ML_TOPIC_ORDER = ['t01', 't02', 't03', 't04', 't05', 't06', 't07', 't08', 't09', 't10', 't11', 't12'];
+const ML_TOPIC_LABELS = {
+  t01: 'T01 · Introduction to ML',
+  t02: 'T02 · Supervised Learning',
+  t03: 'T03 · Lazy Learning: k-NN, IBL, CBR',
+  t04: 'T04 · Model Evaluation',
+  t05: 'T05 · Support Vector Machines',
+  t06: 'T06 · Feature Selection',
+  t07: 'T07 · Clustering I: Hierarchical',
+  t08: 'T08 · Clustering II: K-Means, FCM, EM',
+  t09: 'T09 · Factor Analysis: PCA & ICA',
+  t10: 'T10 · Visualization: MDS, Isomap, SOM',
+  t11: 'T11 · Recommender Systems',
+  t12: 'T12 · Bias, Fairness & EU AI Act',
+};
+
+const mlMcq = [];
+for (const topicKey of ML_TOPIC_ORDER) {
+  if (topicKey === 't04') {
+    for (const q of mlT04) {
+      mlMcq.push({
+        idx: mlMcq.length,
+        storageKind: 't04',
+        storageKey: String(q.idx),
+        topicKey: 't04',
+        topicLabel: ML_TOPIC_LABELS.t04,
+        subtopic: q.topic,
+        source: `ML T04 · ${q.topic}`,
+        question: q.question,
+        options: q.options,
+        answer: [q.answer],
+        multi: false,
+        explanation: q.explanation,
+      });
+    }
+  } else if (topicKey === 't11') {
+    for (const q of mlT11) {
+      mlMcq.push({
+        idx: mlMcq.length,
+        storageKind: 't11',
+        storageKey: String(q.num),
+        topicKey: 't11',
+        topicLabel: ML_TOPIC_LABELS.t11,
+        subtopic: `Tag ${q.tag} · Q${q.num}`,
+        source: `ML T11 · Tag ${q.tag} · Q${q.num}`,
+        question: q.question,
+        options: q.options,
+        answer: q.answer,
+        multi: q.multi,
+        explanation: q.explanation,
+      });
+    }
+  } else {
+    for (const q of mlExtraRaw.filter((item) => item.topicKey === topicKey)) {
+      mlMcq.push({
+        idx: mlMcq.length,
+        storageKind: 'mlExtra',
+        storageKey: q.id,
+        topicKey,
+        topicLabel: ML_TOPIC_LABELS[topicKey] || q.topicLabel,
+        subtopic: q.subtopic,
+        source: `ML ${topicKey.toUpperCase()} · ${q.subtopic}`,
+        question: q.question,
+        options: q.options,
+        answer: Array.isArray(q.answer) ? q.answer : [q.answer],
+        multi: Boolean(q.multi),
+        explanation: q.explanation,
+      });
+    }
+  }
+}
+
+// Append all 368 questions to search index (143 CV + 225 unified ML)
 for (const q of cvMcq) {
   searchIndex.push({
     id: `q:cv:${q.idx}`,
@@ -304,38 +379,26 @@ for (const q of cvMcq) {
     href: `/practice/?bank=cv&q=${q.idx}`,
   });
 }
-for (const q of mlT04) {
+for (const q of mlMcq) {
   searchIndex.push({
-    id: `q:t04:${q.idx}`,
+    id: `q:ml:${q.idx}`,
     course: 'ml',
-    slug: 't04',
-    label: `ML · T04 Drill (${q.topic})`,
+    slug: q.topicKey,
+    label: `ML · ${q.topicKey.toUpperCase()} (${q.subtopic})`,
     title: q.question,
-    text: `${q.question} ${q.explanation}`.trim(),
+    text: `${q.source} · ${q.question} ${q.explanation}`.trim(),
     kind: 'question',
-    href: `/practice/?bank=t04&q=${q.idx}`,
-  });
-}
-for (const q of mlT11) {
-  searchIndex.push({
-    id: `q:t11:${q.idx}`,
-    course: 'ml',
-    slug: 't11',
-    label: `ML · T11 Quiz Q${q.num}`,
-    title: q.question,
-    text: `${q.question} ${q.explanation}`.trim(),
-    kind: 'question',
-    href: `/practice/?bank=t11&q=${q.idx}`,
+    href: `/practice/?bank=ml&q=${q.idx}`,
   });
 }
 
 fs.writeFileSync(OUT_SEARCH, JSON.stringify(searchIndex), 'utf8');
 fs.writeFileSync(
   OUT_QUESTIONS,
-  JSON.stringify({ cvTopics, cvMcq, mlT04, mlT11, cvEssTotals }, null, 2),
+  JSON.stringify({ cvTopics, cvMcq, mlMcq, mlT04, mlT11, cvEssTotals }, null, 2),
   'utf8'
 );
 
 console.log(
-  `Extracted CV (${Object.keys(cvDocs).length} modules, ${cvMcq.length} MCQs, ${cvEssTotals.total} ess items), ML (${Object.keys(mlDocs).length} modules, ${mlT04.length} T04, ${mlT11.length} T11), Search index (${searchIndex.length} entries)`
+  `Extracted CV (${Object.keys(cvDocs).length} modules, ${cvMcq.length} MCQs, ${cvEssTotals.total} ess items), ML (${Object.keys(mlDocs).length} modules, ${mlMcq.length} MCQs: ${mlExtraRaw.length} extra + ${mlT04.length} T04 + ${mlT11.length} T11), Search index (${searchIndex.length} entries)`
 );

@@ -34,9 +34,25 @@ export interface MlT11Question {
   explanation: string;
 }
 
+export interface MlQuestion {
+  idx: number;
+  storageKind: 't04' | 't11' | 'mlExtra';
+  storageKey: string;
+  topicKey: string;
+  topicLabel: string;
+  subtopic: string;
+  source: string;
+  question: string;
+  options: string[];
+  answer: number[];
+  multi: boolean;
+  explanation: string;
+}
+
 export const QUESTIONS_DATA = questionsData as {
   cvTopics: Record<string, string>;
   cvMcq: CvQuestion[];
+  mlMcq: MlQuestion[];
   mlT04: MlT04Question[];
   mlT11: MlT11Question[];
   cvEssTotals: { total: number; perTopic: Record<string, number> };
@@ -71,6 +87,7 @@ export function emitProgressUpdate(): void {
 export type CvMcqSaved = Record<string, number | number[]>;
 export type MlT04Saved = Record<string, number>;
 export type MlT11Saved = Record<string, { sel: number[]; done?: boolean; attempts?: number[][] }>;
+export type MlExtraSaved = Record<string, number>;
 export type CvEssSaved = Record<string, number>;
 export type MlConfSaved = Record<string, boolean | number>;
 
@@ -93,6 +110,11 @@ export interface ProgressSnapshot {
   ml: {
     confCount: number;
     confMap: Record<string, boolean>;
+    mcqAnswered: number;
+    mcqCorrect: number;
+    mcqTotal: number;
+    perTopicAnswered: Record<string, number>;
+    perTopicTotal: Record<string, number>;
     t04Answered: number;
     t04Correct: number;
     t04Total: number;
@@ -109,6 +131,7 @@ export function getProgressSnapshot(): ProgressSnapshot {
   const mlConf = readJsonStorage<MlConfSaved>('ess-conf', {});
   const mlT04Saved = readJsonStorage<MlT04Saved>('t04-drill-v1', {});
   const mlT11Saved = readJsonStorage<MlT11Saved>('t11-reviewer-v1', {});
+  const mlExtraSaved = readJsonStorage<MlExtraSaved>('ml-extra-mcq-v1', {});
 
   let essDone = 0;
   const essPerTopic: Record<string, number> = {};
@@ -163,6 +186,29 @@ export function getProgressSnapshot(): ProgressSnapshot {
     if (sameIndexSet(rec.sel, q.answer)) t11Correct++;
   }
 
+  let mlMcqAnswered = 0;
+  let mlMcqCorrect = 0;
+  const perTopicAnswered: Record<string, number> = {};
+  const perTopicTotal: Record<string, number> = {};
+  for (const q of QUESTIONS_DATA.mlMcq || []) {
+    perTopicTotal[q.topicKey] = (perTopicTotal[q.topicKey] || 0) + 1;
+    let picked: number[] | null = null;
+    if (q.storageKind === 't04') {
+      const v = mlT04Saved[q.storageKey];
+      if (typeof v === 'number') picked = [v];
+    } else if (q.storageKind === 't11') {
+      const rec = mlT11Saved[q.storageKey];
+      if (rec && rec.done && Array.isArray(rec.sel)) picked = rec.sel;
+    } else {
+      const v = mlExtraSaved[q.storageKey];
+      if (typeof v === 'number') picked = [v];
+    }
+    if (!picked) continue;
+    mlMcqAnswered++;
+    perTopicAnswered[q.topicKey] = (perTopicAnswered[q.topicKey] || 0) + 1;
+    if (sameIndexSet(picked, q.answer)) mlMcqCorrect++;
+  }
+
   let cvLast: string | null = null;
   let mlLast: string | null = null;
   if (typeof window !== 'undefined') {
@@ -187,6 +233,11 @@ export function getProgressSnapshot(): ProgressSnapshot {
     ml: {
       confCount,
       confMap,
+      mcqAnswered: mlMcqAnswered,
+      mcqCorrect: mlMcqCorrect,
+      mcqTotal: (QUESTIONS_DATA.mlMcq || []).length,
+      perTopicAnswered,
+      perTopicTotal,
       t04Answered,
       t04Correct,
       t04Total: QUESTIONS_DATA.mlT04.length,

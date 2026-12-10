@@ -5,6 +5,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { QUESTIONS_DATA } from '@/lib/progress';
 
 export function ShortcutsDialog({
   open,
@@ -14,7 +15,7 @@ export function ShortcutsDialog({
   onOpenChange: (v: boolean) => void;
 }) {
   const rows: Array<[string[], string]> = [
-    [['/', '⌘K', 'Ctrl+K'], 'Open global search across CV, ML & all 248 questions'],
+    [['/', '⌘K', 'Ctrl+K'], `Open global search across CV, ML & all ${QUESTIONS_DATA.cvMcq.length + QUESTIONS_DATA.mlMcq.length} questions`],
     [['[', ']', 'Alt+←', 'Alt+→'], 'Navigate to previous / next topic module'],
     [['0', '1–9'], 'Jump directly to Essentials (0) or Lecture 01–09 inside a course'],
     [['?'], 'Toggle this keyboard shortcuts modal'],
