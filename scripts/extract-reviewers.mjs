@@ -9,6 +9,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CV_SOURCE = path.join(ROOT, 'computer-vision', 'cv-reviewer-all-lectures.html');
 const ML_SOURCE = path.join(ROOT, 'machine-learning', 'ml-megareviewer.html');
 const ML_EXTRA_SOURCE = path.join(ROOT, 'src', 'data', 'ml-extra-questions.json');
+const ML_T04_EXP_SOURCE = path.join(ROOT, 'src', 'data', 'ml-t04-explanations.json');
 
 const OUT_CV_DIR = path.join(ROOT, 'public', 'modules', 'cv');
 const OUT_ML_DIR = path.join(ROOT, 'public', 'modules', 'ml');
@@ -257,7 +258,8 @@ for (const [id, docHtml] of Object.entries(mlDocs)) {
   searchIndex.push(...extractModuleSearchEntries('ml', id, label, title, docHtml));
 }
 
-// ML T04 44-question Drill
+// ML T04 44-question Drill (with full standalone explanations)
+const mlT04Exp = JSON.parse(fs.readFileSync(ML_T04_EXP_SOURCE, 'utf8'));
 const t04Html = mlDocs.t04 || '';
 const t04Start = t04Html.indexOf('const Q=[');
 if (t04Start === -1) throw new Error('Could not find const Q=[ in ml/t04');
@@ -271,7 +273,7 @@ const mlT04 = (t04Ctx.Q || []).map((item, idx) => ({
   options: item[2],
   answer: item[3],
   multi: false,
-  explanation: item[4],
+  explanation: mlT04Exp[String(idx)] || item[4],
 }));
 
 // ML T11 61-question Quiz
@@ -292,7 +294,7 @@ const mlT11 = (t11Ctx.Q || []).map((item, idx) => ({
   explanation: item.e,
 }));
 
-// Build unified exam-scoped ML question bank ordered T01 -> T12, excluding T11 (not on exam): 120 extra + 44 T04 = 164
+// Build unified exam-scoped ML question bank ordered T01 -> T12, excluding T11 (not on exam): 144 extra + 44 T04 = 188
 const mlExtraRaw = JSON.parse(fs.readFileSync(ML_EXTRA_SOURCE, 'utf8'));
 const ML_TOPIC_ORDER = ['t01', 't02', 't03', 't04', 't05', 't06', 't07', 't08', 't09', 't10', 't12'];
 const ML_TOPIC_LABELS = {
@@ -346,23 +348,23 @@ for (const topicKey of ML_TOPIC_ORDER) {
         explanation: q.explanation,
       });
     }
-  } else {
-    for (const q of mlExtraRaw.filter((item) => item.topicKey === topicKey)) {
-      mlMcq.push({
-        idx: mlMcq.length,
-        storageKind: 'mlExtra',
-        storageKey: q.id,
-        topicKey,
-        topicLabel: ML_TOPIC_LABELS[topicKey] || q.topicLabel,
-        subtopic: q.subtopic,
-        source: `ML ${topicKey.toUpperCase()} · ${q.subtopic}`,
-        question: q.question,
-        options: q.options,
-        answer: Array.isArray(q.answer) ? q.answer : [q.answer],
-        multi: Boolean(q.multi),
-        explanation: q.explanation,
-      });
-    }
+  }
+  for (const q of mlExtraRaw.filter((item) => item.topicKey === topicKey)) {
+    mlMcq.push({
+      idx: mlMcq.length,
+      storageKind: 'mlExtra',
+      storageKey: q.id,
+      topicKey,
+      topicLabel: ML_TOPIC_LABELS[topicKey] || q.topicLabel,
+      subtopic: q.subtopic,
+      source: `ML ${topicKey.toUpperCase()} · ${q.subtopic}`,
+      question: q.question,
+      ...(q.table ? { table: q.table } : {}),
+      options: q.options,
+      answer: Array.isArray(q.answer) ? q.answer : [q.answer],
+      multi: Boolean(q.multi),
+      explanation: q.explanation,
+    });
   }
 }
 

@@ -44,10 +44,27 @@ interface UnifiedQuestion {
   topic: string;
   source: string;
   question: string;
+  table?: { headers: string[]; rows: string[][] };
   options: string[];
   answer: number[];
   multi: boolean;
   explanation: string;
+}
+
+function scoreQuestionExam(q: UnifiedQuestion, sel: number[]): number {
+  if (!sel || sel.length === 0) return 0;
+  if (!q.multi) {
+    return sameIndexSet(sel, q.answer) ? 1 : -0.25;
+  }
+  const posWeight = 1 / Math.max(1, q.answer.length);
+  const wrongCount = Math.max(1, q.options.length - q.answer.length);
+  const negWeight = 0.25 / wrongCount;
+  let score = 0;
+  for (const idx of sel) {
+    if (q.answer.includes(idx)) score += posWeight;
+    else score -= negWeight;
+  }
+  return score;
 }
 
 function buildBank(bank: BankId): UnifiedQuestion[] {
@@ -76,6 +93,7 @@ function buildBank(bank: BankId): UnifiedQuestion[] {
     topic: q.topicLabel,
     source: q.source,
     question: q.question,
+    ...(q.table ? { table: q.table } : {}),
     options: q.options,
     answer: q.answer,
     multi: q.multi,
@@ -102,7 +120,9 @@ function getSavedSelection(q: UnifiedQuestion): { sel: number[]; done: boolean }
     return { sel: saved.sel, done: true };
   }
   const saved = readJsonStorage<MlExtraSaved>('ml-extra-mcq-v1', {})[q.storageKey];
-  return typeof saved === 'number' ? { sel: [saved], done: true } : { sel: [], done: false };
+  if (typeof saved === 'number') return { sel: [saved], done: true };
+  if (Array.isArray(saved) && saved.length > 0) return { sel: saved, done: true };
+  return { sel: [], done: false };
 }
 
 function saveSelection(q: UnifiedQuestion, sel: number[]) {
@@ -122,7 +142,7 @@ function saveSelection(q: UnifiedQuestion, sel: number[]) {
     writeJsonStorage('t11-reviewer-v1', store);
   } else {
     const store = readJsonStorage<MlExtraSaved>('ml-extra-mcq-v1', {});
-    store[q.storageKey] = sel[0] ?? 0;
+    store[q.storageKey] = q.multi ? [...sel].sort((a, b) => a - b) : (sel[0] ?? 0);
     writeJsonStorage('ml-extra-mcq-v1', store);
   }
   emitProgressUpdate();
@@ -361,11 +381,21 @@ export function PracticeArena() {
   const examScore = React.useMemo(() => {
     if (!examSubmitted || !examQueue.length) return null;
     let right = 0;
+    let blank = 0;
+    let points = 0;
     for (const q of examQueue) {
       const sel = examAnswers[q.idx] || [];
+      if (sel.length === 0) blank++;
       if (sameIndexSet(sel, q.answer)) right++;
+      points += scoreQuestionExam(q, sel);
     }
-    return { right, total: examQueue.length, pct: Math.round((right / examQueue.length) * 100) };
+    return {
+      right,
+      blank,
+      total: examQueue.length,
+      points: Number(points.toFixed(2)),
+      pct: Math.round((right / examQueue.length) * 100),
+    };
   }, [examSubmitted, examQueue, examAnswers]);
 
   const formatTime = (sec: number) => {
@@ -528,7 +558,10 @@ export function PracticeArena() {
                 ))}
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="hidden sm:inline text-xs font-medium text-muted-foreground">
+                  +1 right · −0.25 wrong · 0 blank · split on multi-select
+                </span>
                 <Badge variant={secondsLeft < 60 && !examSubmitted ? 'destructive' : 'secondary'} className="font-mono text-sm px-2.5 py-1">
                   <Clock className="h-3.5 w-3.5 mr-1.5" />
                   {formatTime(secondsLeft)}
@@ -554,10 +587,10 @@ export function PracticeArena() {
             <div>
               <CardTitle className="flex items-center gap-2 text-xl">
                 <Trophy className="h-5 w-5 text-primary" />
-                Mock Exam Complete: {examScore.right} / {examScore.total} ({examScore.pct}%)
+                Exam Score: {examScore.points.toFixed(2)} / {examScore.total} · Exact matches: {examScore.right} / {examScore.total} ({examScore.pct}%)
               </CardTitle>
               <CardDescription>
-                Review each question below using Previous / Next or click any number pill to inspect explanations.
+                Graded with negative marking (+1 correct, −0.25 wrong, 0 blank · Blank: {examScore.blank}). Review each question below to inspect explanations.
               </CardDescription>
             </div>
           </CardHeader>
@@ -616,12 +649,46 @@ export function PracticeArena() {
                 </Badge>
                 <Badge variant="accent">{currentQ.topic}</Badge>
                 {currentQ.multi && <Badge variant="outline">Select all that apply</Badge>}
+                {mode === 'exam' && examSubmitted && (
+                  <Badge variant="outline" className="font-mono">
+                    {(() => {
+                      const pts = scoreQuestionExam(currentQ, examAnswers[currentQ.idx] || []);
+                      return `${pts > 0 ? '+' : ''}${pts.toFixed(2)} pts`;
+                    })()}
+                  </Badge>
+                )}
               </div>
               <span className="text-xs font-semibold text-muted-foreground">{currentQ.source}</span>
             </div>
-            <CardTitle className="text-lg sm:text-xl leading-snug pt-2 font-bold">
+            <CardTitle className="text-lg sm:text-xl leading-snug pt-2 font-bold whitespace-pre-line">
               {currentQ.question}
             </CardTitle>
+            {currentQ.table && (
+              <div className="pt-3 overflow-x-auto">
+                <table className="w-auto min-w-[260px] border-collapse rounded-md border border-border bg-card text-sm">
+                  <thead>
+                    <tr className="bg-secondary/70">
+                      {currentQ.table.headers.map((h, i) => (
+                        <th key={i} className="border border-border px-3 py-1.5 text-left font-bold text-foreground">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {currentQ.table.rows.map((row, rIdx) => (
+                      <tr key={rIdx}>
+                        {row.map((cell, cIdx) => (
+                          <td key={cIdx} className="border border-border px-3 py-1.5 font-mono text-foreground">
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </CardHeader>
 
           <CardContent className="p-5 space-y-3">
@@ -675,9 +742,32 @@ export function PracticeArena() {
               </div>
             )}
 
+            {mode === 'exam' && !examSubmitted && pending.length > 0 && (
+              <div className="pt-1">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  className="text-muted-foreground"
+                  onClick={() => {
+                    setPending([]);
+                    setExamAnswers((prev) => {
+                      const next = { ...prev };
+                      delete next[currentQ.idx];
+                      return next;
+                    });
+                  }}
+                >
+                  Leave blank (0 pts)
+                </Button>
+              </div>
+            )}
+
             {(mode === 'study' ? currentSaved.done : examSubmitted) && currentQ.explanation && (
               <div className="mt-4 rounded-lg border border-border bg-secondary/70 p-4 text-sm">
-                <div className="font-extrabold text-primary mb-1">Explanation</div>
+                <div className="font-extrabold text-primary mb-1">
+                  Explanation · Correct answer: {currentQ.answer.map((idx) => String.fromCharCode(65 + idx)).join(', ')}
+                </div>
                 <p className="text-foreground/90 leading-relaxed">{currentQ.explanation}</p>
               </div>
             )}

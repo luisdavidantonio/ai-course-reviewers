@@ -44,6 +44,7 @@ export interface MlQuestion {
   subtopic: string;
   source: string;
   question: string;
+  table?: { headers: string[]; rows: string[][] };
   options: string[];
   answer: number[];
   multi: boolean;
@@ -88,7 +89,7 @@ export function emitProgressUpdate(): void {
 export type CvMcqSaved = Record<string, number | number[]>;
 export type MlT04Saved = Record<string, number>;
 export type MlT11Saved = Record<string, { sel: number[]; done?: boolean; attempts?: number[][] }>;
-export type MlExtraSaved = Record<string, number>;
+export type MlExtraSaved = Record<string, number | number[]>;
 export type CvEssSaved = Record<string, number>;
 export type MlConfSaved = Record<string, boolean | number>;
 
@@ -203,6 +204,7 @@ export function getProgressSnapshot(): ProgressSnapshot {
     } else {
       const v = mlExtraSaved[q.storageKey];
       if (typeof v === 'number') picked = [v];
+      else if (Array.isArray(v) && v.length > 0) picked = v;
     }
     if (!picked) continue;
     mlMcqAnswered++;
