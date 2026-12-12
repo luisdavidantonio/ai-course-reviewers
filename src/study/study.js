@@ -6,7 +6,14 @@ const names = { ml: 'Machine Learning', cv: 'Computer Vision' };
 const byId = (id) => topics.find((t) => t.id === id);
 const allQuestions = Object.values(bank);
 const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-const prose = (s) => esc(s).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+const prose = (s) => {
+  const codes = [];
+  return esc(s)
+    .replace(/`([^`]+)`/g, (_, c) => '\u0000' + (codes.push(c) - 1) + '\u0000')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^\s*](?:[^*]*[^\s*])?)\*/g, '<em>$1</em>')
+    .replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[i]}</code>`);
+};
 const key = 'mai-study-v1';
 const sharedThemeKeys = ['mega-theme', 'ess-theme', 'cv-theme'];
 let progress = { rating: {}, attempts: {} };
@@ -102,6 +109,21 @@ function nav(course, viewId = '') {
   };
 }
 
+const bigPicture = {
+  ml: [
+    ['1. Foundations (T01)', 'Define what counts as learning (**Task, Experience, Performance**) and spot **supervised**, **unsupervised**, and **reinforcement** setups.'],
+    ['2. Supervised Models (T02, T03, T05)', 'Learn from labelled examples: nudge a line downhill (**gradient descent**), vote by nearest neighbours (**k-NN / CBR**), or draw the widest safe street (**SVM & kernels**).'],
+    ['3. Model Development (T04, T06)', 'Stop models from cheating or failing silently: pick honest scores (**Precision, Recall, ROC/PR**), prevent **leakage** in **cross-validation**, and drop noisy columns (**feature selection**).'],
+    ['4. Unsupervised & Fairness (T07–T10, T12)', 'Find structure without labels (**hierarchical trees**, **K-means / FCM / GMM**), squash dimensions (**PCA / ICA / MDS / Isomap / SOM**), and audit group errors (**fairness & exposure**).'],
+  ],
+  cv: [
+    ['1. Pixels & Edges (T01, T02)', 'Images are brightness grids (**pixels**). Clean noise with **convolution / Gaussian / median filters**, then turn brightness jumps (**gradients**) into crisp 1-px outlines (**Canny**).'],
+    ['2. Handcrafted Features (T03–T05)', 'Match objects across lighting, scale, and rotation using **NCC**, **HOG**, **Harris corners**, **SIFT** (128-d), **Viola–Jones** face cascades, **Eigenfaces/Fisherfaces**, and **Bag of Visual Words**.'],
+    ['3. Deep Learning & Attention (T06, T08)', 'Let **CNNs** learn filters automatically with **shared weights** and **cross-entropy**, or let **Vision Transformers (ViT, Swin, DETR)** relate distant patches directly via **self-attention (Q, K, V)**.'],
+    ['4. Boxes & Pixel Masks (T07, T09)', 'Predict bounding boxes (**Faster R-CNN, YOLO, SSD**) cleaned by **NMS** and scored with **IoU / mAP**, or label every pixel (**FCN, U-Net, Mask R-CNN, MaskFormer**) scored with **IoU / Dice**.'],
+  ],
+};
+
 function map(course) {
   const list = topics.filter((t) => t.course === course);
   const known = list.filter((t) => progress.rating[t.id] === 'Ready').length;
@@ -134,6 +156,17 @@ function map(course) {
           <p>Start with Revisit. Try a mixed set of ten per course without notes. For each miss, explain why the tempting alternative fails. Follow its lesson link and repeat the calculation. End with a fresh set. Leave time to sleep.</p>
           <p>Ratings and the last result per question are saved separately from Practice Arena ${saved ? 'in this browser.' : 'for this session only.'}</p>
         </div>
+      </div>
+    </details>
+    <details class="big-picture">
+      <summary>Big picture · How all ${course.toUpperCase()} topics fit together (plain English)</summary>
+      <div class="big-picture-grid">
+        ${bigPicture[course]
+          .map(
+            ([head, copy]) =>
+              `<div class="bp-card"><h3>${esc(head)}</h3><p>${prose(copy)}</p></div>`,
+          )
+          .join('')}
       </div>
     </details>
     <div class="search-wrap">${searchSvg}<input type="search" id="search" aria-label="Find a topic or section" placeholder="Find a topic or section in ${course.toUpperCase()}…"></div>
@@ -181,6 +214,14 @@ function lesson(t) {
       <h1>${t.title}</h1><p class="lead">${prose(t.intro)}</p>
     </div>
     <div class="flow">${t.flow.map((f, i) => `<span class="flow-step"><b class="flow-num">${i + 1}</b>${esc(f)}</span>`).join('<span class="flow-arrow" aria-hidden="true">→</span>')}</div>
+    ${
+      t.terms?.length
+        ? `<section class="terms-card"><small class="eyebrow">Key terms in plain English</small>
+      <dl class="terms-grid">${t.terms
+        .map(([term, def]) => `<div class="term-item"><dt>${esc(term)}</dt><dd>${prose(def)}</dd></div>`)
+        .join('')}</dl></section>`
+        : ''
+    }
     ${t.steps
       .map(
         (s, i) => `<section class="step"><span class="pdf-badge">0${i + 1} · PDF ${s.pages}</span>
@@ -188,6 +229,7 @@ function lesson(t) {
       ${
         i === exampleAfter
           ? `<section class="experiment panel"><small class="eyebrow">Try a prediction</small>
+      ${t.hint ? `<p class="slider-hint">${prose(t.hint)}</p>` : ''}
       <label for="slider"><span>${caption}</span><output id="value"></output></label>
       <input id="slider" type="range" min="${min}" max="${max}" step="${step}" value="${value}">
       <div id="result" aria-live="polite"></div></section>`
@@ -198,7 +240,7 @@ function lesson(t) {
     <details class="index"><summary>Full topic index · ${t.sections.length} sections</summary>
       <div class="index-list">${t.sections.map(([anchor, title]) => note(t.id, anchor, title)).join('')}</div></details>
     <section class="panel recall-panel"><small class="eyebrow">Recall without looking</small>
-    ${t.checks.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+    ${t.checks.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${prose(a)}</p></details>`).join('')}
     <div class="actions">${link('quiz-' + t.id, 'Practise this topic →', 'primary')}${note(t.id, '', 'Full notes & labs')}</div></section>
     <div class="bridge"><small class="eyebrow">Connect it to ${label(byId(t.related))}</small>${link(t.related, t.bridge + ' →')}</div>
     <h3>Can you explain it unaided?</h3>

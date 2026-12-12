@@ -13,10 +13,18 @@ function lessons(course, modules) {
       const [num, branch, title, ...flow] = header.split('|');
       const [related, bridge] = lines.pop().slice(1).split('|');
       const checks = lines.splice(-2).map((line) => line.slice(1).split('|'));
+      const terms = [];
+      let hint = '';
+      const stepLines = [];
+      for (const line of lines) {
+        if (line.startsWith('~')) terms.push(line.slice(1).split('|'));
+        else if (line.startsWith('!')) hint = line.slice(1);
+        else stepLines.push(line);
+      }
       const steps = [];
-      while (lines.length) {
-        const [anchor, pages, heading] = lines.shift().split('|');
-        const body = lines.shift();
+      while (stepLines.length) {
+        const [anchor, pages, heading] = stepLines.shift().split('|');
+        const body = stepLines.shift();
         assert(
           body && heading && modules['t' + num].includes('id="' + anchor + '"'),
           course + num + ' ' + anchor,
@@ -31,6 +39,8 @@ function lessons(course, modules) {
         title,
         flow,
         intro,
+        terms,
+        hint,
         steps,
         checks,
         related,
