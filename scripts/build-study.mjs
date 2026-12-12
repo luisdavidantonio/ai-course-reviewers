@@ -84,9 +84,12 @@ export function buildStudy(root, mlMcq, cvMcq, searchIndex) {
   const html = `<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two-day review · ML &amp; CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Overpass:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
 <style>${read('study.css')}</style>
 <body><header><nav></nav></header><main></main>
-<dialog aria-label="Full notes and interactive labs"><div class="bar"><strong></strong><button>Close ×</button></div><iframe title="Full notes and labs"></iframe></dialog>
+<dialog aria-label="Full notes and interactive labs"><div class="bar"><strong></strong><button type="button">Close ×</button></div><iframe title="Full notes and labs"></iframe></dialog>
 <script type="application/json" id="data">${payload}</script>
 <script>${arrangeChoices.toString()}\n${read('examples.js')}\n${read('study.js')}</script></body></html>`;
   fs.writeFileSync(root + '/public/study.html', html);

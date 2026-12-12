@@ -120,6 +120,7 @@ export function AppHeader({
 
   const relPath = stripBase(currentPath);
   const navLinks = [
+    { href: withBase('/study.html'), label: '2-Day Guide', active: relPath === '/study.html' },
     { href: withBase('/cv/'), label: 'Computer Vision', active: relPath.startsWith('/cv') },
     { href: withBase('/ml/'), label: 'Machine Learning', active: relPath.startsWith('/ml') },
     { href: withBase('/practice/'), label: 'Practice Arena', active: relPath.startsWith('/practice') },
@@ -130,30 +131,49 @@ export function AppHeader({
       <header className="sticky top-0 z-40 h-14 border-b border-border bg-card/95 backdrop-blur">
         <div className="mx-auto flex h-full max-w-[1600px] items-center justify-between gap-2 px-3 sm:px-5">
           <div className="flex items-center gap-2 min-w-0">
-            {courseId && (
-              <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-                <SheetTrigger asChild>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="lg:hidden h-8 w-8"
-                    aria-label="Open course modules drawer"
-                  >
-                    <Menu className="h-4 w-4" />
-                  </Button>
-                </SheetTrigger>
-                <SheetContent side="left" className="p-0 flex flex-col">
-                  <SheetHeader className="sr-only">
-                    <SheetTitle>Course Modules</SheetTitle>
-                  </SheetHeader>
-                  <TopicSidebar
-                    courseId={courseId}
-                    activeSlug={activeSlug}
-                    onNavigate={() => setMobileMenuOpen(false)}
-                  />
-                </SheetContent>
-              </Sheet>
-            )}
+            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className={cn('h-8 w-8', courseId ? 'lg:hidden' : 'md:hidden')}
+                  aria-label="Open navigation menu"
+                >
+                  <Menu className="h-4 w-4" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="p-0 flex flex-col">
+                <SheetHeader className="border-b border-border px-4 py-3 pr-12 text-left">
+                  <SheetTitle className="text-sm font-extrabold">Navigation</SheetTitle>
+                </SheetHeader>
+                <nav aria-label="Mobile primary" className="border-b border-border p-3 space-y-1">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={cn(
+                        'block rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
+                        link.active
+                          ? 'bg-primary text-primary-foreground'
+                          : 'text-foreground hover:bg-accent hover:text-accent-foreground'
+                      )}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </nav>
+                {courseId && (
+                  <div className="min-h-0 flex-1 overflow-hidden">
+                    <TopicSidebar
+                      courseId={courseId}
+                      activeSlug={activeSlug}
+                      onNavigate={() => setMobileMenuOpen(false)}
+                    />
+                  </div>
+                )}
+              </SheetContent>
+            </Sheet>
 
             <a
               href={withBase('/')}

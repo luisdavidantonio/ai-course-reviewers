@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { getProgressSnapshot, QUESTIONS_DATA, type ProgressSnapshot } from '@/lib/progress';
-import { getModule, ML_EXAM_TOPIC_SLUGS } from '@/data/courses';
+import { CV_MODULES, getModule, ML_EXAM_TOPIC_SLUGS } from '@/data/courses';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { withBase } from '@/lib/utils';
-import { Eye, Brain, Play, GraduationCap, ArrowRight } from 'lucide-react';
+import { Eye, Brain, Play, GraduationCap, ArrowRight, BookMarked } from 'lucide-react';
 
 export function DashboardProgress() {
   const [snap, setSnap] = React.useState<ProgressSnapshot | null>(null);
@@ -35,10 +35,10 @@ export function DashboardProgress() {
   const mlDoneItems = snap ? snap.ml.confCount + snap.ml.mcqAnswered : 0;
   const mlPct = snap ? Math.round((mlDoneItems / Math.max(1, mlTotalItems)) * 100) : 0;
 
-  const cvResumeSlug = snap?.cv.lastTab && getModule('cv', snap.cv.lastTab) ? snap.cv.lastTab : 'ess';
-  const mlResumeSlug = snap?.ml.lastTab && getModule('ml', snap.ml.lastTab) ? snap.ml.lastTab : 'ess';
-  const cvResumeMod = getModule('cv', cvResumeSlug);
-  const mlResumeMod = getModule('ml', mlResumeSlug);
+  const cvResumeMod = snap?.cv.lastTab ? getModule('cv', snap.cv.lastTab) : undefined;
+  const mlResumeMod = snap?.ml.lastTab ? getModule('ml', snap.ml.lastTab) : undefined;
+  const cvPrimaryHref = cvResumeMod ? withBase(`/cv/${cvResumeMod.slug}/`) : withBase('/cv/');
+  const mlPrimaryHref = mlResumeMod ? withBase(`/ml/${mlResumeMod.slug}/`) : withBase('/ml/');
 
   return (
     <div className="grid gap-6 md:grid-cols-2">
@@ -65,7 +65,7 @@ export function DashboardProgress() {
               variant="outline"
               style={{ borderColor: 'var(--cv-border)', color: 'var(--cv-ink)' }}
             >
-              12 Modules · 80+ Labs
+              {CV_MODULES.length} Modules · 80+ Labs
             </Badge>
           </div>
           <CardTitle className="text-2xl pt-2" style={{ color: 'var(--cv-ink)' }}>
@@ -103,28 +103,28 @@ export function DashboardProgress() {
 
           <div className="flex flex-wrap gap-2 pt-1">
             <a
-              href={withBase(`/cv/${cvResumeSlug}/`)}
+              href={cvPrimaryHref}
               className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-md px-4 text-sm font-bold transition-opacity hover:opacity-90"
               style={{ backgroundColor: 'var(--cv-primary)', color: 'var(--cv-primary-fg)' }}
             >
-              <Play className="h-3.5 w-3.5" />
-              <span>{snap?.cv.lastTab ? `Resume ${cvResumeMod?.shortTitle}` : 'Start Essentials'}</span>
+              {cvResumeMod ? <Play className="h-3.5 w-3.5" /> : <ArrowRight className="h-3.5 w-3.5" />}
+              <span>{cvResumeMod ? `Resume ${cvResumeMod.shortTitle}` : 'Browse Topics'}</span>
             </a>
             <a
-              href={withBase('/cv/')}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border px-3 text-sm font-semibold transition-colors"
+              href={withBase('/cv/ess/')}
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border px-3 text-sm font-semibold transition-colors hover:opacity-90"
               style={{ borderColor: 'var(--cv-border)', color: 'var(--cv-ink)', backgroundColor: 'var(--cv-card)' }}
             >
-              <span>All Topics</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <BookMarked className="h-3.5 w-3.5" />
+              <span>Exam Essentials</span>
             </a>
             <a
               href={withBase('/practice/?bank=cv')}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-bold"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-bold transition-opacity hover:opacity-90"
               style={{ backgroundColor: 'var(--cv-accent)', color: 'var(--cv-ink)' }}
             >
               <GraduationCap className="h-4 w-4" />
-              <span>143 MCQs</span>
+              <span>{snap ? snap.cv.mcqTotal : QUESTIONS_DATA.cvMcq.length} MCQs</span>
             </a>
           </div>
         </CardContent>
@@ -193,28 +193,28 @@ export function DashboardProgress() {
 
           <div className="flex flex-wrap gap-2 pt-1">
             <a
-              href={withBase(`/ml/${mlResumeSlug}/`)}
+              href={mlPrimaryHref}
               className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-md px-4 text-sm font-bold transition-opacity hover:opacity-90"
               style={{ backgroundColor: 'var(--ml-primary)', color: 'var(--ml-primary-fg)' }}
             >
-              <Play className="h-3.5 w-3.5" />
-              <span>{snap?.ml.lastTab ? `Resume ${mlResumeMod?.shortTitle}` : 'Start 10-Day Plan'}</span>
+              {mlResumeMod ? <Play className="h-3.5 w-3.5" /> : <ArrowRight className="h-3.5 w-3.5" />}
+              <span>{mlResumeMod ? `Resume ${mlResumeMod.shortTitle}` : 'Browse Topics'}</span>
             </a>
             <a
-              href={withBase('/ml/')}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border px-3 text-sm font-semibold transition-colors"
+              href={withBase('/ml/ess/')}
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border px-3 text-sm font-semibold transition-colors hover:opacity-90"
               style={{ borderColor: 'var(--ml-border)', color: 'var(--ml-ink)', backgroundColor: 'var(--ml-card)' }}
             >
-              <span>All Topics</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <BookMarked className="h-3.5 w-3.5" />
+              <span>Exam Essentials</span>
             </a>
             <a
               href={withBase('/practice/?bank=ml')}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-bold"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-bold transition-opacity hover:opacity-90"
               style={{ backgroundColor: 'var(--ml-accent)', color: 'var(--ml-ink)' }}
             >
               <GraduationCap className="h-4 w-4" />
-              <span>{mlQuizTotal} Qs</span>
+              <span>{mlQuizTotal} MCQs</span>
             </a>
           </div>
         </CardContent>

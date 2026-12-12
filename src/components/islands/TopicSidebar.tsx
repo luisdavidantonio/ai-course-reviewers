@@ -6,7 +6,7 @@ import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn, withBase } from '@/lib/utils';
-import { Check, GraduationCap } from 'lucide-react';
+import { Check, Compass, GraduationCap } from 'lucide-react';
 
 export function TopicSidebar({
   courseId,
@@ -61,12 +61,6 @@ export function TopicSidebar({
         return {
           text: `${snap.cv.essDone}/${snap.cv.essTotal}`,
           done: snap.cv.essDone >= snap.cv.essTotal && snap.cv.essTotal > 0,
-        };
-      }
-      if (slug === 'mcq') {
-        return {
-          text: `${snap.cv.mcqAnswered}/${snap.cv.mcqTotal}`,
-          done: snap.cv.mcqAnswered >= snap.cv.mcqTotal,
         };
       }
       const tot = QUESTIONS_DATA.cvEssTotals.perTopic[slug] || 0;
@@ -181,7 +175,7 @@ export function TopicSidebar({
         </nav>
       </ScrollArea>
 
-      <div className="border-t border-border p-3">
+      <div className="border-t border-border p-3 space-y-1.5">
         <Button asChild size="sm" variant="outline" className="w-full justify-start">
           <a href={withBase(`/practice/?bank=${courseId === 'cv' ? 'cv' : 'ml'}`)} onClick={onNavigate}>
             <GraduationCap className="h-4 w-4 text-primary" />
@@ -191,6 +185,12 @@ export function TopicSidebar({
                 ? `${QUESTIONS_DATA.cvMcq.length} CV MCQs`
                 : `${QUESTIONS_DATA.mlMcq.length} ML MCQs`}
             </span>
+          </a>
+        </Button>
+        <Button asChild size="sm" variant="ghost" className="w-full justify-start text-muted-foreground">
+          <a href={withBase(`/study.html#${courseId}`)} onClick={onNavigate}>
+            <Compass className="h-4 w-4 text-primary" />
+            <span>2-Day Study Guide</span>
           </a>
         </Button>
       </div>

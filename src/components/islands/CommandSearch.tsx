@@ -8,6 +8,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { cn, withBase } from '@/lib/utils';
 import { QUESTIONS_DATA } from '@/lib/progress';
+import { CV_MODULES, ML_MODULES } from '@/data/courses';
 import { BookOpen, Eye, Brain, HelpCircle, ArrowRight } from 'lucide-react';
 
 export interface SearchEntry {
@@ -174,7 +175,7 @@ export function CommandSearch({
   };
 
   const scopePills: Array<{ id: FilterScope; label: string }> = [
-    { id: 'all', label: 'All (25 Modules)' },
+    { id: 'all', label: `All (${CV_MODULES.length + ML_MODULES.length} Modules)` },
     { id: 'cv', label: 'Computer Vision' },
     { id: 'ml', label: 'Machine Learning' },
     { id: 'question', label: `Questions (${QUESTIONS_DATA.cvMcq.length + QUESTIONS_DATA.mlMcq.length})` },

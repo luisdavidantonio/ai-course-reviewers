@@ -1,5 +1,6 @@
 import { prepareChoices } from './prepare-choices.mjs';
 import { buildStudy } from './build-study.mjs';
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -201,6 +202,7 @@ const searchIndex = [];
 for (const [id, docHtml] of Object.entries(cvDocs)) {
   const bridged = injectBeforeBodyClose(docHtml, CV_BRIDGE_SCRIPT);
   fs.writeFileSync(path.join(OUT_CV_DIR, `${id}.html`), bridged, 'utf8');
+  if (id === 'mcq') continue;
   const [label, title] = CV_META[id] || [`CV · ${id.toUpperCase()}`, id];
   searchIndex.push(...extractModuleSearchEntries('cv', id, label, title, docHtml));
 }
@@ -239,7 +241,7 @@ vm.runInContext(docsLine.replace(/^const DOCS\b/, 'var DOCS'), mlCtx);
 const mlDocs = mlCtx.DOCS;
 
 const ML_META = {
-  ess: ['ML · Essentials', 'Exam Essentials & 10-Day Plan'],
+  ess: ['ML · Essentials', 'Exam Essentials'],
   t01: ['ML · T01', 'Introduction to ML'],
   t02: ['ML · T02', 'Supervised Learning'],
   t03: ['ML · T03', 'Lazy Learning: k-NN, IBL, CBR'],
@@ -254,10 +256,35 @@ const ML_META = {
   t12: ['ML · T12', 'Bias, Fairness & AI Act'],
 };
 
+function cleanMlModule(id, html) {
+  if (id === 'ess') {
+    const withoutStudy = html.replace(/<section id="study">[\s\S]*?<\/section>/, '');
+    assert.notEqual(withoutStudy, html, 'Expected #study section in ml/ess');
+    return withoutStudy
+      .replace(
+        'Start with the <a href="#study">10-day plan</a> or jump to a topic below.',
+        'Jump to the <a href="#diagnostic">mixed diagnostic</a> or any topic below.'
+      )
+      .replaceAll('<a href="#study">10-day plan</a>', '')
+      .replace(/href="(t\d\d)-notes\.html(#[^"]*)?"/g, 'href="$1.html$2"')
+      .replace(/href="ml-megareviewer\.html#(t\d\d)"/g, 'href="$1.html"')
+      .replace(/href="ml-megareviewer\.html"/g, 'href="t01.html"')
+      .replace(
+        '^(?:\\.\\/)?(t\\d\\d)-[\\w-]+\\.html(#.*)?$',
+        '^(?:\\.\\/)?(t\\d\\d)(?:-[\\w-]+)?\\.html(#.*)?$'
+      );
+  }
+  return html
+    .replace(/<details class="study-route"><summary>Day \d+ · First pass:/g, '<details class="study-route"><summary>First pass:')
+    .replaceAll('Back to the 10-day plan', 'Open Exam Essentials')
+    .replaceAll("anchor:'#study'", "anchor:''");
+}
+
 for (const [id, docHtml] of Object.entries(mlDocs)) {
-  fs.writeFileSync(path.join(OUT_ML_DIR, `${id}.html`), docHtml, 'utf8');
+  const cleanedHtml = cleanMlModule(id, docHtml);
+  fs.writeFileSync(path.join(OUT_ML_DIR, `${id}.html`), cleanedHtml, 'utf8');
   const [label, title] = ML_META[id] || [`ML · ${id.toUpperCase()}`, id];
-  searchIndex.push(...extractModuleSearchEntries('ml', id, label, title, docHtml));
+  searchIndex.push(...extractModuleSearchEntries('ml', id, label, title, cleanedHtml));
 }
 
 // ML T04 44-question Drill (with full standalone explanations)

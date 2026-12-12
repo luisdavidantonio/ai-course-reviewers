@@ -27,7 +27,7 @@ export const CV_MODULES: CourseModule[] = [
   {
     slug: 'ess',
     code: '★',
-    title: 'Exam Essentials & Checklist',
+    title: 'Exam Essentials',
     shortTitle: 'Essentials',
     summary: 'Consolidated study checklist with confidence ticks across all 9 Computer Vision lectures.',
     kind: 'essentials',
@@ -39,15 +39,6 @@ export const CV_MODULES: CourseModule[] = [
     shortTitle: 'Math Basics',
     summary: 'Core linear algebra, derivatives, convolutions, and homogeneous geometry formulas.',
     kind: 'reference',
-  },
-  {
-    slug: 'mcq',
-    code: 'Q',
-    title: 'MCQ Drill (143 Questions)',
-    shortTitle: 'MCQ Drill',
-    summary: 'Past exam and quiz multiple-choice questions across all CV lectures with explanations.',
-    kind: 'drill',
-    questionCount: 143,
   },
   {
     slug: 't01',
@@ -136,9 +127,9 @@ export const ML_MODULES: CourseModule[] = [
   {
     slug: 'ess',
     code: '★',
-    title: 'Exam Essentials & 10-Day Plan',
+    title: 'Exam Essentials',
     shortTitle: 'Essentials',
-    summary: '10-day study schedule, 12-question diagnostic with reveal recall mode, and confidence tracker.',
+    summary: '12-question mixed diagnostic with reveal recall mode, formula sheets, algorithm comparisons, traps, and confidence tracker.',
     kind: 'essentials',
   },
   {

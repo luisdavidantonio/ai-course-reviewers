@@ -82,6 +82,10 @@ export function TopicViewport({
       } else if (data.mega === 'progress' || (data.course === 'cv' && data.action === 'progress')) {
         emitProgressUpdate();
       } else if (data.course === 'cv' && data.action === 'go') {
+        if (data.id === 'mcq') {
+          window.location.href = withBase('/practice/?bank=cv');
+          return;
+        }
         const anchor = data.anchor ? (String(data.anchor).startsWith('#') ? data.anchor : `#${data.anchor}`) : '';
         window.location.href = withBase(`/cv/${data.id}/${anchor}`);
       }
@@ -104,7 +108,7 @@ export function TopicViewport({
         const style = doc.createElement('style');
         style.id = 'astro-hit-css';
         style.textContent =
-          '@keyframes astroHit{0%{box-shadow:0 0 0 4px #f0aa5c;background-color:rgba(240,170,92,.28)}100%{box-shadow:0 0 0 0 transparent}}.astro-hit{animation:astroHit 2.4s ease-out 1;border-radius:6px}';
+          '@keyframes astroHit{0%{box-shadow:0 0 0 4px #f0aa5c;background-color:rgba(240,170,92,.28)}100%{box-shadow:0 0 0 0 transparent}}.astro-hit{animation:astroHit 2.4s ease-out 1;border-radius:6px} header .seg[aria-label="Theme"], .themectl { display: none !important; }';
         doc.head.appendChild(style);
       }
 
@@ -198,7 +202,7 @@ export function TopicViewport({
           {!mod.notOnExam && (
             <Button asChild size="sm" variant="outline">
               <a href={withBase(`/study.html#${courseId}${/^t[0-9]+$/.test(mod.slug) ? mod.slug.slice(1) : ''}`)}>
-                Guided study
+                2-Day Guide
               </a>
             </Button>
           )}
