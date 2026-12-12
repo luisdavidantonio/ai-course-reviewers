@@ -5,3 +5,4 @@ dist/
 public/modules/
 public/search-index.json
 src/data/questions.json
+public/study.html

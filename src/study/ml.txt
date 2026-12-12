@@ -1,0 +1,145 @@
+01|Learning foundations|What counts as learning?|Task|Experience|Performance
+A spam filter stopped catching a new scam. You add a rule that blocks one phrase. It works today. What evidence would convince you the filter can learn to recognise tomorrow’s scam?
+tpe|11–16|Define the test before the algorithm
+Mitchell’s definition separates three decisions. The **task** is what the system must do at deployment. The **experience** is the evidence available to improve it. The **performance measure** tells us whether it actually improved. For spam, classify incoming mail, learn from user corrections and measure recall at an acceptable false-alarm rate. A hand-written rule can do the task without improving from experience.
+map|17–24|Look for the teaching signal
+A message labelled spam gives a supervised target. Grouping similar messages without labels is unsupervised. Using many unlabelled messages alongside a few labelled ones is semi-supervised. An agent choosing actions and learning from their later rewards is doing reinforcement learning. A delayed reward may depend on several actions, so credit is harder to assign.
+design|13–22|Follow one chess position
+Suppose the task is playing chess and the measure is win rate against fixed opponents. Previous games supply experience. Learn a function that estimates the value of a board, then compare the positions reachable after each legal move. The board encoding determines what distinctions the function can make. If you encode only piece counts, two positions with identical material but different threats become indistinguishable.
+?Why could a rising win rate be misleading?|The opponents might be getting weaker. Keep the evaluation distribution comparable and use games outside the training experience.
+?Does learning from finished games always mean reinforcement learning?|No. Predicting a recorded outcome from labelled boards can be supervised. Optimising a sequence of moves through interactions and rewards is the reinforcement framing.
+>ml02|Once you have a target, how do you choose a prediction rule?
+
+02|Supervised learning|How does a model improve one step at a time?|Predict|Measure loss|Update
+Imagine predicting next year’s grades from this year’s. Two straight lines are both plausible. You need a way to score every candidate line with the same rule.
+hypo|15–26|Separate the family from a fitted model
+In **ŷ = b + wx**, x is an input and ŷ is a prediction. Choosing straight lines defines the hypothesis space. Choosing b and w selects one member. The loss scores a single prediction. Averaging over the training set gives empirical risk. Minimising it is a proxy for the expected loss on future students.
+loss|20–31|Calculate before differentiating
+Use two observations (1, 2) and (2, 4). Fix b at zero and start with w = 1. Predictions are 1 and 2, so the residuals are −1 and −2. Squaring prevents cancellation and weights large mistakes heavily. Mean squared error is **(1 + 4) / 2 = 2.5**. With absolute error the score would be 1.5, in the original units.
+gd|26–43|Take one step downhill
+Here J(w) = 2.5(w − 2)². Its derivative 5(w − 2) equals −5 at w = 1. Subtract the slope times a learning rate of 0.1. The new weight is 1 − 0.1(−5) = 1.5 and loss falls to 0.625. The negative slope meant moving right would help. A large step can go past the minimum and even increase loss.
+eval|44–57|Ask what survives outside training
+Choose the learning rate or model size using validation data. Estimate performance once on untouched test data. Fit scaling on the training rows and reuse those statistics elsewhere. For classification you can minimise a differentiable surrogate such as cross-entropy while reporting a separate metric such as recall.
+?What happens with a learning rate of 0.5 in the first step?|w jumps to 3.5. Its distance from the optimum grows from 1 to 1.5 and J becomes 5.625.
+?Does zero training loss settle which model to deploy?|Several functions can interpolate the same observations and disagree elsewhere. Compare their validation errors under a realistic split.
+>ml04|How can a good training score hide poor predictions?
+
+03|Supervised learning|Who gets a vote in k-NN?|Represent|Find neighbours|Combine
+A flat has three nearby listings. One is cheap and two are expensive. Before voting, decide what “nearby” means. Floor area in square metres and distance in metres can give very different influence to two equally important attributes.
+nn|5–21|Make distance meaningful
+A lazy learner stores cases and postpones much of the computation until a query arrives. With one neighbour the closest case wins. The boundary between two equally distant sites is their perpendicular bisector in Euclidean space. These boundaries form Voronoi cells. One noisy label can therefore change an entire region.
+knnlab|29–45|Change the decision without changing the data
+Let distances be 1, 3 and 4 for labels A, B and B. Ordinary 3-NN selects B by two votes to one. Inverse-distance voting gives A weight 1 and B only 1/3 + 1/4 ≈ 0.58. A wins. A zero distance needs an explicit rule, such as voting among exact matches first. For regression, average target values with the chosen weights.
+ibl|22–28|Control noise and storage
+A larger k smooths boundaries and may erase small regions. Scaling helps with units, but many irrelevant dimensions can still swamp the signal. IB1 keeps every example. IB2 stores misclassified examples, saving memory but potentially retaining noise. IB3 tracks reliability to filter poor predictors. Editing removes suspect cases, while condensation aims to retain enough prototypes to classify well.
+cycle|55–85|Go beyond a vote
+A repair assistant retrieves a similar fault, reuses its fix, revises it after a test and retains the verified solution. In **case-based reasoning**, adaptation matters because the new situation may differ from every stored one. Nearest-neighbour search can perform retrieval alone.
+?If every distance doubles, does inverse-distance voting change the winner?|All weights halve, leaving their relative totals unchanged. Rescaling just one feature can instead change the neighbour order.
+?Why might training accuracy with k = 1 be useless?|If each case can retrieve itself, its distance is zero. Use held-out queries or exclude the query with leave-one-out evaluation.
+>ml07|The same distance choices decide which observations merge first.
+
+04|Model development|Can a 95% accurate model be useless?|Count errors|Move threshold|Validate
+Among 100 rock samples, only five are hazardous. A classifier that always says “safe” is 95% accurate. It misses every hazard. To decide whether a model helps, start with the mistakes you can afford.
+cm|10–16|Choose the denominator
+A second model alerts on 10 samples, four truly hazardous. Write TP = 4, FP = 6, FN = 1 and TN = 89. **Recall** starts with all five hazards, giving 4/5 = 80%. **Precision** starts with all ten alerts, giving 4/10 = 40%. F1 = 2TP / (2TP + FP + FN) = 8/15. Accuracy drops to 93% even though the model now catches four hazards.
+curves|17–20|Separate scores from decisions
+Lowering a threshold admits more alerts. Recall cannot decrease, but precision depends on the new mix. ROC plots recall against FP / (FP + TN), here 6/95. A precision–recall plot makes false alerts visible when positives are rare. A random ranking has ROC AUC near 0.5 in expectation and a PR baseline equal to prevalence, here 0.05.
+cv|21–50|Rehearse deployment
+For five-fold cross-validation rotate the validation fifth and fit preprocessing, selection and resampling anew on the other four. If measurements repeat by site, keep each site together when testing transfer to unseen sites. To tune and estimate performance on the same limited dataset, use inner folds for choosing settings and outer folds for evaluating that choice.
+lc|51–70|Read both learning curves
+High training and validation errors that plateau together suggest underfitting. A low training error and a wide validation gap suggest variance. More representative data or stronger regularisation can narrow that gap. Under squared loss, expected prediction error decomposes into squared bias, variance and irreducible noise.
+stats|72–86 + notes|Compare methods fairly
+Compare methods on the same datasets. A rank of 1 usually means best. After a significant Friedman omnibus test, a Nemenyi comparison checks whether the absolute difference in mean ranks exceeds a critical difference. If the supplied CD is 1.17, ranks 1.2 and 2.1 differ by only 0.9. The CD depends on the study design.
+?What if reviewing a false alert costs 1 unit and missing a hazard costs 10?|Always-safe costs 5 × 10 = 50. The second model costs 6 + 10 = 16. State the assumed costs before recommending it.
+?Why is oversampling before cross-validation dangerous?|A duplicate of a held-out case can enter training. Resample only the training portion and evaluate at deployment prevalence.
+>cv07|A detector also trades precision for recall, but first it has to match boxes.
+
+05|Supervised learning|Why does an SVM care about the closest points?|Separate|Measure margin|Allow slack
+Two lines classify every training point correctly. Now perturb a point slightly. The line with more clearance can tolerate a larger perturbation before a prediction changes. That clearance is what a hard-margin SVM tries to maximise.
+linear|21–45|Fix the scale of the score
+Predict the sign of f(x) = w·x + b. Multiplying both parameters by a positive constant leaves the boundary unchanged, so the raw score alone cannot measure distance. Divide by ‖w‖. With labels ±1, enforce **y f(x) ≥ 1**. The two support planes sit at scores ±1, giving a total width 2/‖w‖. Minimising ½‖w‖² widens it.
+soft|46–53|Calculate a violation
+For w = (3, 4) the norm is 5, so the full margin is 0.4. A positive point scoring 0.6 lies 0.12 from the boundary on the correct side. Yet it falls inside the margin. Its minimum slack is max(0, 1 − 0.6) = 0.4. At score −0.2 the same label needs slack 1.2 and is misclassified.
+nonlinear|55–70|Choose what can bend
+The soft-margin objective adds C times total slack. A larger C penalises violations more. In the dual, training points enter the decision through weighted similarities. Only points with nonzero coefficients contribute. A valid kernel supplies feature-space inner products. The RBF similarity exp(−γ‖x−z‖²) becomes more local as γ grows, allowing more intricate boundaries. Scale features first.
+?Can a correctly classified point be a support vector?|Yes. Points on the margin or correctly classified inside it can have nonzero dual weight. A point strictly beyond the margin has zero weight at optimum.
+?If a positive point scores 2 and ‖w‖ = 5, what are its distance and slack?|Distance is 2/5 = 0.4. Its functional margin is above one, so minimum slack is zero.
+>ml06|Changing which features enter the distance also changes the kernel.
+
+06|Model development|Which variables earn a place in a model?|Score|Search|Test
+Imagine two sensors report the same temperature and a third measures humidity. The two temperature readings might each rank highly. Taking both may add almost nothing once the first is known.
+criteria|14–49|Decide who judges the features
+A **filter** scores features using properties such as association with the target. A **wrapper** trains a chosen learner on competing subsets and compares validation scores. An **embedded** method selects during fitting, as when an L1 penalty drives coefficients to zero. A filter can be fast and still depend on labels, so it can still leak information.
+search|17–34|Count the search cost
+With ten variables there are 2¹⁰ = 1,024 subsets including the empty one. Forward selection evaluates ten singletons, then nine pairs containing the winner and eight triples containing the winning pair. That is 27 candidates to reach size three. At five folds each, a wrapper fits 135 models. An early greedy choice can prevent reaching the best triple.
+examples|51–68 + notes|Spot an interaction
+Take two independent fair bits and predict whether they differ. The rows 00, 01, 10, 11 have labels 0, 1, 1, 0. For either bit alone, each value has half positive labels. Together they predict perfectly. This XOR example explains why individual ranking can fail. Relief compares nearby hits and misses, while mRMR balances relevance against redundancy.
+lab|55–70 + notes|Estimate the benefit honestly
+Run selection inside each training fold. Even if the selected columns differ, the outer score estimates the whole procedure. For interpretation, also check whether selected variables are stable. Interchangeable correlated sensors may yield similar performance but very different lists.
+?How many subsets have exactly three of ten variables?|10 × 9 × 8 / (3 × 2 × 1) = 120. Order does not matter. The greedy search only tests eight of those triples.
+?Does replacing ten columns by three principal components select three variables?|No. PCA extracts new combinations. Selection retains original columns, which matters if acquiring each sensor costs money.
+>ml09|What do you gain and lose by replacing the columns with new axes?
+
+07|Unsupervised learning|Why can two dendrograms disagree?|Measure|Merge|Cut
+Place four shops on a road at 0, 2, 5 and 9 km. You want two delivery zones. Does a zone need a chain of nearby stops, or should even its most distant stops be close together?
+dist|29–44|Choose what “similar” means
+For differences of 3 and 4 units on two axes, Manhattan distance is 7, Euclidean is 5 and Chebyshev is 4. These are the p = 1, 2 and limiting infinity cases of Minkowski distance. Cosine compares directions, so multiplying a nonzero vector by a positive constant leaves it unchanged. Pearson correlation compares directions after subtracting each vector’s own mean.
+hier|46–60|Work through two merges
+Agglomerative clustering starts with one cluster per shop. Merge 0 and 2 at height 2. Compare {0, 2} with {5}. The cross-distances are 5 and 3. **Single linkage** takes 3, so 5 joins before the pair 5 and 9 can merge at 4. **Complete linkage** takes 5, so 5 and 9 merge first. Two reasonable definitions produce different zones.
+cmp|53–62 + notes|Read the tree from the heights
+Cut horizontally and count the branches crossed. At height 3.5, single linkage already has two groups and complete linkage still has three. Rotating a branch swaps the leaf order without changing a merge. Average linkage uses all cross-pair distances. Ward chooses the merge that increases within-cluster squared error least. Early merges cannot be undone.
+?For the same example, what might go wrong with average linkage?|The mean of 5 and 3 is 4, tying the distance between 5 and 9. State a tie rule or show both possible next merges.
+?Which linkage can connect distant endpoints through intermediate shops?|Single linkage. Only the nearest cross-pair matters, so a chain of short gaps can span a long distance.
+>ml08|What changes when points are allowed to switch groups?
+
+08|Unsupervised learning|What does it mean to belong to a cluster?|Assign|Update|Validate
+A customer divides purchases between two departments. You could assign a single group, record degrees of membership or model the probability that a hidden group generated the observation. Those numbers have different meanings.
+km|8–21|Run k-means by hand
+Take points 0, 2, 8 and 10 with initial centres 0 and 8. Assign each to its closest centre. The groups {0, 2} and {8, 10} have means 1 and 9. Squared error falls from 0 + 4 + 0 + 4 = 8 to 1 + 1 + 1 + 1 = 4. Reassignment changes nothing. Each step minimises the objective with the other quantities fixed, but a different start can reach a different local minimum.
+fcm|22–44|Let a point share membership
+Fuzzy c-means minimises squared distances weighted by membership raised to a fuzzifier m > 1. For two centres at distances 1 and 2 with m = 2, normalise inverse squared distances. The nearer centre gets 1 / (1 + ¼) = 0.8. The farther gets 0.2. In the centre update those memberships become weights 0.64 and 0.04. Larger m generally softens the distinction.
+em|45–65|Explain a probability
+In a Gaussian mixture each group has a mixing proportion, mean and covariance. The E-step multiplies each component’s density at the observation by its prior and normalises across components. The M-step uses these responsibilities to re-estimate parameters. A broad or frequent group can beat a nearer mean. Distance alone cannot tell you the posterior.
+val|66 + notes|Check the grouping
+Training error cannot choose k by itself because the best possible error never increases with k. For a point, let a be average distance within its group and b the smallest average distance to another group. Silhouette (b − a) / max(a, b) is near 1 for a clean assignment and negative if another group is closer on average.
+?Which group wins if the prior-weighted densities are 0.06 and 0.14?|The second. Normalising by 0.20 gives responsibilities 0.30 and 0.70. Each observation contributes a total weight of one in the E-step.
+?What is the silhouette for a = 6 and b = 4?|−2/6 ≈ −0.33. Inspect the assignment. A negative value is evidence of overlap or a poor fit, not proof of a labelling mistake.
+>cv05|K-means can also turn a local image descriptor into a visual word.
+
+09|Unsupervised learning|Which hidden structure are you trying to recover?|Centre|Rotate|Interpret
+Two microphones record the same two speakers in different proportions. The loudest direction may contain both voices. A method that keeps the most variation can compress the recordings well and still fail to separate the speakers.
+fa|6–23|Distinguish explanation from compression
+Factor analysis models observed variables as combinations of common latent factors plus variable-specific error. It asks which hidden factors explain shared covariance. PCA instead constructs directions in the observed data that preserve as much total variance as possible. Rescaling a variable can change the answer, so decide whether the original units matter.
+pca-math|24–54|Compute a projection
+Subtract the training mean. Suppose the covariance matrix has rows (3, 1) and (1, 3). Multiplying by (1, 1) gives (4, 4), so the first direction is (1, 1)/√2 with eigenvalue 4. The perpendicular direction has eigenvalue 2. Keeping the first retains 4/6 of the variance. A centred point (2, 0) has score √2. Multiplying back by the unit direction reconstructs (1, 1). Add the mean for original units.
+ica|55–78|Go beyond zero correlation
+Whitening rotates and rescales so that covariance becomes the identity. More rotations can still preserve that covariance. ICA uses stronger information, often maximising non-Gaussianity to recover independent sources under a linear mixing model. In standard ICA at most one source may be Gaussian. Source order and scale, including sign, remain ambiguous.
+?If eigenvalues are 8, 1 and 1, how many components retain at least 90%?|Two. Cumulative variance progresses from 80% to 90%. The tied small eigenvalues mean the second direction is not uniquely determined.
+?Why might PCA hurt a classifier despite retaining 99% of variance?|The discarded low-variance direction might separate the classes. The PCA objective never looked at the labels.
+>cv04|Faces make the difference between variance and discrimination visible.
+
+10|Unsupervised learning|What should a two-dimensional map preserve?|Represent|Project|Check distortion
+Imagine reconstructing a map from a table of travel distances. Coordinates are missing, but you know which locations should be close. Now imagine representing thousands of customers by a small grid of typical profiles. The two maps solve different problems.
+mds|49–66|Recover a layout from distances
+Multidimensional scaling (MDS) gives each object a location. For distances AB = 3, AC = 4 and BC = 5, put A at (0,0), B at (3,0) and C at (0,4). All distances fit exactly. Rotating or reflecting the triangle changes none of them. Classical MDS double-centres squared distances to obtain a Gram matrix, then uses its leading positive eigenpairs for coordinates.
+dr|14–21 + notes|Decide which distances to trust
+Stress measures discrepancy between map distances and the target dissimilarities or their fitted transformations. Nonmetric MDS focuses on order. For data on a folded surface, Isomap connects near neighbours and uses graph shortest paths before classical MDS. A very dense graph cuts across folds. A very sparse one may disconnect.
+som|23–48|Train a grid of prototypes
+A self-organising map gives each grid unit a weight vector in input space. Find the closest vector to the observation, then move it and its grid neighbours toward the observation. With input 10, winner 4 and learning rate 0.5, the winner moves to 7. A neighbour starting at 6 with neighbourhood weight 0.2 moves to 6.4. Shrinking the neighbourhood allows later local refinement.
+?Can a SOM have low quantisation error but poor topology?|Yes. Each point can have a close prototype while its two closest prototypes occupy distant grid positions. Topographic error checks this adjacency.
+?Which method can start directly from a table of dissimilarities?|MDS. A standard SOM update needs input vectors so that the prototype can move toward each sample.
+>ml07|Check how the original distances were defined before trusting a map.
+
+12|Responsible AI|Whose errors are hidden by the average?|Audit|Intervene|Recheck
+A screening system selects 30 of 100 people in each of two groups. That sounds balanced. To test whether qualified applicants have equal chances, you need to know who qualified and who was selected.
+fair|5–29 + notes|Reconstruct the denominators
+In group A, 20 of 40 qualified people are selected. In B, 15 of 20 are selected. **Demographic parity** holds at 30% selected in each. **Equal opportunity** fails because the true-positive rates are 50% and 75%. False-positive rates are 10/60 and 15/80, so equalised odds fails too. Precision is 20/30 versus 15/30. Each comparison answers a different question.
+methods|24–38|Trace the source of harm
+Past decisions can distort labels, missing groups can distort training and a single score threshold can create different error rates. Removing group membership leaves possible proxies. Before training, improve sampling or reweight cases. During training, impose a fairness constraint. After training, adjust the decision policy. Recheck utility and relevant group metrics on held-out data. The lecture also separates ethical goals from risk-based regulation.
+recbias|40–58|Follow the feedback loop
+An item shown first receives more attention. Clicks then become training signals, making that item more likely to appear first again. A missing click on an unseen item says little about preference. Distinguish user satisfaction from provider exposure. Both can change when a list is reordered.
+examples|62–97|Measure what a provider receives
+Give ranks one and two attention weights 1 and 0.5. If A always ranks first and B second, each gets one slot per list, yet A gets two thirds of exposure. Swapping the order on half the lists gives each half the exposure. Judge this against an explicit baseline such as available supply, and measure recommendation quality again.
+?Can equal true-positive rates alone establish equalised odds?|No. Compare false-positive rates as well. If the underlying qualification labels reflect historical bias, also question the reference labels.
+?Is the recommendation material in this chapter optional because T11 is excluded?|Keep the T12 material on exposure, feedback and mitigation. T11 is the separate reference chapter on recommender systems.
+>ml04|Rebuild the confusion matrix for each group before choosing a metric.

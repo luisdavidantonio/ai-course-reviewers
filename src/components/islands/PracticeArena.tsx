@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { arrangeChoices } from '@/lib/choices.mjs';
 import {
   QUESTIONS_DATA,
   readJsonStorage,
@@ -154,6 +155,7 @@ export function PracticeArena() {
   const [topicFilter, setTopicFilter] = React.useState<string>('all');
   const [statusFilter, setStatusFilter] = React.useState<StatusFilter>('all');
   const [search, setSearch] = React.useState<string>('');
+  const [round, setRound] = React.useState(0);
   const [shuffled, setShuffled] = React.useState<boolean>(false);
   const [cursor, setCursor] = React.useState<number>(0);
   const [pending, setPending] = React.useState<number[]>([]);
@@ -168,6 +170,7 @@ export function PracticeArena() {
 
   // Parse initial deep-link ?bank=cv|ml|t04|t11&topic=t05&q=idx
   React.useEffect(() => {
+    setRound(1);
     const params = new URLSearchParams(window.location.search);
     const b = params.get('bank');
     const qParam = params.get('q');
@@ -267,7 +270,16 @@ export function PracticeArena() {
 
   const activeList = mode === 'exam' && examQueue.length ? examQueue : filteredQuestions;
   const safeCursor = Math.min(cursor, Math.max(0, activeList.length - 1));
+  // Keep the option layout stable while answers, timers or filters change.
+  // Stored selections and scoring always use original indices.
+  const source = mode === 'exam' && examQueue.length ? examQueue : allQuestions;
+  const layouts = React.useMemo(() => {
+    if (!round) return new Map<number, ReturnType<typeof arrangeChoices>[number]>();
+    const views = arrangeChoices(source);
+    return new Map(source.map((q, i) => [q.idx, views[i]]));
+  }, [source, round]);
   const currentQ = activeList[safeCursor] || null;
+  const view = currentQ && layouts.get(currentQ.idx);
 
   React.useEffect(() => {
     if (!currentQ) {
@@ -340,6 +352,7 @@ export function PracticeArena() {
 
   const handleResetBank = () => {
     if (!window.confirm('Clear all saved answers for this question bank?')) return;
+    setRound((r) => r + 1);
     const keys = bank === 'cv' ? ['cv-mcq-v2'] : ['t04-drill-v1', 't11-reviewer-v1', 'ml-extra-mcq-v1'];
     try {
       for (const k of keys) localStorage.removeItem(k);
@@ -357,11 +370,11 @@ export function PracticeArena() {
       const tgt = e.target as HTMLElement | null;
       if (tgt && (tgt.tagName === 'INPUT' || tgt.tagName === 'TEXTAREA' || tgt.tagName === 'SELECT')) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key >= '1' && e.key <= '6' && currentQ) {
+      if (e.key >= '1' && e.key <= '7' && currentQ && view) {
         const idx = Number(e.key) - 1;
         if (idx < currentQ.options.length) {
           e.preventDefault();
-          handleToggleOption(idx);
+          handleToggleOption(view.order[idx]);
         }
       } else if (e.key === 'Enter' && currentQ?.multi && mode === 'study' && !currentSaved.done && pending.length > 0) {
         e.preventDefault();
@@ -376,7 +389,7 @@ export function PracticeArena() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [currentQ, mode, currentSaved.done, pending, activeList.length]);
+  }, [currentQ, view, mode, currentSaved.done, pending, activeList.length, examSubmitted]);
 
   const examScore = React.useMemo(() => {
     if (!examSubmitted || !examQueue.length) return null;
@@ -533,6 +546,7 @@ export function PracticeArena() {
                 size="sm"
                 className="h-9"
                 onClick={() => {
+                  setRound((r) => r + 1);
                   setShuffled((s) => !s);
                   setCursor(0);
                 }}
@@ -633,7 +647,7 @@ export function PracticeArena() {
       )}
 
       {/* Active Question Card */}
-      {!currentQ ? (
+      {!round ? <p>Preparing choices…</p> : !currentQ || !view ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
             No questions match your current filter. Try clearing the search or status filter.
@@ -693,11 +707,12 @@ export function PracticeArena() {
 
           <CardContent className="p-5 space-y-3">
             <div className="space-y-2.5">
-              {currentQ.options.map((opt, optIdx) => {
+              {view.order.map((optIdx, position) => {
+                const opt = currentQ.options[optIdx];
                 const isSelected = pending.includes(optIdx) || currentSaved.sel.includes(optIdx);
                 const reveal = mode === 'study' ? currentSaved.done : examSubmitted;
                 const isAnswer = currentQ.answer.includes(optIdx);
-                const letter = String.fromCharCode(65 + optIdx);
+                const letter = String.fromCharCode(65 + position);
 
                 return (
                   <button
@@ -766,9 +781,9 @@ export function PracticeArena() {
             {(mode === 'study' ? currentSaved.done : examSubmitted) && currentQ.explanation && (
               <div className="mt-4 rounded-lg border border-border bg-secondary/70 p-4 text-sm">
                 <div className="font-extrabold text-primary mb-1">
-                  Explanation · Correct answer: {currentQ.answer.map((idx) => String.fromCharCode(65 + idx)).join(', ')}
+                  Explanation · Correct answer: {view.letters}
                 </div>
-                <p className="text-foreground/90 leading-relaxed">{currentQ.explanation}</p>
+                <p className="text-foreground/90 leading-relaxed">{view.explanation}</p>
               </div>
             )}
 

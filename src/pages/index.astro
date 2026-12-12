@@ -23,16 +23,17 @@ const totalQuestions = QUESTIONS_DATA.cvMcq.length + QUESTIONS_DATA.mlMcq.length
             AI Exam-Prep Course Reviewers
           </h1>
           <p class="text-base text-muted-foreground leading-relaxed">
-            Study Computer Vision in its cool teal palette (<code class="font-mono text-xs">#0d7068</code> / Figtree) and Machine Learning in its warm archival indigo palette (<code class="font-mono text-xs">#3345b0</code> / Overpass), share instant <kbd class="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs font-bold">⌘K</kbd> search, and drill all {totalQuestions} past-exam &amp; quiz items in Practice Arena.
+            Start with the two-day guide. Work through 20 lessons, change the examples and test yourself. Open the full notes and labs whenever you need more detail.
           </p>
         </div>
 
         <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a href={withBase('/study.html')} class="inline-flex h-10 items-center rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground">Two-day study guide →</a>
           <a
             href={withBase('/practice/')}
             class="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90"
           >
-            Open Practice Arena ({totalQuestions} Qs)
+            Practice Arena
           </a>
         </div>
       </div>

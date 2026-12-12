@@ -1,0 +1,1010 @@
+{
+  "ml3": {
+    "stem": "Select the correct statement regarding h",
+    "options": {
+      "2": "Supervised domains supply paired X and Y"
+    }
+  },
+  "ml4": {
+    "stem": "Select all that apply. Which of the foll",
+    "options": {
+      "0": "Estimating time remaining on a chess clock from the moves played",
+      "2": "Predicting market direction as up or down",
+      "3": "Labelling road users as pedestrians or drivers"
+    }
+  },
+  "ml5": {
+    "stem": "Which of the following problems would yo",
+    "options": {
+      "0": "Finding groups of patients with similar drug responses"
+    }
+  },
+  "ml7": {
+    "stem": "Which of the following statements about ",
+    "options": {
+      "0": "Samuel's 1959 definition emphasises learning from experience",
+      "3": "Mitchell links experience to measurable performance gains"
+    }
+  },
+  "ml8": {
+    "stem": "Which scenarios describe active learning",
+    "options": {
+      "1": "Classifier requests labels for uncertain scans",
+      "2": "A linear regressor fits a fixed set of labelled house sales"
+    }
+  },
+  "ml13": {
+    "stem": "What are the 6 steps of the standard ML ",
+    "options": {
+      "0": "Split → select features → choose model → validate settings → refit → test",
+      "1": "Split → select features → choose model → test → tune on test errors → refit",
+      "2": "Select features on all rows → split → choose model → validate → refit → test",
+      "3": "Choose model → fit all rows → split → validate → select features → test"
+    }
+  },
+  "ml20": {
+    "stem": "A clinic records 4 blood-pressure visits",
+    "options": {
+      "1": "One patient's visits cross the train/test boundary"
+    }
+  },
+  "ml21": {
+    "stem": "Compare squared error L₂(y, h) = (y − h)",
+    "options": {
+      "2": "Squared error has zero slope beyond margin one"
+    }
+  },
+  "ml24": {
+    "stem": "When is supervised ML NOT the right tool",
+    "options": {
+      "0": "The target is independent of every input"
+    }
+  },
+  "ml32": {
+    "stem": "Which statements about instance-based le",
+    "options": {
+      "0": "IB2 stores misclassified cases, including some noisy ones",
+      "3": "DROP3 edits noise before checking the effect on associates"
+    }
+  },
+  "ml33": {
+    "stem": "In the IB1 coverage lemma with neighbour",
+    "options": {
+      "3": "Failure of ε-coverage has probability at most 5%"
+    }
+  },
+  "ml34": {
+    "stem": "With 200 training points (120 class A, 8",
+    "options": {
+      "1": "Always predicts A, with high bias and low variance"
+    }
+  },
+  "ml35": {
+    "stem": "An unscaled Euclidean 3-NN model uses Ag",
+    "options": {
+      "1": "Select or downweight irrelevant features"
+    }
+  },
+  "ml42": {
+    "stem": "A test set has 97% negatives. A model re",
+    "options": {
+      "1": "Near baseline accuracy"
+    }
+  },
+  "ml47": {
+    "stem": "Zheng: TP 80, FN 20, FP 5, TN 195. Avera",
+    "options": {
+      "0": "91.70%",
+      "2": "80.00%",
+      "3": "97.50%"
+    }
+  },
+  "ml63": {
+    "stem": "Main drawback of random undersampling?",
+    "options": {
+      "1": "Loses useful examples"
+    }
+  },
+  "ml64": {
+    "stem": "With 900 majority and 100 minority sampl",
+    "options": {
+      "0": "0.1",
+      "2": "9.0",
+      "3": "10"
+    }
+  },
+  "ml70": {
+    "stem": "MSE of an estimator equals…",
+    "options": {
+      "2": "Bias² × variance"
+    }
+  },
+  "ml89": {
+    "stem": "Which statements about confidence interv",
+    "options": {
+      "2": "An unbiased estimator must converge in probability even if its variance stays fixed"
+    }
+  },
+  "ml94": {
+    "stem": "What is the VC dimension of oriented hyp",
+    "options": {
+      "1": "VC = 6 for ℝ⁵ and infinite for sin(αx)"
+    }
+  },
+  "ml95": {
+    "stem": "Two RBF SVMs share γ = 0.1 on noisy over",
+    "options": {
+      "2": "C = 0.05 favours wider margins over fitting outliers"
+    }
+  },
+  "ml96": {
+    "stem": "Which statements accurately describe sta",
+    "options": {
+      "3": "The sigmoid kernel tanh(γ xᵀy + r) is positive semidefinite for every γ and r"
+    }
+  },
+  "ml98": {
+    "stem": "If both w and b of an SVM classifier are",
+    "options": {
+      "1": "Same boundary, functional margin ×5, same distance"
+    }
+  },
+  "ml100": {
+    "stem": "Three support vectors in a soft-margin S",
+    "options": {
+      "0": "Only x₃, whose slack exceeds one"
+    }
+  },
+  "ml101": {
+    "stem": "Why does standard SVM generalization out",
+    "options": {
+      "3": "SVM controls capacity by maximising the margin 2/‖w‖"
+    }
+  },
+  "ml102": {
+    "stem": "Why can test-time prediction latency bec",
+    "options": {
+      "0": "Each support vector adds a kernel evaluation"
+    }
+  },
+  "ml103": {
+    "stem": "Before tuning C and γ jointly via cross-",
+    "options": {
+      "1": "Large-scale features dominate squared distances"
+    }
+  },
+  "ml110": {
+    "stem": "For sampled training instance I, feature",
+    "options": {
+      "2": "Raises w(j) due to the miss reward"
+    }
+  },
+  "ml111": {
+    "stem": "A hospital wants to retire expensive blo",
+    "options": {
+      "0": "PCA lets the lab omit any assay with a small loading at prediction time",
+      "1": "Selecting features creates a new set of orthogonal blood measurements",
+      "2": "PCA and selection both keep the original units of all retained axes",
+      "3": "Selection drops unused assays and preserves the retained units"
+    }
+  },
+  "ml113": {
+    "stem": "In Focus and LVF feature selection, when",
+    "options": {
+      "0": "Two rows agree on S but have different labels"
+    }
+  },
+  "ml114": {
+    "stem": "Which items belong to the five evaluatio",
+    "options": {
+      "1": "Consistency (label conflicts for identical features)",
+      "3": "Accuracy (prediction error on held-out observations)"
+    }
+  },
+  "ml121": {
+    "stem": "Which statements about distance metrics ",
+    "options": {
+      "2": "Any bounded similarity score in [0, u] automatically satisfies the triangle inequality"
+    }
+  },
+  "ml122": {
+    "stem": "A programmer switches an Agglomerative H",
+    "options": {
+      "2": "Single takes the maximum, complete the minimum"
+    }
+  },
+  "ml125": {
+    "stem": "For documents A = [1, 2, 0] and B = [10,",
+    "options": {
+      "0": "Cosine(A, B) = 1.0 and Cosine(A, C) is undefined"
+    }
+  },
+  "ml126": {
+    "stem": "Which pairings correctly match data/prob",
+    "options": {
+      "0": "Noisy or arbitrary dissimilarity matrices → K-medoids (PAM)",
+      "1": "Large-scale datasets beyond PAM capacity → CLARA or CLARANS",
+      "2": "Data made up of only nominal variables → K-modes",
+      "3": "Mixed numeric and categorical columns → K-prototypes"
+    }
+  },
+  "ml127": {
+    "stem": "Cluster A (90 points) merges with Cluste",
+    "options": {
+      "1": "UPGMA gives the groups 90% and 10% weight"
+    }
+  },
+  "ml135": {
+    "stem": "Compute silhouette scores s = (b − a) / ",
+    "options": {
+      "0": "s(p) = +0.60 · s(q) = −0.25 (inspect q)"
+    }
+  },
+  "ml136": {
+    "stem": "Which weakness–remedy pairings for stand",
+    "options": {
+      "0": "Poor starting points → use the K-means++ method",
+      "1": "Irregular shapes → DBSCAN or kernel k-means",
+      "3": "Unknown cluster count → compare silhouette scores"
+    }
+  },
+  "ml138": {
+    "stem": "Which statements accurately contrast Fuz",
+    "options": {
+      "1": "EM can fit full covariances for tilted ellipses",
+      "2": "FCM uses m > 1 and approaches crisp assignments near 1",
+      "3": "Highest membership determines the final hard cluster assignment"
+    }
+  },
+  "ml145": {
+    "stem": "A dataset has n = 1,000,000 points in m ",
+    "options": {
+      "1": "K-means takes O(Iknm) time vs O(n²) stored HAC distances"
+    }
+  },
+  "ml148": {
+    "stem": "After centring and whitening n = 5 senso",
+    "options": {
+      "1": "10 free parameters in the rotation"
+    }
+  },
+  "ml154": {
+    "stem": "Which drawback specifically plagues clas",
+    "options": {
+      "2": "Equivalent rotations fit the same correlations"
+    }
+  },
+  "ml159": {
+    "stem": "Which generative arrow direction disting",
+    "options": {
+      "0": "FA maps factors to data, PCA extracts components"
+    }
+  },
+  "ml161": {
+    "stem": "In Torgerson's Classical MDS B = −½ J P⁽",
+    "options": {
+      "2": "P⁽²⁾₁₂ = 16 with double centring of P⁽²⁾"
+    }
+  },
+  "ml162": {
+    "stem": "Which statements accurately describe Sel",
+    "options": {
+      "0": "Choose the winner in input space and neighbours on the grid",
+      "1": "A wide initial neighbourhood helps prevent folds",
+      "2": "Low quantisation error guarantees that adjacent samples map to adjacent units"
+    }
+  },
+  "ml178": {
+    "stem": "Which statements correctly pair mitigati",
+    "options": {
+      "2": "Post-processing adjusts rankings after prediction"
+    }
+  },
+  "ml179": {
+    "stem": "Which statements accurately reflect the ",
+    "options": {
+      "0": "Certain forms of social scoring fall in the prohibited tier",
+      "1": "Some uses in credit, hiring and policing are high risk",
+      "2": "KR5 covers diversity, non-discrimination and fairness"
+    }
+  },
+  "ml182": {
+    "stem": "Comparing Steck's genre calibration re-r",
+    "options": {
+      "1": "Steck lost 5–20% NDCG. Ex. 2 balanced exposure"
+    }
+  },
+  "ml184": {
+    "stem": "A music platform's UI puts top-pop hits ",
+    "options": {
+      "3": "Ranking shapes clicks and subsequent training data"
+    }
+  },
+  "ml185": {
+    "stem": "How does the Human-Centred paradigm in T",
+    "options": {
+      "0": "Considers the impact on multiple stakeholders"
+    }
+  },
+  "cv0": {
+    "stem": "Which statement best explains the key co",
+    "options": {
+      "1": "Both smooth perpendicular to the derivative. Sobel uses [1, 2, 1] and Prewitt uses [1, 1, 1]."
+    }
+  },
+  "cv1": {
+    "stem": "Complete the sentence with the correct o",
+    "options": {
+      "0": "combines Gaussian smoothing and differentiation in one kernel."
+    }
+  },
+  "cv3": {
+    "stem": "Which of the following is NOT a key limi",
+    "options": {
+      "3": "Normalising blocks reduces sensitivity to local changes in lighting and shadows across the detection window."
+    }
+  },
+  "cv4": {
+    "stem": "Which of the following best describes ho",
+    "options": {
+      "1": "A 16×16 patch is divided into 4×4 cells. Each contributes eight gradient orientation bins to a normalised 128-dimensional vector."
+    }
+  },
+  "cv5": {
+    "stem": "The Viola-Jones cascade is designed so e",
+    "options": {
+      "1": "A missed face is lost at that stage. A false alarm can still be rejected by any later classifier in the cascade."
+    }
+  },
+  "cv6": {
+    "stem": "Which of the following best describes th",
+    "options": {
+      "3": "A sequence of increasingly complex classifiers rejects background early so that expensive stages evaluate only the surviving windows."
+    }
+  },
+  "cv8": {
+    "stem": "Eigenfaces is a face recognition method ",
+    "options": {
+      "2": "PCA finds the leading eigenvectors of the covariance matrix of training faces and projects each face onto those directions of greatest variance."
+    }
+  },
+  "cv9": {
+    "stem": "In Bag-of-Words encoding, hard assignmen",
+    "options": {
+      "0": "A descriptor splits its vote among nearby codewords, with closer words receiving a larger fraction of the count."
+    }
+  },
+  "cv10": {
+    "stem": "Indicate which sentence is true. The Har",
+    "options": {
+      "1": "As f = λ1λ2 / (λ1 + λ2), where λ1 and λ2 are eigenvalues of the local second-moment matrix"
+    }
+  },
+  "cv11": {
+    "stem": "Indicate which sentence is true. Given t",
+    "options": {
+      "0": "(w1, w2, …, wk) locate X in the eigenface basis"
+    }
+  },
+  "cv26": {
+    "stem": "How can we detect edges using derivative",
+    "options": {
+      "0": "Edges occur at peaks of derivative magnitude"
+    }
+  },
+  "cv27": {
+    "stem": "What is the effect of image noise for ca",
+    "options": {
+      "1": "Image noise can impair edge localisation.",
+      "2": "Image noise can cause large derivative responses."
+    }
+  },
+  "cv31": {
+    "stem": "Test on template matching (multiple corr",
+    "options": {
+      "0": "A match needs similar scale, orientation and appearance."
+    }
+  },
+  "cv32": {
+    "stem": "Normalized cross-correlation is",
+    "options": {
+      "2": "Less affected by mask variance"
+    }
+  },
+  "cv37": {
+    "stem": "K-Nearest Neighbors for retrieval: “The ",
+    "options": {
+      "2": "Search - a labelled image - search"
+    }
+  },
+  "cv40": {
+    "stem": "The aperture problem appears when",
+    "options": {
+      "0": "Intensity is constant along the edge"
+    }
+  },
+  "cv42": {
+    "stem": "We can say that a point is located along",
+    "options": {
+      "2": "When one eigenvalue dominates"
+    }
+  },
+  "cv44": {
+    "stem": "Which are the differences and similariti",
+    "options": {
+      "3": "SIFT matches points and HOG matches windows"
+    }
+  },
+  "cv46": {
+    "stem": "Rectangle features are:",
+    "options": {
+      "3": "Haar-like edge, line and centre-surround features"
+    }
+  },
+  "cv50": {
+    "stem": "Indicates which of these sentences are t",
+    "options": {
+      "0": "Eigenfaces span the main variations in the training faces.",
+      "2": "Eigenfaces maximise the variance retained at a fixed dimension.",
+      "4": "Each face can be represented by its weights on the basis faces."
+    }
+  },
+  "cv55": {
+    "stem": "What is the main advantage of CNNs over ",
+    "options": {
+      "1": "They share local filter weights"
+    }
+  },
+  "cv56": {
+    "stem": "What is the main purpose of a convolutio",
+    "options": {
+      "2": "To learn local feature detectors"
+    }
+  },
+  "cv58": {
+    "stem": "What is fine-tuning in transfer learning",
+    "options": {
+      "1": "Updating pretrained weights for a new task"
+    }
+  },
+  "cv61": {
+    "stem": "What is the purpose of the ReLU activati",
+    "options": {
+      "0": "To add a nonlinear activation"
+    }
+  },
+  "cv62": {
+    "stem": "What does a 2×2 max-pooling layer with s",
+    "options": {
+      "1": "It learns a separate spatial filter for every channel",
+      "3": "It retains local maxima at lower resolution"
+    }
+  },
+  "cv63": {
+    "stem": "What is the main difference between full",
+    "options": {
+      "2": "SGD uses single-example gradient estimates"
+    }
+  },
+  "cv64": {
+    "stem": "What is the role of the learning rate in",
+    "options": {
+      "0": "It scales each gradient step"
+    }
+  },
+  "cv66": {
+    "stem": "Why is the original R-CNN computationall",
+    "options": {
+      "0": "It runs the CNN once per proposal"
+    }
+  },
+  "cv67": {
+    "stem": "What is the main purpose of RoI pooling ",
+    "options": {
+      "0": "To generate candidate regions directly from raw pixels",
+      "1": "To pool regions into fixed-size features"
+    }
+  },
+  "cv71": {
+    "stem": "A detector has high AP at IoU 0.50 but m",
+    "options": {
+      "2": "Many boxes are only loosely localised"
+    }
+  },
+  "cv75": {
+    "stem": "Indicate which sentence is true. The his",
+    "options": {
+      "2": "counts pixels at each intensity level"
+    }
+  },
+  "cv76": {
+    "stem": "Indicate which sentence is true. Correla",
+    "options": {
+      "1": "agree for centrosymmetric kernels"
+    }
+  },
+  "cv80": {
+    "stem": "Indicate which sentence is true. Sharpen",
+    "options": {
+      "0": "adds a scaled high-frequency residual"
+    }
+  },
+  "cv82": {
+    "stem": "Indicate which sentence is true. The Lap",
+    "options": {
+      "1": "detects edges by zero crossings"
+    }
+  },
+  "cv84": {
+    "stem": "Indicate which sentence is true. At a st",
+    "options": {
+      "1": "normal to the edge, towards brighter pixels"
+    }
+  },
+  "cv87": {
+    "stem": "In the Canny detector, non-maximum suppr",
+    "options": {
+      "1": "it peaks in magnitude along the gradient direction"
+    }
+  },
+  "cv89": {
+    "stem": "Indicate which sentence is true. In HOG,",
+    "options": {
+      "1": "reduces sensitivity to lighting"
+    }
+  },
+  "cv93": {
+    "stem": "Indicate which sentence is true. The ape",
+    "options": {
+      "0": "intensity varies across a straight edge but little along it"
+    }
+  },
+  "cv94": {
+    "stem": "Indicate which sentence is true. In RANS",
+    "options": {
+      "1": "random minimal samples compete by inlier count"
+    }
+  },
+  "cv104": {
+    "stem": "Indicate which sentence is true. In Fish",
+    "options": {
+      "0": "to transform linearly inseparable faces into a nonlinear feature space",
+      "1": "to reduce singularity in within-class scatter"
+    }
+  },
+  "cv105": {
+    "stem": "Indicate which sentence is true. In Bag-",
+    "options": {
+      "0": "is learned by clustering training descriptors"
+    }
+  },
+  "cv106": {
+    "stem": "Indicate which sentence is NOT true. The",
+    "options": {
+      "2": "preserves visual word positions"
+    }
+  },
+  "cv107": {
+    "stem": "Indicate which sentence is true. The TF-",
+    "options": {
+      "1": "favours words found in relatively few images"
+    }
+  },
+  "cv109": {
+    "stem": "Indicate which sentence is true. To vali",
+    "options": {
+      "0": "learn the vocabulary from test descriptors before fitting the classifier",
+      "1": "fit both stages on training data before held-out evaluation"
+    }
+  },
+  "cv113": {
+    "stem": "Indicate which sentence is true. Pooling",
+    "options": {
+      "1": "downsample without learned weights"
+    }
+  },
+  "cv114": {
+    "stem": "Indicate which sentence is NOT true. To ",
+    "options": {
+      "3": "more parameters"
+    }
+  },
+  "cv116": {
+    "stem": "Indicate which sentence is true. For mul",
+    "options": {
+      "0": "a shared softmax with categorical cross-entropy",
+      "1": "independent sigmoids with binary cross-entropy"
+    }
+  },
+  "cv118": {
+    "stem": "Indicate which sentence is true. A CNN i",
+    "options": {
+      "0": "it shares learned filters across positions",
+      "1": "it repeatedly smooths the input with fixed Gaussian filters"
+    }
+  },
+  "cv121": {
+    "stem": "Indicate which sentence is true. YOLO:",
+    "options": {
+      "1": "uses grid-based box regression"
+    }
+  },
+  "cv124": {
+    "stem": "Indicate which sentence is true. The mea",
+    "options": {
+      "0": "averages detection overlaps across the classes",
+      "1": "averages per-class areas under PR curves"
+    }
+  },
+  "cv126": {
+    "stem": "Indicate which sentence is true. In scal",
+    "options": {
+      "1": "to limit softmax saturation"
+    }
+  },
+  "cv130": {
+    "stem": "Indicate which sentence is true. The Vis",
+    "options": {
+      "0": "combines patch embeddings, positions and CLS",
+      "1": "restricts patch attention to fixed local windows"
+    }
+  },
+  "cv131": {
+    "stem": "Indicate which sentence is true. The Swi",
+    "options": {
+      "1": "alternates regular and shifted local windows"
+    }
+  },
+  "cv132": {
+    "stem": "Indicate which sentence is true. DETR:",
+    "options": {
+      "0": "predicts anchor offsets and removes duplicates through greedy NMS",
+      "1": "pairs object queries with targets by Hungarian matching"
+    }
+  },
+  "cv133": {
+    "stem": "Indicate which sentence is true. CLIP:",
+    "options": {
+      "0": "learns zero-shot recognition from paired images and text",
+      "2": "requires a fixed set of class labels for all training images"
+    }
+  },
+  "cv134": {
+    "stem": "Indicate which sentence is true. In sema",
+    "options": {
+      "0": "gives each object of the same class its own distinct ID",
+      "1": "assigns one class per pixel without instance IDs"
+    }
+  },
+  "cv135": {
+    "stem": "Indicate which sentence is NOT true. A f",
+    "options": {
+      "3": "predicts one label per image"
+    }
+  },
+  "cv136": {
+    "stem": "Indicate which sentence is true. A dilat",
+    "options": {
+      "1": "expands coverage without downsampling"
+    }
+  },
+  "cv137": {
+    "stem": "Indicate which sentence is true. In U-Ne",
+    "options": {
+      "1": "concatenate matching encoder and decoder maps"
+    }
+  },
+  "cv138": {
+    "stem": "Mask R-CNN extends Faster R-CNN by addin",
+    "options": {
+      "0": "a separate region proposal network"
+    }
+  },
+  "cv141": {
+    "stem": "Indicate which sentence is true. Panopti",
+    "options": {
+      "1": "assigns classes to pixels and IDs to things",
+      "2": "treats all regions as instances, including sky and road"
+    }
+  },
+  "cv142": {
+    "stem": "Indicate which sentence is true. Max unp",
+    "options": {
+      "1": "restores maxima at saved indices and zeros other entries"
+    }
+  },
+  "cv25": {
+    "stem": "Do you know any finite difference filter",
+    "options": {
+      "0": "Roberts alone",
+      "1": "Sobel alone",
+      "2": "Prewitt alone",
+      "3": "All three",
+      "4": "None of them"
+    }
+  },
+  "ml123": {
+    "stem": "Which statements accurately compare aggl",
+    "options": {
+      "0": "Single linkage can chain groups through a single bridging case",
+      "3": "Ward joins the pair that least increases within-cluster variance"
+    }
+  },
+  "ml11": {
+    "stem": "An email user never minds deleting 2 mis",
+    "options": {
+      "2": "High spam precision with no false positives"
+    }
+  },
+  "ml31": {
+    "stem": "Which trade-off accurately contrasts laz",
+    "options": {
+      "2": "Eager fits before prediction, lazy generalises at query time"
+    }
+  },
+  "ml59": {
+    "stem": "Fitting the scaler on the full dataset b",
+    "options": {
+      "1": "Data leakage"
+    }
+  },
+  "ml93": {
+    "stem": "Which finite-sample Gram matrix property",
+    "options": {
+      "0": "cᵀKc ≥ 0 for all c, duplicates imply singularity"
+    }
+  },
+  "ml143": {
+    "stem": "In T08's cluster validation slides, what",
+    "options": {
+      "2": "Cluster count (k or c)"
+    }
+  },
+  "ml147": {
+    "stem": "Variable X is drawn with equal 1/3 proba",
+    "options": {
+      "0": "cov(X, Y) = 0 despite deterministic dependence"
+    }
+  },
+  "ml152": {
+    "stem": "Which quantity does PCA's first componen",
+    "options": {
+      "0": "Projected sample variance along a unit vector"
+    }
+  },
+  "ml153": {
+    "stem": "You compress centred image data onto top",
+    "options": {
+      "0": "Reconstruct with Z U_pᵀ plus training mean μ"
+    }
+  },
+  "ml157": {
+    "stem": "Why does projecting a 3-D curved 'Swiss ",
+    "options": {
+      "1": "Linear projection can superimpose different spiral layers"
+    }
+  },
+  "ml168": {
+    "stem": "How do learning rate α(t) and neighbourh",
+    "options": {
+      "2": "Large initial α and σ, then smaller local refinements"
+    }
+  },
+  "ml171": {
+    "stem": "Given top 2 positive eigenvalues λ₁ = 16",
+    "options": {
+      "1": "Multiply eigenvectors by √λ (4 and 3)"
+    }
+  },
+  "ml181": {
+    "stem": "An insurer evaluates a credit score at s",
+    "options": {
+      "0": "Verify 20% defaults within each group's 0.20 band"
+    }
+  },
+  "cv28": {
+    "stem": "Why Derivative of Gaussian filter is use",
+    "options": {
+      "3": "It combines smoothing and differentiation in one convolution."
+    }
+  },
+  "cv60": {
+    "stem": "Which situation most strongly suggests t",
+    "options": {
+      "3": "Low training error, high validation error"
+    }
+  },
+  "cv92": {
+    "stem": "Indicate which sentence is NOT true. In ",
+    "options": {
+      "3": "raw intensities from a 16×16 patch form the descriptor"
+    }
+  },
+  "cv97": {
+    "stem": "Indicate which sentence is true. In the ",
+    "options": {
+      "0": "each location sums the rectangle from the origin through that location"
+    }
+  },
+  "cv108": {
+    "stem": "The classifier typically used to classif",
+    "options": {
+      "1": "χ²-kernel SVM"
+    }
+  },
+  "ref3": {
+    "stem": "A user who always eats Indian food is re",
+    "options": {
+      "2": "novel but expected"
+    }
+  },
+  "ref11": {
+    "stem": "Facebook friend recommendation differs f",
+    "options": {
+      "0": "predicts social links"
+    }
+  },
+  "ref18": {
+    "stem": "Which are examples of model-based collab",
+    "options": {
+      "0": "Decision trees and rules"
+    }
+  },
+  "ref23": {
+    "stem": "Why do content-based methods tend to giv",
+    "options": {
+      "1": "Unseen tags rarely match"
+    }
+  },
+  "ref25": {
+    "stem": "A user sets minimum and maximum prices a",
+    "options": {
+      "0": "case-based property recommender"
+    }
+  },
+  "ref27": {
+    "stem": "“I would like a similar house about 5 mi",
+    "options": {
+      "0": "Initial search query"
+    }
+  },
+  "ref28": {
+    "stem": "What is the main difference between cont",
+    "options": {
+      "1": "Past preferences vs stated constraints"
+    }
+  },
+  "ref29": {
+    "stem": "Utility-based recommender systems are be",
+    "options": {
+      "0": "knowledge-based systems"
+    }
+  },
+  "ref32": {
+    "stem": "Evaluation of the ranking version of rec",
+    "options": {
+      "1": "information retrieval"
+    }
+  },
+  "ref37": {
+    "stem": "The Jester joke recommender is the chapt",
+    "options": {
+      "0": "continuous joke scores"
+    }
+  },
+  "ref39": {
+    "stem": "For unary (implicit) matrices, the chapt",
+    "options": {
+      "1": "To reduce overfitting on positive entries"
+    }
+  },
+  "ref42": {
+    "stem": "Which statement about utility matrices i",
+    "options": {
+      "1": "Often identical to rating matrices"
+    }
+  },
+  "ref43": {
+    "stem": "The implicit feedback setting is the mat",
+    "options": {
+      "0": "Multi-class supervised learning"
+    }
+  },
+  "ref44": {
+    "stem": "How does collaborative filtering relate ",
+    "options": {
+      "1": "A harder, highly sparse setting"
+    }
+  },
+  "ref45": {
+    "stem": "Which statements about CF as a generaliz",
+    "options": {
+      "0": "Any column can contain missing ratings",
+      "2": "Train and test sets consist of individual entries"
+    }
+  },
+  "ref46": {
+    "stem": "Why is matrix completion called inherent",
+    "options": {
+      "1": "Training and test share one matrix"
+    }
+  },
+  "ref49": {
+    "stem": "Which techniques does the chapter sugges",
+    "options": {
+      "0": "Personalised PageRank and classification of linked nodes"
+    }
+  },
+  "ref52": {
+    "stem": "Using known nodes of interest as trainin",
+    "options": {
+      "0": "prediction of pairwise links"
+    }
+  },
+  "ml14": {
+    "stem": "Which of the following statements about ",
+    "options": {
+      "0": "GD can converge with sufficiently small constant steps"
+    }
+  },
+  "ml19": {
+    "stem": "Which statements about feature scaling a",
+    "options": {
+      "1": "Poor conditioning can slow gradient descent",
+      "2": "Z-scoring the features always reduces the condition number to one"
+    }
+  },
+  "ml40": {
+    "stem": "Which lazy/CBR methods specifically KEEP",
+    "options": {
+      "3": "Edited Nearest Neighbour (ENN) with majority voting"
+    }
+  },
+  "ml88": {
+    "stem": "Two models grade positive case xᵢ (true ",
+    "options": {
+      "1": "0.99 yields lower log-loss (~0.01 versus ~0.67)",
+      "2": "A lower log-loss always gives higher accuracy at a fixed threshold"
+    }
+  },
+  "ml91": {
+    "stem": "A soft-margin SVM is trained with C = 10",
+    "options": {
+      "1": "x₂ lies on the margin and determines b",
+      "2": "x₃ lies strictly beyond the margin with zero slack and zero dual weight"
+    }
+  },
+  "ml92": {
+    "stem": "Which statements about the SVM dual QP a",
+    "options": {
+      "0": "Dual constraints include 0≤αᵢ≤C and Σαᵢyᵢ=0",
+      "3": "Local optima of the convex SVM program are global"
+    }
+  },
+  "ml106": {
+    "stem": "Which statements accurately compare Filt",
+    "options": {
+      "1": "Wrappers exploit classifier bias but risk overfitting validation scores"
+    }
+  },
+  "ml149": {
+    "stem": "Which statements accurately distinguish ",
+    "options": {
+      "0": "FA models measurements through loadings, factors and errors"
+    }
+  },
+  "ml151": {
+    "stem": "Which statements accurately compare Kurt",
+    "options": {
+      "0": "Gaussian excess kurtosis and negentropy both equal zero",
+      "2": "Negentropy J(y)≥0 vanishes only for Gaussians"
+    }
+  },
+  "ml163": {
+    "stem": "Which statements about MDS and Isomap ar",
+    "options": {
+      "0": "Classical MDS requires pairwise proximities but no input feature vectors",
+      "1": "Classical MDS positions allow arbitrary rigid rotations and reflections"
+    }
+  }
+}

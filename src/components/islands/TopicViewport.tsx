@@ -195,6 +195,13 @@ export function TopicViewport({
         </div>
 
         <div className="flex items-center gap-1.5">
+          {!mod.notOnExam && (
+            <Button asChild size="sm" variant="outline">
+              <a href={withBase(`/study.html#${courseId}${/^t[0-9]+$/.test(mod.slug) ? mod.slug.slice(1) : ''}`)}>
+                Guided study
+              </a>
+            </Button>
+          )}
           {mod.notOnExam && (
             <Badge variant="outline" className="text-xs">
               Not on exam · Reference only

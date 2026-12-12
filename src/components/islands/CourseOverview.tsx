@@ -74,6 +74,9 @@ export function CourseOverview({ courseId }: { courseId: CourseId }) {
             </div>
             <div className="flex flex-wrap gap-2">
               <Button asChild>
+                <a href={withBase(`/study.html#${courseId}`)}>Two-day study guide</a>
+              </Button>
+              <Button asChild variant="outline">
                 <a href={withBase(`/${courseId}/${resumeSlug}/`)}>
                   <Play className="h-4 w-4" />
                   <span>{snap && (courseId === 'cv' ? snap.cv.lastTab : snap.ml.lastTab) ? `Resume ${resumeSlug.toUpperCase()}` : 'Open Essentials'}</span>

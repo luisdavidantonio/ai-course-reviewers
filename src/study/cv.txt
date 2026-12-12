@@ -1,0 +1,129 @@
+01|Pixels and edges|What does a filter do to one pixel?|Sample|Weight|Combine
+A dark patch in a photo could be black paint or a shadow. Vision is hard because different scenes can produce the same measurements. Before interpreting the scene, understand which measurements the image keeps and how filtering changes them.
+resolution|A 9–12 · B 3–20|Separate space from brightness
+Sampling sets how many locations you measure. Quantisation sets how many levels each measurement can take. An 8-bit grey image has 256 levels. Increasing bit depth can reduce banding but cannot recover a thin line missed by spatial sampling. A histogram counts values and discards locations, so shuffling pixels leaves it unchanged.
+corr|B 21–45|Slide a window across a row
+For neighbourhood [10, 10, 70] and weights [¼, ½, ¼], multiply corresponding entries and sum. The centre becomes 2.5 + 5 + 17.5 = 25. The bright neighbour has pulled the value up. Correlation uses the weights as written. Convolution reverses them in 1D or rotates the mask 180° in 2D. Symmetric masks hide this distinction.
+gauss|B 46–54|Predict a filter’s effect
+A normalised Gaussian assigns more weight to nearby pixels. Increasing σ spreads the weights, smoothing noise and blurring detail. A separable k × k Gaussian can run as two 1D passes, reducing work from k² to roughly 2k multiplications per pixel. Isolated salt-and-pepper impulses often favour a nonlinear median, which would return 10 in the example.
+sharpen|B 54–57|Use the blur to sharpen
+Subtract the smooth image from the original to isolate fast changes. Add a fraction of that residual back. If a pixel is 90 and its blur is 70, unit-strength sharpening gives 90 + (90 − 70) = 110. Noise can grow too. In a constant interior region a kernel’s response equals the constant times the sum of its weights.
+?Which value does [0, 0, 1] pick from [10, 10, 70]?|Correlation picks the right neighbour, 70. Convolution flips the weights and picks the left neighbour, 10.
+?Why might a normalised blur darken a constant image near the border?|Zero padding introduces darker neighbours. Replicating the constant border would preserve the value there.
+>cv02|What if the weights add to zero instead of one?
+
+02|Pixels and edges|How does Canny turn a thick response into a contour?|Smooth|Thin|Connect
+Walk from a dark wall toward a bright window. Intensity changes sharply as you cross the frame, but barely changes as you move along it. That distinction determines which neighbouring pixels compete in edge detection.
+gradient|4–16|Read the gradient as an arrow
+The gradient (Gx, Gy) points toward the fastest increase. If it is (3, 4), its magnitude is √(9 + 16) = 5 and direction is atan2(4, 3) ≈ 53°. The edge tangent is perpendicular, about 143° modulo 180°. Across a vertical boundary the change is horizontal, so Gx responds.
+sobel|13–24|Differentiate without amplifying every fluctuation
+A derivative subtracts neighbours, which makes noise conspicuous. To estimate Gx, Prewitt and Sobel both difference horizontally and smooth vertically. Prewitt uses [1,1,1] and Sobel uses [1,2,1] for smoothing. Differentiating a Gaussian-smoothed image is equivalent, under consistent boundaries, to filtering with the derivative of the Gaussian.
+log|17–31|Know what to look for
+A blurred step has a peak in first-derivative magnitude and a sign change in the second derivative. The Laplacian adds second derivatives in x and y. With a Laplacian of Gaussian look for meaningful zero crossings. A flat zero region alone provides no evidence of an edge. A larger σ removes fine responses and may merge nearby edges.
+canny|32–51|Trace three candidates
+Canny smooths, estimates gradients and applies non-maximum suppression **along the gradient**. In [3, 8, 6] only 8 is the local peak. Then apply two thresholds. With low 4 and high 9, a surviving 8 needs a connected path through other surviving weak pixels to a strong response such as 12. An isolated 8 disappears.
+?Does increasing all intensities by 20 change the interior gradient?|With no clipping, a constant offset cancels in a zero-sum derivative. Multiplying contrast by two instead doubles the magnitude and may change threshold decisions.
+?Would a surviving 12–6–5 chain and an isolated 8 all remain?|The connected 12, 6 and 5 remain for thresholds 4 and 9. The 8 has no path to a strong pixel, so it is removed.
+>cv03|What can you recognise by counting gradient orientations?
+
+03|Describing and recognising|How do you match the same object after it moves?|Compare|Detect|Describe
+Imagine matching a shop sign in two photos. One photo is brighter and the other was taken from farther away. A good answer says which change breaks each representation and what the next method does about it.
+measures|3–17|Try matching intensities first
+Sum of squared differences is small for nearly identical patches. A brightness offset increases it even for a perfect geometric match. Subtract each patch mean to remove the offset, then divide the dot product by both centred norms. Zero-mean normalised correlation reaches 1 for a positive gain plus offset on a nonconstant patch. Rotation can still move letters to different pixels.
+hogsize|18–32|Count a HOG descriptor
+HOG accumulates gradient votes weighted by magnitude in local orientation bins. Normalising nearby cells together reduces contrast sensitivity. A 64 × 128 window with 8 × 8 cells contains 8 × 16 cells. A sliding 2 × 2 block with one-cell stride has 7 × 15 positions. Each contributes 4 × 9 entries, giving **3,780** features. Overlapping blocks deliberately reuse cells.
+harris|34–65|Choose a repeatable point
+A flat patch barely changes when shifted. An edge changes strongly across it but little along it. A corner changes in both directions. The Harris matrix sums local gradient outer products. Its two eigenvalues quantify those changes. Two large values mean a corner, one large means an edge. The score det(M) − k·trace(M)² favours the former. A fixed window still has a scale problem.
+sdesc|66–88|Build a local coordinate system
+SIFT finds extrema across location and scale in differences of Gaussian blurs. It rejects weak and edge-like candidates. A dominant orientation aligns a patch sampled at the detected scale. Its 4 × 4 cells each hold eight orientation bins, giving 128 numbers. Normalisation helps with lighting. The detector decides where to look and the descriptor says what appeared there.
+?Why does ordinary HOG still change when the object rotates?|Both cell locations and orientation bins can change. Contrast normalisation cannot realign the object. SIFT uses an orientation relative to a local reference.
+?How many HOG entries if block stride is two cells in both directions?|Four horizontal and eight vertical positions give 4 × 8 × 36 = 1,152. Count valid starts, including zero.
+>cv05|How can a variable number of SIFT descriptors become a fixed-size vector?
+
+04|Describing and recognising|Is there a face, and whose face is it?|Locate|Reject|Identify
+A camera examines thousands of possible windows. Most contain background. A useful detector must discard obvious negatives cheaply while keeping almost every face. Once a face has been cropped and aligned, recognition asks a separate question.
+integral|3–22|Compute a rectangle in constant time
+A Haar-like feature compares sums over adjacent rectangles, such as a darker eye band above brighter cheeks. An integral image stores the cumulative sum from the origin. Start with the bottom-right cumulative sum 45. Subtract the region above (6) and left (12). The overlap (1) was removed twice, so add it back. The rectangle contains **45 − 6 − 12 + 1 = 28**.
+adaboost|23–33|Choose useful contrasts
+A weak classifier tests one feature against a threshold with a chosen polarity. AdaBoost selects a low weighted-error rule and increases the relative importance of its mistakes. Subsequent rules concentrate on harder windows. Their weighted vote can be stronger than any one feature. Feature selection also reduces evaluation cost.
+cascade|34–43|Multiply survival rates
+Only windows passing stage one reach stage two. If each stage keeps 99% of arriving faces and 30% of arriving background, two stages keep 0.99² = 98.01% of faces and 0.30² = 9% of background. Early rejection saves work, but a rejected face cannot be recovered later.
+fisher|44–85|Choose axes for identification
+Eigenfaces subtract the training mean face and project onto leading PCA directions. Compare the resulting coefficient vectors. If lighting varies more than identity, PCA may mainly encode lighting. Fisherfaces use labels and linear discriminant analysis to favour separation of identity means relative to within-person scatter. With C identities there are at most C − 1 discriminant directions.
+?If 1,000 background windows enter the two-stage cascade, how many stage evaluations are expected?|All 1,000 run stage one. About 300 reach stage two, so there are 1,300 evaluations. About 90 windows survive both.
+?Can adding more PCA components guarantee better identity recognition?|Reconstruction error can only improve or stay fixed. Added directions can introduce nuisance variation into distances, so identification accuracy need not improve.
+>ml09|Compute the projection behind an eigenface.
+
+05|Describing and recognising|How do patches become one image vector?|Learn words|Count|Classify
+One image has 30 keypoints and another has 500. A standard classifier expects the same number of inputs for both. Bag of visual words solves this by asking how often each kind of patch appears.
+vocab|12–30|Learn a vocabulary once
+Sample local patches densely or at interest points. Describe each, for example with SIFT. Pool descriptors from training images and run k-means. Each centroid is a visual word. A small vocabulary merges different patterns. Too many words make counts sparse and similar patches may split across nearby words. Freeze this vocabulary at test time.
+repr|31–33|Encode a new image
+Suppose the nearest centroid IDs are 2, 1, 2, 4 and 2. In word order 1 through 4, counts are [1, 3, 0, 1]. Divide by five for the L1-normalised histogram [0.2, 0.6, 0, 0.2]. Its length is the vocabulary size. A supervised classifier now sees one labelled histogram per training image.
+tfidf|31–38 + notes|Decide what deserves weight
+A word representing common texture may occur in every image. With inverse document frequency log(N/df), a word in all N training images has weight zero. A word in ten of 100 gets log(10). Multiply by within-image frequency. Here df counts images containing the word, even if it appears many times in one image.
+pyramid|34–47|Recover coarse position
+A global histogram cannot distinguish blue above green from green above blue when counts match. A spatial pyramid counts separately in each region and concatenates the histograms. Levels 1 × 1, 2 × 2 and 4 × 4 contribute 1 + 4 + 16 = 21 regions. With 100 words that makes 2,100 entries. Moving a patch across a region boundary now matters.
+?If the descriptors have length 128 and there are 500 words, how long is a global histogram?|500. Each centroid lives in 128 dimensions, but each image records one count per centroid.
+?Why would clustering each test image separately break classification?|Bin 2 could represent different textures in every image. A shared training vocabulary gives corresponding bins the same meaning.
+>ml08|Work out how the vocabulary centroids move during fitting.
+
+06|Learning visual features|What does a CNN actually learn?|Convolve|Activate|Optimise
+A vertical line may appear anywhere in a photo. Training an independent detector at every location would waste data and parameters. A convolutional layer moves the same learned filters across the image.
+layers|45–59|Count outputs and weights separately
+For a 32 × 32 RGB input use 16 filters, each 3 × 3 across all three channels. With padding 1 and stride 2, one output side is floor((32 + 2 − 3)/2) + 1 = 16. The output is **16 × 16 × 16**. Each filter needs 27 weights and one bias. That makes 448 parameters shared by all locations. Doubling the image size changes activations but keeps these parameters fixed.
+works|51–62|See farther with depth
+ReLU replaces negative responses with zero. Without nonlinearities a sequence of affine layers would still be affine. Two stride-one 3 × 3 layers see a 5 × 5 input region because each second-layer output spans three overlapping first-layer regions. Pooling increases the spacing of later receptive fields and loses exact position. This helps recognition but complicates segmentation.
+loss|34–43 · 70–81|Follow the training signal
+Final scores are logits. Softmax exponentiates them and normalises across classes. For true-class probability 0.25, cross-entropy is −ln(0.25) ≈ 1.39. Raising that probability to 0.5 lowers loss to 0.69. Backpropagation uses the chain rule to compute derivatives. An optimiser then changes parameters, often using the average gradient of a mini-batch.
+overfit|63 · 82–88|Choose when to stop
+If training loss falls but validation loss rises, the network may be fitting accidental training detail. Save the best validation checkpoint. Augmentation should preserve labels. For a small dataset, start with a pretrained backbone, train a new head, then consider fine-tuning selected layers with a small learning rate.
+?What changes if stride drops to one in the example?|The output becomes 32 × 32 × 16. There are still 448 parameters. The same filters now run at more positions.
+?Why might accuracy stay fixed as cross-entropy improves?|The winning class may be unchanged while the model assigns more probability to the correct class. Accuracy sees only the winner.
+>cv09|Segmentation needs the spatial information that pooling can erase.
+
+07|Localising objects|When does a predicted box count as correct?|Propose|Suppress|Match
+A detector finds one bicycle and draws three confident boxes around it. The labels are right. The count is wrong. Separate how boxes are produced, how duplicates are removed and how the remaining predictions are scored.
+family|5–49|Follow the expensive computation
+R-CNN runs a network on each proposed crop. Fast R-CNN computes a shared feature map and pools a fixed-size region for each external proposal. Faster R-CNN also learns proposals using a region proposal network. It predicts objectness and box adjustments for anchors. A second stage assigns classes and refines coordinates.
+grid|52–71|Predict directly
+Original YOLO assigns responsibility to the grid cell containing the object centre. It predicts boxes and confidence with class information in one pass. Several small objects in one cell can compete. SSD predicts offsets and class scores for default boxes on multiple feature maps, so detections can use different resolutions.
+iou|22–27|Calculate the overlap
+Take two 10 × 10 boxes with a horizontal offset of 4 and no vertical offset. Their intersection is 6 × 10 = 60. The union counts overlap once, giving 100 + 100 − 60 = 140. **IoU = 60/140 ≈ 0.43**. In class-wise greedy NMS, keep the highest score and remove same-class competitors above the chosen overlap threshold. Here 0.4 would suppress the second box and 0.5 would keep it.
+map|24–27 + notes|Evaluate the ranked list
+Evaluation compares predictions with ground truth. At a fixed class and IoU threshold, match in descending confidence order to eligible unmatched objects. Suppose two objects exist and predictions give hit, duplicate, hit. Precision goes 1, ½, ⅔ and recall goes ½, ½, 1. All-points interpolated AP is ½ × 1 + ½ × ⅔ ≈ 0.83. Average AP across classes for mAP and check which IoU thresholds the protocol specifies.
+?Can NMS run when you have no ground-truth annotations?|Yes. NMS compares predictions to each other. Measuring detection AP requires labelled objects.
+?What happens if you make the NMS threshold very low in a crowd?|Nearby distinct objects can suppress one another. Fewer duplicates may come at the cost of lower recall.
+>cv08|How can matching during training discourage duplicate predictions?
+
+08|Learning visual features|How does attention choose what to read?|Score|Normalise|Mix
+To classify a small patch of fur, nearby ears might help more than a distant wall. Attention learns a different mixture of contextual evidence for each query. The mixture changes with the image.
+qkv|8–28|Give each vector a job
+A query describes what a token seeks. A key describes what another token offers for matching. A value carries the information to retrieve. In self-attention the three projections start from the same sequence. In cross-attention the queries can come from a decoder while the keys and values come from encoder features.
+sdpa|29–42|Compute one row
+Take dot products between a query and every key. Divide by √dₖ to control score scale. Suppose the scaled scores are 0 and ln 3. Exponentiating gives 1 and 3. Row-wise softmax gives weights ¼ and ¾. For scalar values 2 and 10 the output is **¼ × 2 + ¾ × 10 = 8**. Each head learns its own projections and combines evidence independently before output projection.
+vit|48–52|Turn pixels into tokens
+A 224 × 224 image split into non-overlapping 16 × 16 patches gives 14² = 196 patch tokens. Each RGB patch starts with 768 numbers before projection. A class token can bring the length to 197. Position embeddings distinguish arrangements. Halving patch side quadruples patch count and multiplies patch-to-patch scores by sixteen.
+windows|53–65|Limit the cost
+Swin computes attention within local windows. Shifting the partition on later blocks lets information cross old boundaries. Patch merging groups 2 × 2 neighbours, quartering the token count while typically increasing channel width. This produces a hierarchy useful for objects of different sizes.
+detr|66–69|Change the output
+DETR uses learned object queries to read image features. One-to-one matching during training assigns each target to one prediction and trains unmatched queries toward “no object”. CLIP solves a different task by aligning image and text embeddings. Compare an image with candidate text prompts for zero-shot classification.
+?If both scaled scores increase by 20, what happens to the output?|It stays at 8. Both exponential terms gain the same factor, which cancels when normalising.
+?For N queries, M keys and value width D, what shapes appear?|The score and attention matrices are N × M. Multiplying by the M × D values returns N × D, one result per query.
+>cv09|Queries can predict masks as well as boxes.
+
+09|Localising objects|Which pixels belong to which object?|Label|Recover detail|Separate
+Two dogs touch in front of a wall. Semantic segmentation marks both as dog and the background as wall. Instance segmentation separates dog 1 from dog 2. Panoptic segmentation also accounts for the wall, giving a consistent non-overlapping scene partition.
+fcn|11–33|Share computation between pixels
+Classifying a crop centred on every pixel repeats work on overlapping regions. A fully convolutional network computes a spatial grid of class scores in one pass. A 1 × 1 convolution can map each feature vector to class logits. Downsampling buys context, but each coarse location may now stand for many input pixels.
+dilation|34–41|Choose how to regain resolution
+Interpolation enlarges a grid by a fixed rule. Transposed convolution learns how contributions spread onto a finer grid. Neither can infer every lost boundary from pooling alone. Dilation increases the spacing between kernel samples without reducing the output grid at stride one with suitable padding. A 3 × 3 kernel with dilation 2 spans 5 × 5 positions while using nine samples per channel.
+skip|42–49|Combine location with meaning
+U-Net encodes context at low resolution, upsamples it and concatenates corresponding encoder features carrying fine detail. A 64 × 64 × 32 decoder map joined with 64 × 64 × 48 features gives 64 × 64 × 80. The following convolutions learn how to use both. This matters when a thin boundary separates touching objects.
+maskformer|51–76|Give masks identities
+Mask R-CNN adds a mask branch per detected region. RoIAlign samples features without rounding the region boundaries to integer bins. MaskFormer instead predicts a class and a mask for each query by combining query embeddings with pixel features. Mask2Former limits cross-attention using predicted masks. The task determines how predictions are selected and merged.
+metrics|72–78 + notes|Score an overlap
+A predicted mask contains 50 pixels. The target contains 40. They share 30, giving 20 false positives and 10 false negatives. IoU is 30/(50 + 40 − 30) = 0.5. Dice is 2 × 30/(50 + 40) ≈ 0.67. Both ignore true negative background. Panoptic quality also penalises missed and extra segments.
+?Could perfect semantic IoU hide a serious instance error?|Yes. Joining two touching dogs into a single dog mask can preserve every semantic label while losing the separate identities.
+?How many parameters does dilation add to a standard 3 × 3 kernel?|None if channel counts stay fixed. It changes sample spacing. It does not turn the nine samples into 25 learned weights.
+>cv07|Compare pixel overlap with box overlap and one-to-one matching.

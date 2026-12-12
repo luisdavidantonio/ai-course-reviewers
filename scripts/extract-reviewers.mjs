@@ -1,3 +1,5 @@
+import { prepareChoices } from './prepare-choices.mjs';
+import { buildStudy } from './build-study.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -368,7 +370,9 @@ for (const topicKey of ML_TOPIC_ORDER) {
   }
 }
 
-// Append all 368 questions to search index (143 CV + 225 unified ML)
+prepareChoices(ROOT, cvMcq, mlMcq, mlT04, mlT11);
+
+// Append the exam-scoped questions to search.
 for (const q of cvMcq) {
   searchIndex.push({
     id: `q:cv:${q.idx}`,
@@ -388,7 +392,7 @@ for (const q of mlMcq) {
     slug: q.topicKey,
     label: `ML · ${q.topicKey.toUpperCase()} (${q.subtopic})`,
     title: q.question,
-    text: `${q.source} · ${q.question} ${q.explanation}`.trim(),
+    text: `${q.source} · ${q.question} ${q.explanation.replace(/\{choice:(\d+)\}/g, (_, i) => String.fromCharCode(65+Number(i)))}`.trim(),
     kind: 'question',
     href: `/practice/?bank=ml&q=${q.idx}`,
   });
@@ -404,3 +408,5 @@ fs.writeFileSync(
 console.log(
   `Extracted CV (${Object.keys(cvDocs).length} modules, ${cvMcq.length} MCQs, ${cvEssTotals.total} ess items), ML (${Object.keys(mlDocs).length} modules, ${mlMcq.length} MCQs: ${mlExtraRaw.length} extra + ${mlT04.length} T04; T11 excluded from exam), Search index (${searchIndex.length} entries)`
 );
+
+buildStudy(ROOT, mlMcq, cvMcq, searchIndex);

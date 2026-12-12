@@ -4,6 +4,21 @@
 
 An exam-prep web application refactoring both standalone reviewers — **Computer Vision** and **Machine Learning** — into a unified static **Astro + React islands + Tailwind CSS v4 + shadcn/ui** site, while preserving each course's original color palette, typography, and interactive canvas/SVG simulators.
 
+## Two-day study guide
+
+Open **Two-day study guide** on the home page or either course page. For an offline copy, run `npm run extract` and open `public/study.html` in a browser. The file embeds the lessons, original reviewers, labs and question bank. Keep using the same browser and file location to retain progress. Guide ratings and answers are stored separately from Practice Arena.
+
+- Use the ML and CV maps to choose a topic or search section headings. Each lesson has a worked example, an adjustable calculation, two recall prompts and links into the full notes.
+- Use **Revisit** for flagged lessons and missed questions. ML T11 is reference only. ML T12 still covers recommendation bias.
+- Edit the text in `src/study/ml.txt` and `src/study/cv.txt`. Each block has a title and flow, introduction, alternating section metadata and paragraphs, two question lines and a cross-topic link. PDF references use page order in the lecture files, with A and B identifying the two CV T01 decks. Examples are original practice scenarios.
+- Run `npm run extract && node scripts/check-study.mjs` to validate references, interactive ranges and question structure.
+
+## Answer choices
+
+Practice Arena, the two-day guide and the generated CV drill shuffle choices while keeping saved selections keyed to original option IDs. For single-answer questions the correct positions differ by at most one per option count, including within topics. Multi-select questions keep their full answer sets. The generated ML drills retain their own shuffling. The two archived single-file reviewers remain unchanged.
+
+Run `node scripts/check-choices.mjs` after extraction to check lengths, label mapping, distribution and scoring keys. Wording updates in `src/data/choice-edits.json` are checked against the source question stems. Use `scripts/prepare-choices.mjs` to distinguish letter references in explanations from mathematical symbols.
+
 ## Architecture & Source Layout
 
 - `src/layouts/BaseLayout.astro`, `CourseLayout.astro` — Theme-synchronized shell with anti-FOUC bootstrapper, collapsible course sidebar, and global keyboard shortcuts.
